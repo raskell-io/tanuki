@@ -100,13 +100,14 @@
       return;
     }
 
-    const results = searchIndex.search(query, {
-      fields: {
-        title: { boost: 2 },
-        body: { boost: 1 }
-      },
-      expand: true
+    // Zola 0.23 keeps description and path in fields of their own; before, they
+    // were part of body. Sites choose which of them to index.
+    const fields = {};
+    searchIndex.getFields().forEach((name) => {
+      fields[name] = { boost: name === 'title' ? 2 : 1 };
     });
+
+    const results = searchIndex.search(query, { fields, expand: true });
 
     if (results.length === 0) {
       searchResults.innerHTML = `
