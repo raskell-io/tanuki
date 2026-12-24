@@ -25,6 +25,10 @@ jobs:
       - name: Build all examples
         run: mise run build
 
+      # Without a 404.html at the root, Cloudflare Pages answers unknown addresses with the home page.
+      - name: Use the 404 page of the docs example for the whole site
+        run: cp public/docs/404.html public/404.html
+
       # Cloudflare Pages serves the gh-pages branch as it is: no build command, output at the root.
       # Each push there goes live on tanuki.raskell.io.
       - name: Publish to the gh-pages branch
