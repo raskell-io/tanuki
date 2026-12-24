@@ -1,10 +1,10 @@
 <div align="center">
 
-<h1 align="center">
-  <img src="static/img/tanuki-icon.png" alt="tanuki mascot" width="96" />
-  <br>
-  Tanuki
-</h1>
+<p align="center">
+  <a href="https://tanuki.raskell.io">
+    <img src=".github/assets/banner.png" alt="Tanuki, a Zola theme: One theme for docs, books and blogs." width="100%">
+  </a>
+</p>
 
 <p align="center">
   <em>An opinionated Zola theme for documentation, books, and blogs.</em><br>
