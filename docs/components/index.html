@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>API Reference | Acme SDK</title>
+
+    
+    
+    <meta name="description" content="Complete API reference for the Acme SDK.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/docs/components/">
+    <link rel="alternate" hreflang="en" href="/tanuki/docs/components/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/docs/components/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/docs/components/">
+    
+    
+    <meta property="og:title" content="API Reference">
+    
+    
+    <meta property="og:description" content="Complete API reference for the Acme SDK.">
+    
+    
+    <meta property="og:site_name" content="Acme SDK">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/docs/components/">
+    
+    
+    <meta name="twitter:title" content="API Reference">
+    
+    
+    <meta name="twitter:description" content="Complete API reference for the Acme SDK.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/docs#website",
+                "url": "/tanuki/docs",
+                "name": "Acme SDK",
+                "description": "Official documentation for the Acme SDK",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/docs?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "raskell.io",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/docs/components/#webpage",
+                "url": "/tanuki/docs/components/",
+                "name": "API Reference",
+                "isPartOf": {
+                    "@id": "/tanuki/docs#website"
+                },
+                "description": "Complete API reference for the Acme SDK.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/docs/components/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/docs/components/#webpage"
+                },
+                "headline": "API Reference",
+                
+                "description": "Complete API reference for the Acme SDK.",
+                
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                
+                "wordCount": 124,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Acme SDK",
+                "item": "/tanuki/docs"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Documentation",
+                "item": "/tanuki/docs/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 3,
+                "name": "API Reference",
+                "item": "/tanuki/docs/components/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/docs/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/docs/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/docs/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/docs/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-components">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--docs layout--fixed-header" data-mode="docs">
+        
+
+
+
+<aside id="sidebar" class="sidebar" role="complementary" aria-labelledby="sidebar-title">
+    
+    <div class="sidebar__resize-handle" aria-hidden="true" title="Drag to resize sidebar width"></div>
+
+    <div class="sidebar__header">
+        <span id="sidebar-title" class="sidebar__title">Table of contents</span>
+        <button class="sidebar__close" type="button" aria-label="Close sidebar" title="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="sidebar__content" aria-label="Documentation navigation">
+        <div class="toc">
+            
+            
+
+            
+            <div class="toc__section">
+                <ol class="toc__list toc__list--numbered" start="0">
+                    
+                    
+                    <li class="toc__item">
+                        <a href="/tanuki/docs/installation/" class="toc__link ">
+                            <span class="toc__number">0.</span>
+                            Installation
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="toc__item">
+                        <a href="/tanuki/docs/configuration/" class="toc__link ">
+                            <span class="toc__number">1.</span>
+                            Configuration
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="toc__item">
+                        <a href="/tanuki/docs/components/" class="toc__link active">
+                            <span class="toc__number">2.</span>
+                            API Reference
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="toc__item">
+                        <a href="/tanuki/docs/customization/" class="toc__link ">
+                            <span class="toc__number">3.</span>
+                            Advanced Usage
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="toc__item">
+                        <a href="/tanuki/docs/deployment/" class="toc__link ">
+                            <span class="toc__number">4.</span>
+                            Deployment
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="toc__item">
+                        <a href="/tanuki/docs/print/" class="toc__link ">
+                            <span class="toc__number">5.</span>
+                            Print Version
+                        </a>
+                    </li>
+                    
+                    
+                </ol>
+            </div>
+
+            
+            
+            
+        </div>
+    </nav>
+
+    <div class="sidebar__footer">
+        
+        <div class="sidebar__actions-mobile">
+            
+            
+            <div class="sidebar__action">
+                <span class="sidebar__action-label">Version</span>
+                <div class="sidebar__version">
+                    <span class="sidebar__version-current">v1.2.0</span>
+                    
+                    
+                    
+                    
+                    <a href="/tanuki/docs/v1.1/" class="sidebar__version-link">v1.1.0</a>
+                    
+                    
+                    
+                    <a href="/tanuki/docs/v1.0/" class="sidebar__version-link">v1.0.0</a>
+                    
+                    
+                </div>
+            </div>
+            
+
+            
+            
+            <div class="sidebar__action">
+                <span class="sidebar__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="sidebar__github" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub (opens in new tab)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+        </div>
+
+        
+        <a href="/tanuki/docs/print?auto=true" class="print-button" target="_blank" rel="noopener" aria-label="Print all documentation pages (opens print dialog)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect width="12" height="8" x="6" y="14"/>
+            </svg>
+            <span>Print all pages</span>
+        </a>
+    </div>
+</aside>
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+        <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar navigation" aria-expanded="true" aria-controls="sidebar" title="Toggle sidebar">
+            <svg class="sidebar-toggle__icon sidebar-toggle__icon--open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m16 15-3-3 3-3"/>
+            </svg>
+            <svg class="sidebar-toggle__icon sidebar-toggle__icon--closed" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m14 9 3 3-3 3"/>
+            </svg>
+        </button>
+        
+
+        
+        
+        <button class="toc-toggle toc-toggle--docs" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="sidebar" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m16 15-3-3 3-3"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        
+
+        
+        <a href="/tanuki/docs" class="header__logo" aria-label="Acme SDK - Go to homepage">
+            
+            <span>Acme SDK</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+            
+
+
+
+<div class="version-picker">
+    <button class="version-picker__button" aria-haspopup="listbox" aria-expanded="false">
+        <span>v1.2.0</span>
+        
+        
+        <span class="version-picker__badge">latest</span>
+        
+        
+        
+        
+        
+        
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </button>
+
+    <div class="version-picker__dropdown" role="listbox">
+        
+        <a href="/tanuki/docs/" class="version-picker__item active" role="option">
+            v1.2.0
+            
+            <span class="version-picker__badge">latest</span>
+            
+        </a>
+        
+        <a href="/tanuki/docs/v1.1/" class="version-picker__item " role="option">
+            v1.1.0
+            
+        </a>
+        
+        <a href="/tanuki/docs/v1.0/" class="version-picker__item " role="option">
+            v1.0.0
+            
+        </a>
+        
+        <hr class="version-picker__divider">
+        <a href="/tanuki/docs/appendix/versioning" class="version-picker__item version-picker__item--link">
+            All versions
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+        </a>
+    </div>
+</div>
+
+
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki/edit/main/examples/docs/content/components.md" class="btn btn--icon btn--ghost" aria-label="Edit this page on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="Edit this page">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                    <path d="m15 5 4 4"/>
+                </svg>
+            </a>
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+            
+            <div class="scroll-progress" aria-hidden="true">
+                <div class="scroll-progress__bar"></div>
+                <span class="scroll-progress__percent">0%</span>
+            </div>
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/docs/configuration/" class="nav-button nav-button--prev" aria-label="Previous: Configuration">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Configuration
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/docs/customization/" class="nav-button nav-button--next" aria-label="Next: Advanced Usage">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Advanced Usage
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<article class="article" itemscope itemtype="https://schema.org/Article" aria-labelledby="article-title">
+    
+    <header class="article__header article__header--docs">
+        <h1 id="article-title" itemprop="headline">API Reference</h1>
+        
+        <p class="article__description" itemprop="description">Complete API reference for the Acme SDK.</p>
+        
+    </header>
+
+    <div class="article__content" itemprop="articleBody">
+        <h1 id="api-reference"><a class="zola-anchor" href="#api-reference" aria-label="Anchor link for: api-reference">🔗</a>API Reference</h1>
+<p>Complete reference for all Acme SDK methods and types.</p>
+<h2 id="users"><a class="zola-anchor" href="#users" aria-label="Anchor link for: users">🔗</a>Users</h2>
+<p>Manage user accounts and profiles.</p>
+<h3 id="users-get-id"><a class="zola-anchor" href="#users-get-id" aria-label="Anchor link for: users-get-id">🔗</a><code>users.get(id)</code></h3>
+<p>Retrieve a user by ID.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// Returns: { id, email, name, createdAt, ... }</span></span></code></pre><h3 id="users-list-options"><a class="zola-anchor" href="#users-list-options" aria-label="Anchor link for: users-list-options">🔗</a><code>users.list(options?)</code></h3>
+<p>List all users with optional filtering.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> users</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">list</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  limit</span><span class="z-5">:</span><span class="z-16"> 20</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  offset</span><span class="z-5">:</span><span class="z-16"> 0</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  status</span><span class="z-5">:</span><span class="z-7"> &#39;active&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="users-create-data"><a class="zola-anchor" href="#users-create-data" aria-label="Anchor link for: users-create-data">🔗</a><code>users.create(data)</code></h3>
+<p>Create a new user.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">create</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  email</span><span class="z-5">:</span><span class="z-7"> &#39;jane@example.com&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  name</span><span class="z-5">:</span><span class="z-7"> &#39;Jane Doe&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  role</span><span class="z-5">:</span><span class="z-7"> &#39;member&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="users-update-id-data"><a class="zola-anchor" href="#users-update-id-data" aria-label="Anchor link for: users-update-id-data">🔗</a><code>users.update(id, data)</code></h3>
+<p>Update an existing user.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">update</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span class="z-4">, {</span></span>
+<span class="giallo-l"><span>  name</span><span class="z-5">:</span><span class="z-7"> &#39;Jane Smith&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="users-delete-id"><a class="zola-anchor" href="#users-delete-id" aria-label="Anchor link for: users-delete-id">🔗</a><code>users.delete(id)</code></h3>
+<p>Delete a user.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">delete</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<hr />
+<h2 id="widgets"><a class="zola-anchor" href="#widgets" aria-label="Anchor link for: widgets">🔗</a>Widgets</h2>
+<blockquote>
+<p><strong>New in v1.2.0</strong> — Build custom UI components with the Widgets API.</p>
+</blockquote>
+<h3 id="widgets-create-config"><a class="zola-anchor" href="#widgets-create-config" aria-label="Anchor link for: widgets-create-config">🔗</a><code>widgets.create(config)</code></h3>
+<p>Create a new widget instance.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> widget</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>widgets</span><span class="z-5">.</span><span class="z-2 z-i">create</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  type</span><span class="z-5">:</span><span class="z-7"> &#39;payment-form&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  container</span><span class="z-5">:</span><span class="z-7"> &#39;#widget-container&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  theme</span><span class="z-5">:</span><span class="z-7"> &#39;dark&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="widgets-render"><a class="zola-anchor" href="#widgets-render" aria-label="Anchor link for: widgets-render">🔗</a><code>widgets.render()</code></h3>
+<p>Render the widget to the DOM.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">await</span><span> widget</span><span class="z-5">.</span><span class="z-2 z-i">render</span><span>()</span><span class="z-4">;</span></span></code></pre><h3 id="widgets-on-event-handler"><a class="zola-anchor" href="#widgets-on-event-handler" aria-label="Anchor link for: widgets-on-event-handler">🔗</a><code>widgets.on(event, handler)</code></h3>
+<p>Subscribe to widget events.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>widget</span><span class="z-5">.</span><span class="z-2 z-i">on</span><span>(</span><span class="z-7">&#39;success&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">data</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Payment successful:&#39;</span><span class="z-4">,</span><span> data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>widget</span><span class="z-5">.</span><span class="z-2 z-i">on</span><span>(</span><span class="z-7">&#39;error&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">error</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Widget error:&#39;</span><span class="z-4">,</span><span> error)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<hr />
+<h2 id="events"><a class="zola-anchor" href="#events" aria-label="Anchor link for: events">🔗</a>Events</h2>
+<p>Real-time event subscriptions.</p>
+<h3 id="events-subscribe-channel"><a class="zola-anchor" href="#events-subscribe-channel" aria-label="Anchor link for: events-subscribe-channel">🔗</a><code>events.subscribe(channel)</code></h3>
+<p>Subscribe to a channel for real-time updates.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> subscription</span><span class="z-5"> =</span><span> client</span><span class="z-5">.</span><span>events</span><span class="z-5">.</span><span class="z-2 z-i">subscribe</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>subscription</span><span class="z-5">.</span><span class="z-2 z-i">on</span><span>(</span><span class="z-7">&#39;user.updated&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;User updated:&#39;</span><span class="z-4">,</span><span> event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="events-unsubscribe-channel"><a class="zola-anchor" href="#events-unsubscribe-channel" aria-label="Anchor link for: events-unsubscribe-channel">🔗</a><code>events.unsubscribe(channel)</code></h3>
+<p>Unsubscribe from a channel.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>client</span><span class="z-5">.</span><span>events</span><span class="z-5">.</span><span class="z-2 z-i">unsubscribe</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<hr />
+<h2 id="error-handling"><a class="zola-anchor" href="#error-handling" aria-label="Anchor link for: error-handling">🔗</a>Error Handling</h2>
+<p>The SDK throws typed errors for different scenarios:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> AcmeError</span><span class="z-4">,</span><span> RateLimitError</span><span class="z-4">,</span><span> AuthError</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> RateLimitError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Rate limited, retry after:&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">.</span><span>retryAfter)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> else if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> AuthError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Invalid API key&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> else if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> AcmeError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;API error:&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">.</span><span>message)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="next-steps"><a class="zola-anchor" href="#next-steps" aria-label="Anchor link for: next-steps">🔗</a>Next Steps</h2>
+<p>Learn about <a href="/customization/">Customization</a> for advanced usage patterns.</p>
+
+    </div>
+
+    
+    
+    
+</article>
+
+
+
+<nav class="page-nav" aria-label="Page navigation">
+    
+
+    
+</nav>
+
+
+
+                </main>
+
+                
+                
+                
+
+
+
+
+<aside id="page-toc-panel" class="page-toc-panel" aria-hidden="true" aria-label="On this page">
+    <div class="page-toc-panel__content">
+        <div class="page-toc-panel__header">
+            <span class="page-toc-panel__title">On this page</span>
+            <button class="page-toc-panel__close" type="button" aria-label="Close table of contents">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="page-toc-panel__nav" aria-label="Page sections">
+            <ul class="page-toc-panel__list">
+                
+                <li class="page-toc-panel__item">
+                    <a href="#api-reference" class="page-toc-panel__link">
+                        API Reference
+                    </a>
+                    
+                    <ul class="page-toc-panel__list page-toc-panel__list--nested">
+                        
+                        <li class="page-toc-panel__item">
+                            <a href="#users" class="page-toc-panel__link">
+                                Users
+                            </a>
+                        </li>
+                        
+                        <li class="page-toc-panel__item">
+                            <a href="#widgets" class="page-toc-panel__link">
+                                Widgets
+                            </a>
+                        </li>
+                        
+                        <li class="page-toc-panel__item">
+                            <a href="#events" class="page-toc-panel__link">
+                                Events
+                            </a>
+                        </li>
+                        
+                        <li class="page-toc-panel__item">
+                            <a href="#error-handling" class="page-toc-panel__link">
+                                Error Handling
+                            </a>
+                        </li>
+                        
+                        <li class="page-toc-panel__item">
+                            <a href="#next-steps" class="page-toc-panel__link">
+                                Next Steps
+                            </a>
+                        </li>
+                        
+                    </ul>
+                    
+                </li>
+                
+            </ul>
+        </nav>
+    </div>
+</aside>
+
+
+                
+            </div>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+    <button class="page-toc-toggle" type="button" aria-label="Toggle table of contents" aria-expanded="false" aria-controls="page-toc-panel" title="On this page">
+        <svg class="page-toc-toggle__icon page-toc-toggle__icon--list" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 5H3"/>
+            <path d="M16 12H3"/>
+            <path d="M16 19H3"/>
+            <path d="M21 5h.01"/>
+            <path d="M21 12h.01"/>
+            <path d="M21 19h.01"/>
+        </svg>
+        <svg class="page-toc-toggle__icon page-toc-toggle__icon--close" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/docs/js/theme.js" defer></script>
+    <script src="/tanuki/docs/js/navigation.js" defer></script>
+    
+    
+    <script src="/tanuki/docs/js/code.js" defer></script>
+
+    
+    <script src="/tanuki/docs/elasticlunr.min.js"></script>
+    <script src="/tanuki/docs/search_index.en.js"></script>
+    <script src="/tanuki/docs/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - tutorial</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/tutorial/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Thu, 26 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Getting Started with Zola</title>
+          <pubDate>Thu, 26 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/getting-started-with-zola/</link>
+          <guid>/tanuki/blog/blog/getting-started-with-zola/</guid>
+          <description xml:base="/tanuki/blog/blog/getting-started-with-zola/">&lt;h1 id=&quot;getting-started-with-zola&quot;&gt;Getting Started with Zola&lt;/h1&gt;
+&lt;p&gt;Zola is a fast static site generator written in Rust. It&#39;s what powers the Tanuki theme, and it&#39;s a joy to work with.&lt;/p&gt;
+&lt;h2 id=&quot;why-zola&quot;&gt;Why Zola?&lt;/h2&gt;
+&lt;p&gt;There are many static site generators out there—Jekyll, Hugo, Eleventy, Next.js—so why choose Zola?&lt;/p&gt;
+&lt;h3 id=&quot;speed&quot;&gt;Speed&lt;/h3&gt;
+&lt;p&gt;Zola is incredibly fast. A typical site builds in milliseconds, not seconds. This makes development pleasant and deployments quick.&lt;/p&gt;
+&lt;h3 id=&quot;single-binary&quot;&gt;Single Binary&lt;/h3&gt;
+&lt;p&gt;Unlike Jekyll (Ruby) or Eleventy (Node.js), Zola is a single binary with no dependencies. Download it, run it, done.&lt;/p&gt;
+&lt;h3 id=&quot;built-in-features&quot;&gt;Built-in Features&lt;/h3&gt;
+&lt;p&gt;Zola includes everything you need out of the box:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sass compilation&lt;/li&gt;
+&lt;li&gt;Syntax highlighting&lt;/li&gt;
+&lt;li&gt;Search index generation&lt;/li&gt;
+&lt;li&gt;Image processing&lt;/li&gt;
+&lt;li&gt;Shortcodes&lt;/li&gt;
+&lt;li&gt;Taxonomies (tags, categories)&lt;/li&gt;
+&lt;li&gt;Multilingual support&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;No plugins to install, no configuration rabbit holes.&lt;/p&gt;
+&lt;h2 id=&quot;installation&quot;&gt;Installation&lt;/h2&gt;
+&lt;h3 id=&quot;macos-homebrew&quot;&gt;macOS (Homebrew)&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;brew&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; install zola&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;linux&quot;&gt;Linux&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Snap&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;snap&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; install zola --edge&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Or download from GitHub releases&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;wget&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; https://github.com/getzola/zola/releases/download/v0.19.2/zola-v0.19.2-x86_64-unknown-linux-gnu.tar.gz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;tar&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; xzf zola-&lt;/span&gt;&lt;span&gt;*&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.tar.gz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;sudo&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mv zola /usr/local/bin/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;windows&quot;&gt;Windows&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;powershell&quot;&gt;&lt;code data-lang=&quot;powershell&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Scoop&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scoop install zola&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Or Chocolatey&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;choco install zola&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;creating-a-new-site&quot;&gt;Creating a New Site&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;zola&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; init my-site&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12 z-i&quot;&gt;cd&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; my-site&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Zola will ask a few questions about your site configuration. Answer them, and you&#39;ll have a basic structure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;plain&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;my-site/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── config.toml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── content/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── sass/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── static/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── templates/&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;└── themes/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;adding-content&quot;&gt;Adding Content&lt;/h2&gt;
+&lt;p&gt;Content goes in the &lt;code&gt;content/&lt;/code&gt; directory as Markdown files:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;markdown&quot;&gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title = &amp;quot;My First Post&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;date = 2024-12-27&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;# Hello, World!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;This is my first post using Zola.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;+++&lt;/code&gt; section is called front matter—it&#39;s TOML by default and contains metadata about your page.&lt;/p&gt;
+&lt;h2 id=&quot;development-server&quot;&gt;Development Server&lt;/h2&gt;
+&lt;p&gt;Run the development server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;zola&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; serve&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Open http://127.0.0.1:1111 and you&#39;ll see your site. Changes trigger automatic rebuilds and browser refresh.&lt;/p&gt;
+&lt;h2 id=&quot;building-for-production&quot;&gt;Building for Production&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;zola&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; build&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Your complete site will be in the &lt;code&gt;public/&lt;/code&gt; directory, ready to deploy anywhere.&lt;/p&gt;
+&lt;h2 id=&quot;next-steps&quot;&gt;Next Steps&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Read the &lt;a rel=&quot;external&quot; href=&quot;https://www.getzola.org/documentation/&quot;&gt;Zola documentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Explore the &lt;a href=&quot;/docs/&quot;&gt;Tanuki theme documentation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Join the &lt;a rel=&quot;external&quot; href=&quot;https://discord.gg/WN8n6xqp&quot;&gt;Zola Discord&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Happy building!&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Customizing Catppuccin Colors</title>
+          <pubDate>Wed, 25 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/customizing-catppuccin-colors/</link>
+          <guid>/tanuki/blog/blog/customizing-catppuccin-colors/</guid>
+          <description xml:base="/tanuki/blog/blog/customizing-catppuccin-colors/">&lt;h1 id=&quot;customizing-catppuccin-colors&quot;&gt;Customizing Catppuccin Colors&lt;/h1&gt;
+&lt;p&gt;Tanuki uses the &lt;a rel=&quot;external&quot; href=&quot;https://github.com/catppuccin/catppuccin&quot;&gt;Catppuccin&lt;/a&gt; color palette, a soothing pastel theme that&#39;s easy on the eyes. But what if you want to customize it?&lt;/p&gt;
+&lt;h2 id=&quot;understanding-the-color-system&quot;&gt;Understanding the Color System&lt;/h2&gt;
+&lt;p&gt;Tanuki uses CSS custom properties (variables) for all colors. This makes customization straightforward—just override the variables you want to change.&lt;/p&gt;
+&lt;h3 id=&quot;the-base-palette&quot;&gt;The Base Palette&lt;/h3&gt;
+&lt;p&gt;Each Catppuccin flavor (Latte for light, Mocha for dark) includes:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Variable&lt;/th&gt;&lt;th&gt;Purpose&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-base&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Main background&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-mantle&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Secondary background&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-crust&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Tertiary background&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-surface0/1/2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Surface layers&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-overlay0/1/2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Overlay layers&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-text&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Primary text&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-subtext0/1&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Secondary text&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;accent-colors&quot;&gt;Accent Colors&lt;/h3&gt;
+&lt;p&gt;The fun colors for highlights and accents:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--ctp-rosewater&lt;/code&gt; - Soft pink&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-flamingo&lt;/code&gt; - Coral&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-pink&lt;/code&gt; - Vibrant pink&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-mauve&lt;/code&gt; - Purple (default accent)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-red&lt;/code&gt; - Error/danger&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-maroon&lt;/code&gt; - Deep red&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-peach&lt;/code&gt; - Orange&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-yellow&lt;/code&gt; - Warning/highlight&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-green&lt;/code&gt; - Success&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-teal&lt;/code&gt; - Teal&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-sky&lt;/code&gt; - Light blue&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-sapphire&lt;/code&gt; - Blue&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-blue&lt;/code&gt; - Primary blue&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-lavender&lt;/code&gt; - Soft purple&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;changing-the-accent-color&quot;&gt;Changing the Accent Color&lt;/h2&gt;
+&lt;p&gt;The simplest customization is changing the accent color. Create a custom CSS file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* static/css/custom.css */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --color-accent&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--ctp-pink&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --color-accent-hover&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--ctp-pink&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then include it in your &lt;code&gt;config.toml&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;toml&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;extra&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stylesheets&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;css/custom.css&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;creating-a-custom-theme&quot;&gt;Creating a Custom Theme&lt;/h2&gt;
+&lt;p&gt;Want something more dramatic? Override the entire palette:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* A &amp;quot;cyberpunk&amp;quot; variant */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;data-theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dark&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;] {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-base&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;0a0a0f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mantle&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;12121a&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-crust&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;08080c&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;00ff9f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-subtext0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;00cc7f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mauve&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ff00ff&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-pink&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ff1493&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;using-other-catppuccin-flavors&quot;&gt;Using Other Catppuccin Flavors&lt;/h2&gt;
+&lt;p&gt;Catppuccin has four flavors: Latte, Frappé, Macchiato, and Mocha. Tanuki uses Latte (light) and Mocha (dark) by default, but you can switch to others.&lt;/p&gt;
+&lt;h3 id=&quot;using-macchiato-for-dark-mode&quot;&gt;Using Macchiato for Dark Mode&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;data-theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dark&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;] {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* Macchiato base colors */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-rosewater&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f4dbd6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-flamingo&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f0c6c6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-pink&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f5bde6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mauve&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;c6a0f6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-red&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ed8796&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-maroon&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ee99a0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-peach&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f5a97f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-yellow&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;eed49f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-green&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;a6da95&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-teal&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;8bd5ca&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-sky&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;91d7e3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-sapphire&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;7dc4e4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-blue&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;8aadf4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-lavender&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;b7bdf8&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;cad3f5&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-subtext1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;b8c0e0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-subtext0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;a5adcb&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-overlay2&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;939ab7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-overlay1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;8087a2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-overlay0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;6e738d&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-surface2&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;5b6078&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-surface1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;494d64&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-surface0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;363a4f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-base&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;24273a&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mantle&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;1e2030&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-crust&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;181926&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;tips-for-color-customization&quot;&gt;Tips for Color Customization&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Maintain contrast&lt;/strong&gt; - Ensure text remains readable against backgrounds&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Test both modes&lt;/strong&gt; - Check your changes in both light and dark themes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Use the palette&lt;/strong&gt; - Stick to Catppuccin colors for a cohesive look&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Consider accessibility&lt;/strong&gt; - WCAG recommends 4.5:1 contrast for normal text&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;resources&quot;&gt;Resources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://github.com/catppuccin/catppuccin&quot;&gt;Catppuccin GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://catppuccin.com/palette&quot;&gt;Catppuccin Palette&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://webaim.org/resources/contrastchecker/&quot;&gt;Contrast Checker&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Happy theming!&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

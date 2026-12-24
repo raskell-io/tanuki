@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Getting Started with Zola | Alex Chen</title>
+
+    
+    
+    <meta name="description" content="A quick introduction to Zola, the fast static site generator that powers Tanuki.">
+    
+
+    
+    
+    <meta name="keywords" content="tutorial, zola">
+    
+
+    
+    
+    <meta name="author" content="Alex Chen">
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/blog/blog/getting-started-with-zola/">
+    <link rel="alternate" hreflang="en" href="/tanuki/blog/blog/getting-started-with-zola/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/blog/blog/getting-started-with-zola/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/blog/blog/getting-started-with-zola/">
+    
+    
+    <meta property="og:title" content="Getting Started with Zola">
+    
+    
+    <meta property="og:description" content="A quick introduction to Zola, the fast static site generator that powers Tanuki.">
+    
+    
+    <meta property="og:site_name" content="Alex Chen">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    <meta property="article:published_time" content="2024-12-26T00:00:00">
+    
+    
+    
+    
+    <meta property="article:tag" content="tutorial">
+    
+    <meta property="article:tag" content="zola">
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/blog/blog/getting-started-with-zola/">
+    
+    
+    <meta name="twitter:title" content="Getting Started with Zola">
+    
+    
+    <meta name="twitter:description" content="A quick introduction to Zola, the fast static site generator that powers Tanuki.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/blog#website",
+                "url": "/tanuki/blog",
+                "name": "Alex Chen",
+                "description": "Software developer writing about web technologies, design, and the craft of building things.",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Alex Chen",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/blog/blog/getting-started-with-zola/#webpage",
+                "url": "/tanuki/blog/blog/getting-started-with-zola/",
+                "name": "Getting Started with Zola",
+                "isPartOf": {
+                    "@id": "/tanuki/blog#website"
+                },
+                "description": "A quick introduction to Zola, the fast static site generator that powers Tanuki.",
+                "inLanguage": "en"
+                ,
+                "datePublished": "2024-12-26"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/blog/blog/getting-started-with-zola/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/blog/blog/getting-started-with-zola/#webpage"
+                },
+                "headline": "Getting Started with Zola",
+                
+                "description": "A quick introduction to Zola, the fast static site generator that powers Tanuki.",
+                
+                
+                "datePublished": "2024-12-26T00:00:00",
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                "keywords": "tutorial, zola",
+                
+                
+                "wordCount": 237,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alex Chen",
+                "item": "/tanuki/blog"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Home",
+                "item": "/tanuki/blog/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "/tanuki/blog/blog/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Getting Started with Zola",
+                "item": "/tanuki/blog/blog/getting-started-with-zola/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/blog/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/blog/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/blog/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/blog/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+    <link rel="alternate" type="application/rss+xml" title="Alex Chen" href="/tanuki/blog/rss.xml">
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            var colorSchemeKey = 'ThemeColorScheme';
+            var colorSchemeItem = localStorage.getItem(colorSchemeKey) || 'auto';
+            var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+            // Set theme setting (light/dark/auto)
+            document.documentElement.dataset.themeSetting = colorSchemeItem;
+
+            // Set effective theme (light/dark)
+            if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+                document.documentElement.dataset.userColorScheme = 'dark';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.dataset.userColorScheme = 'light';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-getting-started-with-zola">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--blog" data-mode="blog">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="navbar" role="banner">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <a class="brand" href="/tanuki/blog" aria-label="Alex Chen Home">
+                    
+                    <span class="brand-text">Alex Chen</span>
+                </a>
+            </div>
+            <nav class="flex nav-links" role="navigation" aria-label="Main navigation">
+                
+                    
+                    <a href="/tanuki/blog/blog/">Blog</a>
+                    
+                    <a href="/tanuki/blog/projects/">Projects</a>
+                    
+                    <a href="/tanuki/blog/about/">About</a>
+                    
+                
+                
+                <button class="search-toggle" type="button" aria-label="Search" title="Search (/)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </button>
+                
+                
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-live="polite" title="Toggle theme">
+                    <span class="theme-toggle__icons">
+                        <span class="theme-toggle__sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__auto" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a7 7 0 1 0 7 7"/>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+                
+            </nav>
+            <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <nav class="mobile-menu-content" role="navigation" aria-label="Mobile navigation">
+        
+            
+            <a href="/tanuki/blog/blog/">Blog</a>
+            
+            <a href="/tanuki/blog/projects/">Projects</a>
+            
+            <a href="/tanuki/blog/about/">About</a>
+            
+        
+        
+        <button class="search-toggle mobile-search-toggle" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="search-label">Search</span>
+        </button>
+        
+        
+        <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icons">
+                <span class="theme-toggle__sun" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__moon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__auto" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a7 7 0 1 0 7 7"/>
+                    </svg>
+                </span>
+            </span>
+            <span class="theme-label">Toggle theme</span>
+        </button>
+        
+    </nav>
+</div>
+
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search</h2>
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input type="search" class="search__input" placeholder="Search articles..." autocomplete="off" aria-label="Search query">
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search__results" role="listbox" aria-label="Search results"></div>
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span class="search__hint"><kbd>↵</kbd> Select</span>
+                <span class="search__hint"><kbd>esc</kbd> Close</span>
+            </nav>
+        </footer>
+    </div>
+</div>
+
+
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/blog/blog/testing-strategies/" class="nav-button nav-button--prev" aria-label="Previous: Testing Strategies That Actually Work">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Testing Strategies That Actual…
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/blog/blog/docker-essentials/" class="nav-button nav-button--next" aria-label="Next: Docker Essentials for Developers">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Docker Essentials for Develope…
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<div class="container">
+    <article>
+        <header class="article-header">
+            <div class="thumb">
+                <div>
+                    <h1>Getting Started with Zola</h1>
+                    <div class="post-meta">
+                        <div class="meta-line">
+                            
+                            <span class="author">Alex Chen</span>
+                            
+                            
+                            <span class="separator">·</span>
+                            <time>December 26, 2024</time>
+                            
+                            
+                            <span class="separator">·</span>
+                            <span class="reading-time">1 min read</span>
+                            
+                        </div>
+                        
+                        <div class="article-taxonomies">
+                            
+                            <div class="tags">
+                                
+                                <a href="/tanuki/blog/tags/tutorial/" class="tag">tutorial</a>
+                                
+                                <a href="/tanuki/blog/tags/zola/" class="tag">zola</a>
+                                
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+    </article>
+
+    <div class="article-post">
+        <h1 id="getting-started-with-zola">Getting Started with Zola</h1>
+<p>Zola is a fast static site generator written in Rust. It's what powers the Tanuki theme, and it's a joy to work with.</p>
+<h2 id="why-zola">Why Zola?</h2>
+<p>There are many static site generators out there—Jekyll, Hugo, Eleventy, Next.js—so why choose Zola?</p>
+<h3 id="speed">Speed</h3>
+<p>Zola is incredibly fast. A typical site builds in milliseconds, not seconds. This makes development pleasant and deployments quick.</p>
+<h3 id="single-binary">Single Binary</h3>
+<p>Unlike Jekyll (Ruby) or Eleventy (Node.js), Zola is a single binary with no dependencies. Download it, run it, done.</p>
+<h3 id="built-in-features">Built-in Features</h3>
+<p>Zola includes everything you need out of the box:</p>
+<ul>
+<li>Sass compilation</li>
+<li>Syntax highlighting</li>
+<li>Search index generation</li>
+<li>Image processing</li>
+<li>Shortcodes</li>
+<li>Taxonomies (tags, categories)</li>
+<li>Multilingual support</li>
+</ul>
+<p>No plugins to install, no configuration rabbit holes.</p>
+<h2 id="installation">Installation</h2>
+<h3 id="macos-homebrew">macOS (Homebrew)</h3>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">brew</span><span class="z-7"> install zola</span></span></code></pre><h3 id="linux">Linux</h3>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># Snap</span></span>
+<span class="giallo-l"><span class="z-2 z-i">snap</span><span class="z-7"> install zola --edge</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Or download from GitHub releases</span></span>
+<span class="giallo-l"><span class="z-2 z-i">wget</span><span class="z-7"> https://github.com/getzola/zola/releases/download/v0.19.2/zola-v0.19.2-x86_64-unknown-linux-gnu.tar.gz</span></span>
+<span class="giallo-l"><span class="z-2 z-i">tar</span><span class="z-7"> xzf zola-</span><span>*</span><span class="z-7">.tar.gz</span></span>
+<span class="giallo-l"><span class="z-2 z-i">sudo</span><span class="z-7"> mv zola /usr/local/bin/</span></span></code></pre><h3 id="windows">Windows</h3>
+<pre class="giallo z-code" data-lang="powershell"><code data-lang="powershell"><span class="giallo-l"><span class="z-4 z-i"># Scoop</span></span>
+<span class="giallo-l"><span>scoop install zola</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Or Chocolatey</span></span>
+<span class="giallo-l"><span>choco install zola</span></span></code></pre><h2 id="creating-a-new-site">Creating a New Site</h2>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">zola</span><span class="z-7"> init my-site</span></span>
+<span class="giallo-l"><span class="z-12 z-i">cd</span><span class="z-7"> my-site</span></span></code></pre>
+<p>Zola will ask a few questions about your site configuration. Answer them, and you'll have a basic structure:</p>
+<pre class="giallo z-code" data-lang="plain"><code data-lang="plain"><span class="giallo-l"><span>my-site/</span></span>
+<span class="giallo-l"><span>├── config.toml</span></span>
+<span class="giallo-l"><span>├── content/</span></span>
+<span class="giallo-l"><span>├── sass/</span></span>
+<span class="giallo-l"><span>├── static/</span></span>
+<span class="giallo-l"><span>├── templates/</span></span>
+<span class="giallo-l"><span>└── themes/</span></span></code></pre><h2 id="adding-content">Adding Content</h2>
+<p>Content goes in the <code>content/</code> directory as Markdown files:</p>
+<pre class="giallo z-code" data-lang="markdown"><code data-lang="markdown"><span class="giallo-l"><span>+++</span></span>
+<span class="giallo-l"><span>title = &quot;My First Post&quot;</span></span>
+<span class="giallo-l"><span>date = 2024-12-27</span></span>
+<span class="giallo-l"><span>+++</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12"># Hello, World!</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>This is my first post using Zola.</span></span></code></pre>
+<p>The <code>+++</code> section is called front matter—it's TOML by default and contains metadata about your page.</p>
+<h2 id="development-server">Development Server</h2>
+<p>Run the development server:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">zola</span><span class="z-7"> serve</span></span></code></pre>
+<p>Open http://127.0.0.1:1111 and you'll see your site. Changes trigger automatic rebuilds and browser refresh.</p>
+<h2 id="building-for-production">Building for Production</h2>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">zola</span><span class="z-7"> build</span></span></code></pre>
+<p>Your complete site will be in the <code>public/</code> directory, ready to deploy anywhere.</p>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li>Read the <a rel="external" href="https://www.getzola.org/documentation/">Zola documentation</a></li>
+<li>Explore the <a href="/docs/">Tanuki theme documentation</a></li>
+<li>Join the <a rel="external" href="https://discord.gg/WN8n6xqp">Zola Discord</a></li>
+</ul>
+<p>Happy building!</p>
+
+    </div>
+</div>
+
+<div class="container">
+    <nav class="flex container suggested">
+        
+        <a rel="prev" href="/tanuki/blog/blog/testing-strategies/" title="Previous post (older)">
+            <span>← Previous</span>
+            <strong>Testing Strategies That Actually Work</strong>
+        </a>
+        
+
+        
+        <a rel="next" href="/tanuki/blog/blog/docker-essentials/" title="Next post (newer)">
+            <span>Next →</span>
+            <strong>Docker Essentials for Developers</strong>
+        </a>
+        
+    </nav>
+</div>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+
+
+
+<footer class="footer flex" role="contentinfo">
+    <section class="container">
+        <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+            
+            <a href="/tanuki/blog/rss.xml">RSS</a>
+            
+        </nav>
+    </section>
+    <script src="/tanuki/blog/js/app.js"></script>
+</footer>
+
+
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/blog/js/anchors.js"></script>
+    <script src="/tanuki/blog/js/scroll-to-top.js"></script>
+
+    
+    <script src="/tanuki/blog/elasticlunr.min.js"></script>
+    <script src="/tanuki/blog/search_index.en.js"></script>
+    <script src="/tanuki/blog/js/search-raskell.js"></script>
+    
+    
+
+    
+</body>
+</html>

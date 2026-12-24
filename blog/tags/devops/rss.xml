@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - devops</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/devops/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Wed, 25 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Docker Essentials for Developers</title>
+          <pubDate>Wed, 25 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/docker-essentials/</link>
+          <guid>/tanuki/blog/blog/docker-essentials/</guid>
+          <description xml:base="/tanuki/blog/blog/docker-essentials/">&lt;h1 id=&quot;docker-essentials-for-developers&quot;&gt;Docker Essentials for Developers&lt;/h1&gt;
+&lt;p&gt;&quot;Works on my machine&quot; used to be a punchline. Docker makes it a guarantee.&lt;/p&gt;
+&lt;h2 id=&quot;core-concepts&quot;&gt;Core Concepts&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Image&lt;/strong&gt;: A read-only template with your application and dependencies.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Container&lt;/strong&gt;: A running instance of an image.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dockerfile&lt;/strong&gt;: Instructions to build an image.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Registry&lt;/strong&gt;: Storage for images (Docker Hub, GitHub Container Registry).&lt;/p&gt;
+&lt;h2 id=&quot;your-first-dockerfile&quot;&gt;Your First Dockerfile&lt;/h2&gt;
+&lt;p&gt;For a Node.js application:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Start from a base image&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;FROM&lt;/span&gt;&lt;span&gt; node:20-alpine&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Set working directory&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;WORKDIR&lt;/span&gt;&lt;span&gt; /app&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Copy package files first (for caching)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; package*.json ./&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Install dependencies&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;RUN&lt;/span&gt;&lt;span&gt; npm ci --only=production&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Copy application code&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; . .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Expose the port&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;EXPOSE&lt;/span&gt;&lt;span&gt; 3000&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Run the application&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;CMD&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;node&amp;quot;&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;server.js&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Build and run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; build -t myapp .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; run -p 3000:3000 myapp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;layer-caching&quot;&gt;Layer Caching&lt;/h2&gt;
+&lt;p&gt;Docker caches layers. Order matters:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Bad: reinstalls deps on any code change&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; . .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;RUN&lt;/span&gt;&lt;span&gt; npm install&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Good: deps only reinstall when package.json changes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; package*.json ./&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;RUN&lt;/span&gt;&lt;span&gt; npm install&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; . .&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;multi-stage-builds&quot;&gt;Multi-Stage Builds&lt;/h2&gt;
+&lt;p&gt;Keep production images small:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Build stage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;FROM&lt;/span&gt;&lt;span&gt; node:20 &lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;AS&lt;/span&gt;&lt;span&gt; builder&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;WORKDIR&lt;/span&gt;&lt;span&gt; /app&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; package*.json ./&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;RUN&lt;/span&gt;&lt;span&gt; npm ci&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; . .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;RUN&lt;/span&gt;&lt;span&gt; npm run build&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Production stage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;FROM&lt;/span&gt;&lt;span&gt; node:20-alpine&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;WORKDIR&lt;/span&gt;&lt;span&gt; /app&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; --from=builder /app/dist ./dist&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;COPY&lt;/span&gt;&lt;span&gt; --from=builder /app/node_modules ./node_modules&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;EXPOSE&lt;/span&gt;&lt;span&gt; 3000&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;CMD&lt;/span&gt;&lt;span&gt; [&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;node&amp;quot;&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dist/server.js&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Result: A fraction of the size.&lt;/p&gt;
+&lt;h2 id=&quot;docker-compose&quot;&gt;Docker Compose&lt;/h2&gt;
+&lt;p&gt;Define multi-container applications:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;yaml&quot;&gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# docker-compose.yml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;services&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  web&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    build&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    ports&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;3000:3000&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    environment&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; DATABASE_URL=postgres://db:5432/myapp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    depends_on&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; db&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  db&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    image&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; postgres:16-alpine&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    environment&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; POSTGRES_DB=myapp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; POSTGRES_PASSWORD=secret&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    volumes&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; postgres_data:/var/lib/postgresql/data&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;volumes&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  postgres_data&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Run everything:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; compose up -d&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;essential-commands&quot;&gt;Essential Commands&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Images&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; build -t name:tag .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; images&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; rmi image_name&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Containers&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; run -d -p 8080:80 nginx&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ps&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;                    # Running containers&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ps -a&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;                 # All containers&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; stop container_id&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; rm container_id&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Logs and debugging&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; logs container_id&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; logs -f container_id&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  # Follow logs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; exec -it container_id sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Cleanup&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; system prune&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;          # Remove unused data&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; system prune -a&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;       # Remove everything unused&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;volumes-persistent-data&quot;&gt;Volumes: Persistent Data&lt;/h2&gt;
+&lt;p&gt;Data inside containers is ephemeral. Use volumes:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Named volume&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; run -v mydata:/app/data myapp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Bind mount (development)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; run -v&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; $(&lt;/span&gt;&lt;span class=&quot;z-12 z-i&quot;&gt;pwd&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:/app myapp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In Compose:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;yaml&quot;&gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;services&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  app&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    volumes&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ./src:/app/src&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;        # Bind mount for hot reload&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; node_modules:/app/node_modules&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  # Named volume&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;volumes&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  node_modules&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;environment-variables&quot;&gt;Environment Variables&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Default value in Dockerfile&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;ENV&lt;/span&gt;&lt;span&gt; NODE_ENV=production&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Override at runtime:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; run -e NODE_ENV=development myapp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or use &lt;code&gt;.env&lt;/code&gt; files with Compose:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;yaml&quot;&gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;services&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  app&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    env_file&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; .env&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;health-checks&quot;&gt;Health Checks&lt;/h2&gt;
+&lt;p&gt;Let Docker know if your app is healthy:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;HEALTHCHECK&lt;/span&gt;&lt;span&gt; --interval=30s --timeout=3s --start-period=5s \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    CMD&lt;/span&gt;&lt;span&gt; curl -f http://localhost:3000/health || exit 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;security-best-practices&quot;&gt;Security Best Practices&lt;/h2&gt;
+&lt;h3 id=&quot;don-t-run-as-root&quot;&gt;Don&#39;t run as root&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;RUN&lt;/span&gt;&lt;span&gt; addgroup -S appgroup &amp;amp;&amp;amp; adduser -S appuser -G appgroup&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;USER&lt;/span&gt;&lt;span&gt; appuser&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;use-specific-image-tags&quot;&gt;Use specific image tags&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;docker&quot;&gt;&lt;code data-lang=&quot;docker&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Bad: unpredictable&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;FROM&lt;/span&gt;&lt;span&gt; node:latest&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Good: reproducible&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;FROM&lt;/span&gt;&lt;span&gt; node:20.10-alpine3.18&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;don-t-store-secrets-in-images&quot;&gt;Don&#39;t store secrets in images&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Bad&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;ENV&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; API_KEY=secret123&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Good: pass at runtime&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; run -e API_KEY=&lt;/span&gt;&lt;span&gt;$API_KEY&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; myapp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;dockerignore&quot;&gt;.dockerignore&lt;/h2&gt;
+&lt;p&gt;Keep images lean:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;plain&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;node_modules&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.git&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.env&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;*.md&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Dockerfile&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;docker-compose.yml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.dockerignore&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;coverage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;.nyc_output&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;development-workflow&quot;&gt;Development Workflow&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;yaml&quot;&gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# docker-compose.dev.yml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;services&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  app&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    build&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;      context&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;      dockerfile&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Dockerfile.dev&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    volumes&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; .:/app&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /app/node_modules&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    environment&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;      -&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; NODE_ENV=development&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    command&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; npm run dev&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; compose -f docker-compose.dev.yml up&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;debugging-containers&quot;&gt;Debugging Containers&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Shell into running container&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; exec -it container_id sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Inspect container details&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; inspect container_id&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# View resource usage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;docker&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; stats&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;quick-reference&quot;&gt;Quick Reference&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Task&lt;/th&gt;&lt;th&gt;Command&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Build image&lt;/td&gt;&lt;td&gt;&lt;code&gt;docker build -t name .&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Run container&lt;/td&gt;&lt;td&gt;&lt;code&gt;docker run -d -p 8080:80 name&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;View logs&lt;/td&gt;&lt;td&gt;&lt;code&gt;docker logs -f container&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shell access&lt;/td&gt;&lt;td&gt;&lt;code&gt;docker exec -it container sh&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Stop all&lt;/td&gt;&lt;td&gt;&lt;code&gt;docker stop $(docker ps -q)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Clean up&lt;/td&gt;&lt;td&gt;&lt;code&gt;docker system prune -a&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Docker transforms &quot;it works on my machine&quot; into &quot;it works everywhere.&quot;&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

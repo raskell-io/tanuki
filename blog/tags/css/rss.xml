@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - css</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/css/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Wed, 25 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Customizing Catppuccin Colors</title>
+          <pubDate>Wed, 25 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/customizing-catppuccin-colors/</link>
+          <guid>/tanuki/blog/blog/customizing-catppuccin-colors/</guid>
+          <description xml:base="/tanuki/blog/blog/customizing-catppuccin-colors/">&lt;h1 id=&quot;customizing-catppuccin-colors&quot;&gt;Customizing Catppuccin Colors&lt;/h1&gt;
+&lt;p&gt;Tanuki uses the &lt;a rel=&quot;external&quot; href=&quot;https://github.com/catppuccin/catppuccin&quot;&gt;Catppuccin&lt;/a&gt; color palette, a soothing pastel theme that&#39;s easy on the eyes. But what if you want to customize it?&lt;/p&gt;
+&lt;h2 id=&quot;understanding-the-color-system&quot;&gt;Understanding the Color System&lt;/h2&gt;
+&lt;p&gt;Tanuki uses CSS custom properties (variables) for all colors. This makes customization straightforward—just override the variables you want to change.&lt;/p&gt;
+&lt;h3 id=&quot;the-base-palette&quot;&gt;The Base Palette&lt;/h3&gt;
+&lt;p&gt;Each Catppuccin flavor (Latte for light, Mocha for dark) includes:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Variable&lt;/th&gt;&lt;th&gt;Purpose&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-base&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Main background&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-mantle&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Secondary background&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-crust&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Tertiary background&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-surface0/1/2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Surface layers&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-overlay0/1/2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Overlay layers&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-text&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Primary text&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;--ctp-subtext0/1&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Secondary text&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h3 id=&quot;accent-colors&quot;&gt;Accent Colors&lt;/h3&gt;
+&lt;p&gt;The fun colors for highlights and accents:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--ctp-rosewater&lt;/code&gt; - Soft pink&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-flamingo&lt;/code&gt; - Coral&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-pink&lt;/code&gt; - Vibrant pink&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-mauve&lt;/code&gt; - Purple (default accent)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-red&lt;/code&gt; - Error/danger&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-maroon&lt;/code&gt; - Deep red&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-peach&lt;/code&gt; - Orange&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-yellow&lt;/code&gt; - Warning/highlight&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-green&lt;/code&gt; - Success&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-teal&lt;/code&gt; - Teal&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-sky&lt;/code&gt; - Light blue&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-sapphire&lt;/code&gt; - Blue&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-blue&lt;/code&gt; - Primary blue&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--ctp-lavender&lt;/code&gt; - Soft purple&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;changing-the-accent-color&quot;&gt;Changing the Accent Color&lt;/h2&gt;
+&lt;p&gt;The simplest customization is changing the accent color. Create a custom CSS file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* static/css/custom.css */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --color-accent&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--ctp-pink&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --color-accent-hover&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--ctp-pink&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then include it in your &lt;code&gt;config.toml&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;toml&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;extra&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stylesheets&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;css/custom.css&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;creating-a-custom-theme&quot;&gt;Creating a Custom Theme&lt;/h2&gt;
+&lt;p&gt;Want something more dramatic? Override the entire palette:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* A &amp;quot;cyberpunk&amp;quot; variant */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;data-theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dark&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;] {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-base&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;0a0a0f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mantle&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;12121a&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-crust&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;08080c&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;00ff9f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-subtext0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;00cc7f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mauve&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ff00ff&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-pink&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ff1493&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;using-other-catppuccin-flavors&quot;&gt;Using Other Catppuccin Flavors&lt;/h2&gt;
+&lt;p&gt;Catppuccin has four flavors: Latte, Frappé, Macchiato, and Mocha. Tanuki uses Latte (light) and Mocha (dark) by default, but you can switch to others.&lt;/p&gt;
+&lt;h3 id=&quot;using-macchiato-for-dark-mode&quot;&gt;Using Macchiato for Dark Mode&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;data-theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dark&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;] {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* Macchiato base colors */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-rosewater&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f4dbd6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-flamingo&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f0c6c6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-pink&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f5bde6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mauve&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;c6a0f6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-red&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ed8796&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-maroon&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;ee99a0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-peach&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;f5a97f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-yellow&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;eed49f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-green&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;a6da95&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-teal&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;8bd5ca&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-sky&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;91d7e3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-sapphire&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;7dc4e4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-blue&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;8aadf4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-lavender&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;b7bdf8&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;cad3f5&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-subtext1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;b8c0e0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-subtext0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;a5adcb&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-overlay2&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;939ab7&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-overlay1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;8087a2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-overlay0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;6e738d&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-surface2&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;5b6078&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-surface1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;494d64&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-surface0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;363a4f&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-base&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;24273a&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-mantle&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;1e2030&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;  --ctp-crust&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;181926&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;tips-for-color-customization&quot;&gt;Tips for Color Customization&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Maintain contrast&lt;/strong&gt; - Ensure text remains readable against backgrounds&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Test both modes&lt;/strong&gt; - Check your changes in both light and dark themes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Use the palette&lt;/strong&gt; - Stick to Catppuccin colors for a cohesive look&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Consider accessibility&lt;/strong&gt; - WCAG recommends 4.5:1 contrast for normal text&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;resources&quot;&gt;Resources&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://github.com/catppuccin/catppuccin&quot;&gt;Catppuccin GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://catppuccin.com/palette&quot;&gt;Catppuccin Palette&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://webaim.org/resources/contrastchecker/&quot;&gt;Contrast Checker&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Happy theming!&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Dark Mode Best Practices for Web Development</title>
+          <pubDate>Fri, 20 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/dark-mode-best-practices/</link>
+          <guid>/tanuki/blog/blog/dark-mode-best-practices/</guid>
+          <description xml:base="/tanuki/blog/blog/dark-mode-best-practices/">&lt;h1 id=&quot;dark-mode-best-practices-for-web-development&quot;&gt;Dark Mode Best Practices for Web Development&lt;/h1&gt;
+&lt;p&gt;Dark mode has become an essential feature for modern websites. Here&#39;s how to implement it properly.&lt;/p&gt;
+&lt;h2 id=&quot;respect-system-preferences&quot;&gt;Respect System Preferences&lt;/h2&gt;
+&lt;p&gt;The first rule of dark mode is to respect what the user has already chosen at the OS level:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;@media&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; (&lt;/span&gt;&lt;span&gt;prefers-color-scheme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; dark&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;    :&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;        --bg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;1e1e2e&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;        --text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;cdd6f4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;use-css-custom-properties&quot;&gt;Use CSS Custom Properties&lt;/h2&gt;
+&lt;p&gt;CSS custom properties make theme switching trivial:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --bg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;eff1f5&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;4c4f69&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;data-theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dark&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;] {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --bg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;1e1e2e&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;cdd6f4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;body&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    background&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--bg&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    color&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--text&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;avoid-pure-black&quot;&gt;Avoid Pure Black&lt;/h2&gt;
+&lt;p&gt;Pure black (&lt;code&gt;#000000&lt;/code&gt;) on screens can cause eye strain. Use a softer dark color like Catppuccin Mocha&#39;s base (&lt;code&gt;#1e1e2e&lt;/code&gt;) instead.&lt;/p&gt;
+&lt;h2 id=&quot;consider-contrast-ratios&quot;&gt;Consider Contrast Ratios&lt;/h2&gt;
+&lt;p&gt;WCAG guidelines recommend:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;4.5:1&lt;/strong&gt; for normal text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3:1&lt;/strong&gt; for large text and UI components&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tools like the &lt;a rel=&quot;external&quot; href=&quot;https://webaim.org/resources/contrastchecker/&quot;&gt;WebAIM Contrast Checker&lt;/a&gt; can help verify your choices.&lt;/p&gt;
+&lt;h2 id=&quot;persist-user-choice&quot;&gt;Persist User Choice&lt;/h2&gt;
+&lt;p&gt;Store the user&#39;s preference so it persists across sessions:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;javascript&quot;&gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;const&lt;/span&gt;&lt;span&gt; theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span&gt; localStorage&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;getItem&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;theme&amp;#39;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; ||&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;#39;auto&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;document&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;documentElement&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;setAttribute&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;data-theme&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; theme)&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;smooth-transitions&quot;&gt;Smooth Transitions&lt;/h2&gt;
+&lt;p&gt;Add a subtle transition to prevent jarring switches:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;body&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    transition&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; background-color &lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;0.2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;s&lt;/span&gt;&lt;span&gt; ease&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; color&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;s&lt;/span&gt;&lt;span&gt; ease&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;test-both-modes&quot;&gt;Test Both Modes&lt;/h2&gt;
+&lt;p&gt;Always test your site in both light and dark modes. Images, syntax highlighting, and embedded content can look different—or broken—in each mode.&lt;/p&gt;
+&lt;p&gt;Dark mode done right improves accessibility, reduces eye strain, and gives users control over their experience.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>CSS Grid vs Flexbox: When to Use Each</title>
+          <pubDate>Sun, 15 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/css-grid-vs-flexbox/</link>
+          <guid>/tanuki/blog/blog/css-grid-vs-flexbox/</guid>
+          <description xml:base="/tanuki/blog/blog/css-grid-vs-flexbox/">&lt;h1 id=&quot;css-grid-vs-flexbox-when-to-use-each&quot;&gt;CSS Grid vs Flexbox: When to Use Each&lt;/h1&gt;
+&lt;p&gt;The age-old question: Grid or Flexbox? The answer is usually &quot;both&quot;—but knowing when to reach for each makes all the difference.&lt;/p&gt;
+&lt;h2 id=&quot;the-mental-model&quot;&gt;The Mental Model&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Flexbox&lt;/strong&gt; is one-dimensional. It handles either a row &lt;em&gt;or&lt;/em&gt; a column.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Grid&lt;/strong&gt; is two-dimensional. It handles rows &lt;em&gt;and&lt;/em&gt; columns simultaneously.&lt;/p&gt;
+&lt;h2 id=&quot;use-flexbox-when&quot;&gt;Use Flexbox When...&lt;/h2&gt;
+&lt;h3 id=&quot;aligning-items-in-a-single-direction&quot;&gt;Aligning Items in a Single Direction&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;navbar&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; flex&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    justify-content&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; space-between&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    align-items&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; center&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;content-size-should-determine-layout&quot;&gt;Content Size Should Determine Layout&lt;/h3&gt;
+&lt;p&gt;Flexbox lets items grow and shrink based on their content:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;tags&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; flex&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    flex-wrap&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; wrap&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    gap&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;tag&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;    /* Each tag sizes to its content */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    padding&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.25&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;centering-things&quot;&gt;Centering Things&lt;/h3&gt;
+&lt;p&gt;The classic centering trick:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;centered&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; flex&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    justify-content&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; center&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    align-items&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; center&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;use-grid-when&quot;&gt;Use Grid When...&lt;/h2&gt;
+&lt;h3 id=&quot;creating-page-layouts&quot;&gt;Creating Page Layouts&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;page&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-columns&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 250&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;fr&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-rows&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; auto&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;fr&lt;/span&gt;&lt;span&gt; auto&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-areas&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;        &amp;quot;sidebar header&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;        &amp;quot;sidebar main&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;        &amp;quot;sidebar footer&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;equal-width-columns&quot;&gt;Equal-Width Columns&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;card-grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-columns&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; repeat&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;fr&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    gap&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;overlapping-elements&quot;&gt;Overlapping Elements&lt;/h3&gt;
+&lt;p&gt;Grid allows items to occupy the same cells:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;hero&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;hero&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-area&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span&gt; / &lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;hero-image&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    z-index&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;hero-text&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    z-index&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;use-both-together&quot;&gt;Use Both Together&lt;/h2&gt;
+&lt;p&gt;The real power comes from combining them:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* Grid for the overall layout */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;dashboard&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-columns&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; repeat&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;auto-fit&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; minmax&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;300&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;fr&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;));&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    gap&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* Flexbox for card internals */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;card&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; flex&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    flex-direction&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; column&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;card-footer&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    margin-top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; auto&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt; /* Push to bottom */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; flex&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    justify-content&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; space-between&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;quick-reference&quot;&gt;Quick Reference&lt;/h2&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Scenario&lt;/th&gt;&lt;th&gt;Use&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Navigation bars&lt;/td&gt;&lt;td&gt;Flexbox&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Page layout&lt;/td&gt;&lt;td&gt;Grid&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Card grids&lt;/td&gt;&lt;td&gt;Grid&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Card contents&lt;/td&gt;&lt;td&gt;Flexbox&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Centering&lt;/td&gt;&lt;td&gt;Either&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Form layouts&lt;/td&gt;&lt;td&gt;Grid&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Button groups&lt;/td&gt;&lt;td&gt;Flexbox&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Image galleries&lt;/td&gt;&lt;td&gt;Grid&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h2 id=&quot;the-subgrid-game-changer&quot;&gt;The Subgrid Game-Changer&lt;/h2&gt;
+&lt;p&gt;CSS Subgrid (now widely supported) lets nested grids align with their parent:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;card-grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-columns&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; repeat&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;fr&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;card&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; grid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-template-rows&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; subgrid&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    grid-row&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; span &lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This ensures all card headers, bodies, and footers align across the row.&lt;/p&gt;
+&lt;p&gt;Stop asking &quot;Grid or Flexbox?&quot; Start asking &quot;What problem am I solving?&quot;&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Typography Fundamentals for Developers</title>
+          <pubDate>Sun, 15 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/typography-for-developers/</link>
+          <guid>/tanuki/blog/blog/typography-for-developers/</guid>
+          <description xml:base="/tanuki/blog/blog/typography-for-developers/">&lt;h1 id=&quot;typography-fundamentals-for-developers&quot;&gt;Typography Fundamentals for Developers&lt;/h1&gt;
+&lt;p&gt;You don&#39;t need to be a designer to get typography right. These fundamentals will take you far.&lt;/p&gt;
+&lt;h2 id=&quot;choose-readable-fonts&quot;&gt;Choose Readable Fonts&lt;/h2&gt;
+&lt;p&gt;For body text, prioritize readability:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sans-serif&lt;/strong&gt; for screens: Geist, Inter, system-ui&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serif&lt;/strong&gt; for long-form: Georgia, Charter, Literata&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monospace&lt;/strong&gt; for code: Geist Mono, JetBrains Mono, Fira Code&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Avoid decorative fonts for body text. Save them for headlines.&lt;/p&gt;
+&lt;h2 id=&quot;set-a-comfortable-line-length&quot;&gt;Set a Comfortable Line Length&lt;/h2&gt;
+&lt;p&gt;Lines that are too long or too short hurt readability. Aim for &lt;strong&gt;45-75 characters&lt;/strong&gt; per line:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prose&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    max-width&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 65&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;ch&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;ch&lt;/code&gt; unit is based on the width of the &quot;0&quot; character, making it perfect for this.&lt;/p&gt;
+&lt;h2 id=&quot;use-a-type-scale&quot;&gt;Use a Type Scale&lt;/h2&gt;
+&lt;p&gt;Don&#39;t pick font sizes randomly. Use a scale:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-xs&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.75&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;   /* 12px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-sm&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.875&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* 14px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-base&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;    /* 16px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-lg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.125&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* 18px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.25&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;   /* 20px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-2xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;   /* 24px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-3xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.875&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt; /* 30px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-4xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2.25&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* 36px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;line-height-matters&quot;&gt;Line Height Matters&lt;/h2&gt;
+&lt;p&gt;Tighter line height for headlines, looser for body text:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;h1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; h2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; h3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    line-height&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    line-height&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;vertical-rhythm&quot;&gt;Vertical Rhythm&lt;/h2&gt;
+&lt;p&gt;Consistent spacing creates visual harmony:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prose&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    margin-top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prose&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; h2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    margin-top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 3&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;font-loading&quot;&gt;Font Loading&lt;/h2&gt;
+&lt;p&gt;Use &lt;code&gt;font-display: swap&lt;/code&gt; to prevent invisible text:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;@font-face&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    font-family&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;#39;Geist&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    src&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; url&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;/fonts/Geist-Variable.woff2&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; format&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;woff2&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    font-display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; swap&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;responsive-typography&quot;&gt;Responsive Typography&lt;/h2&gt;
+&lt;p&gt;Scale fonts based on viewport:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;html&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    font-size&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; clamp&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;16&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;vw&lt;/span&gt;&lt;span class=&quot;z-10 z-i&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 14&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 20&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This creates fluid typography that adapts to screen size.&lt;/p&gt;
+&lt;p&gt;Good typography is invisible—readers don&#39;t notice it, they just enjoy the content.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - typography</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/typography/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Sun, 15 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Typography Fundamentals for Developers</title>
+          <pubDate>Sun, 15 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/typography-for-developers/</link>
+          <guid>/tanuki/blog/blog/typography-for-developers/</guid>
+          <description xml:base="/tanuki/blog/blog/typography-for-developers/">&lt;h1 id=&quot;typography-fundamentals-for-developers&quot;&gt;Typography Fundamentals for Developers&lt;/h1&gt;
+&lt;p&gt;You don&#39;t need to be a designer to get typography right. These fundamentals will take you far.&lt;/p&gt;
+&lt;h2 id=&quot;choose-readable-fonts&quot;&gt;Choose Readable Fonts&lt;/h2&gt;
+&lt;p&gt;For body text, prioritize readability:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sans-serif&lt;/strong&gt; for screens: Geist, Inter, system-ui&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serif&lt;/strong&gt; for long-form: Georgia, Charter, Literata&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monospace&lt;/strong&gt; for code: Geist Mono, JetBrains Mono, Fira Code&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Avoid decorative fonts for body text. Save them for headlines.&lt;/p&gt;
+&lt;h2 id=&quot;set-a-comfortable-line-length&quot;&gt;Set a Comfortable Line Length&lt;/h2&gt;
+&lt;p&gt;Lines that are too long or too short hurt readability. Aim for &lt;strong&gt;45-75 characters&lt;/strong&gt; per line:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prose&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    max-width&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 65&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;ch&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;ch&lt;/code&gt; unit is based on the width of the &quot;0&quot; character, making it perfect for this.&lt;/p&gt;
+&lt;h2 id=&quot;use-a-type-scale&quot;&gt;Use a Type Scale&lt;/h2&gt;
+&lt;p&gt;Don&#39;t pick font sizes randomly. Use a scale:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-xs&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.75&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;   /* 12px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-sm&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.875&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* 14px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-base&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;    /* 16px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-lg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.125&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* 18px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.25&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;   /* 20px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-2xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;   /* 24px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-3xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.875&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt; /* 30px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text-4xl&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2.25&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  /* 36px */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;line-height-matters&quot;&gt;Line Height Matters&lt;/h2&gt;
+&lt;p&gt;Tighter line height for headlines, looser for body text:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;h1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; h2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; h3&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    line-height&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    line-height&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.6&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;vertical-rhythm&quot;&gt;Vertical Rhythm&lt;/h2&gt;
+&lt;p&gt;Consistent spacing creates visual harmony:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prose&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; *&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    margin-top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1.5&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prose&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; h2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    margin-top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 3&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;rem&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;font-loading&quot;&gt;Font Loading&lt;/h2&gt;
+&lt;p&gt;Use &lt;code&gt;font-display: swap&lt;/code&gt; to prevent invisible text:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;@font-face&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    font-family&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;#39;Geist&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    src&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; url&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;/fonts/Geist-Variable.woff2&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; format&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;woff2&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    font-display&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; swap&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;responsive-typography&quot;&gt;Responsive Typography&lt;/h2&gt;
+&lt;p&gt;Scale fonts based on viewport:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;html&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    font-size&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; clamp&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;16&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;vw&lt;/span&gt;&lt;span class=&quot;z-10 z-i&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 14&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 20&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This creates fluid typography that adapts to screen size.&lt;/p&gt;
+&lt;p&gt;Good typography is invisible—readers don&#39;t notice it, they just enjoy the content.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

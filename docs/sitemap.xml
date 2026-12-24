@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>/tanuki/docs/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/docs/components/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/docs/configuration/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/docs/customization/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/docs/deployment/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/docs/installation/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/docs/print/</loc>
+    </url>
+</urlset>

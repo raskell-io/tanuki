@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - release</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/release/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Fri, 27 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Welcome to Tanuki</title>
+          <pubDate>Fri, 27 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/welcome-to-tanuki/</link>
+          <guid>/tanuki/blog/blog/welcome-to-tanuki/</guid>
+          <description xml:base="/tanuki/blog/blog/welcome-to-tanuki/">&lt;h1 id=&quot;welcome-to-tanuki&quot;&gt;Welcome to Tanuki&lt;/h1&gt;
+&lt;p&gt;We&#39;re excited to introduce Tanuki, a new Zola theme that brings joy and whimsy to your documentation, books, and blogs.&lt;/p&gt;
+&lt;h2 id=&quot;why-tanuki&quot;&gt;Why Tanuki?&lt;/h2&gt;
+&lt;p&gt;The tanuki (Japanese raccoon dog) is a beloved creature in Japanese folklore, known for being playful, mischievous, and a little magical. We chose this name because our theme embodies those same qualities—it&#39;s fun to use, delightful to look at, and just a bit magical in how it transforms your content.&lt;/p&gt;
+&lt;h2 id=&quot;three-modes-one-theme&quot;&gt;Three Modes, One Theme&lt;/h2&gt;
+&lt;p&gt;Tanuki supports three distinct modes:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Documentation Mode&lt;/strong&gt; - Perfect for API docs and technical references&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;E-Book Mode&lt;/strong&gt; - Ideal for tutorials, courses, and long-form content&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Blog Mode&lt;/strong&gt; - Great for personal sites, portfolios, and announcements&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Each mode is optimized for its purpose while maintaining a consistent, cohesive design language.&lt;/p&gt;
+&lt;h2 id=&quot;features-you-ll-love&quot;&gt;Features You&#39;ll Love&lt;/h2&gt;
+&lt;h3 id=&quot;catppuccin-colors&quot;&gt;Catppuccin Colors&lt;/h3&gt;
+&lt;p&gt;We use the beautiful &lt;a rel=&quot;external&quot; href=&quot;https://github.com/catppuccin/catppuccin&quot;&gt;Catppuccin&lt;/a&gt; color palette, with Mocha for dark mode and Latte for light mode. The colors are warm, inviting, and easy on the eyes during long reading sessions.&lt;/p&gt;
+&lt;h3 id=&quot;nintendo-inspired-ux&quot;&gt;Nintendo-Inspired UX&lt;/h3&gt;
+&lt;p&gt;Inspired by games like Animal Crossing and Super Mario Odyssey, we&#39;ve added subtle animations and interactions that make using the theme feel delightful. Watch the theme toggle sparkle when you click it!&lt;/p&gt;
+&lt;h3 id=&quot;full-text-search&quot;&gt;Full-Text Search&lt;/h3&gt;
+&lt;p&gt;Press &lt;code&gt;/&lt;/code&gt; anywhere to search your entire site instantly. Powered by Elasticlunr, it&#39;s fast and works offline.&lt;/p&gt;
+&lt;h2 id=&quot;getting-started&quot;&gt;Getting Started&lt;/h2&gt;
+&lt;p&gt;Adding Tanuki to your project is simple:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; submodule add https://github.com/raskell-io/tanuki themes/tanuki&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then add to your &lt;code&gt;config.toml&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;toml&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;tanuki&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;extra&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mode&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;site&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;  # or &amp;quot;docs&amp;quot; or &amp;quot;book&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;what-s-next&quot;&gt;What&#39;s Next?&lt;/h2&gt;
+&lt;p&gt;We&#39;re just getting started! Upcoming features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;More theme color options&lt;/li&gt;
+&lt;li&gt;Additional page templates&lt;/li&gt;
+&lt;li&gt;Enhanced print stylesheets&lt;/li&gt;
+&lt;li&gt;Improved accessibility features&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Stay tuned for more updates, and happy building!&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

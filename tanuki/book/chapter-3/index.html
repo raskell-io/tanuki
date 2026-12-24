@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Chapter 3: JavaScript Essentials | The Tanuki Guide</title>
+
+    
+    
+    <meta name="description" content="Core JavaScript concepts every developer should know.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/book/chapter-3/">
+    <link rel="alternate" hreflang="en" href="/tanuki/book/chapter-3/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/book/chapter-3/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/book/chapter-3/">
+    
+    
+    <meta property="og:title" content="Chapter 3: JavaScript Essentials">
+    
+    
+    <meta property="og:description" content="Core JavaScript concepts every developer should know.">
+    
+    
+    <meta property="og:site_name" content="The Tanuki Guide">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/book/chapter-3/">
+    
+    
+    <meta name="twitter:title" content="Chapter 3: JavaScript Essentials">
+    
+    
+    <meta name="twitter:description" content="Core JavaScript concepts every developer should know.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/book#website",
+                "url": "/tanuki/book",
+                "name": "The Tanuki Guide",
+                "description": "E-book example for the Tanuki theme",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/book?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "raskell.io",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/book/chapter-3/#webpage",
+                "url": "/tanuki/book/chapter-3/",
+                "name": "Chapter 3: JavaScript Essentials",
+                "isPartOf": {
+                    "@id": "/tanuki/book#website"
+                },
+                "description": "Core JavaScript concepts every developer should know.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/book/chapter-3/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/book/chapter-3/#webpage"
+                },
+                "headline": "Chapter 3: JavaScript Essentials",
+                
+                "description": "Core JavaScript concepts every developer should know.",
+                
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                
+                "wordCount": 172,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "The Tanuki Guide",
+                "item": "/tanuki/book"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Art of Web Development",
+                "item": "/tanuki/book/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Chapter 3: JavaScript Essentials",
+                "item": "/tanuki/book/chapter-3/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/book/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/book/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/book/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/book/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-chapter-3">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--book" data-mode="book">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+
+        
+        
+
+        
+        
+        <button class="toc-toggle" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc-overlay" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 5H3"/>
+                <path d="M16 12H3"/>
+                <path d="M16 19H3"/>
+                <path d="M21 5h.01"/>
+                <path d="M21 12h.01"/>
+                <path d="M21 19h.01"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        <a href="/tanuki/book" class="header__logo" aria-label="The Tanuki Guide - Go to homepage">
+            
+            <span>The Tanuki Guide</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/book/chapter-2/" class="nav-button nav-button--prev" aria-label="Previous: Chapter 2: Modern CSS">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Chapter 2: Modern CSS
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/book/chapter-4/" class="nav-button nav-button--next" aria-label="Next: Chapter 4: Performance">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Chapter 4: Performance
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<article class="article" itemscope itemtype="https://schema.org/Article" aria-labelledby="article-title">
+    
+    <header class="article__header article__header--docs">
+        <h1 id="article-title" itemprop="headline">Chapter 3: JavaScript Essentials</h1>
+        
+        <p class="article__description" itemprop="description">Core JavaScript concepts every developer should know.</p>
+        
+    </header>
+
+    <div class="article__content" itemprop="articleBody">
+        <h1 id="chapter-3-javascript-essentials">Chapter 3: JavaScript Essentials</h1>
+<p>JavaScript is the programming language of the web. From simple interactions to complex single-page applications, JavaScript powers the dynamic experiences users expect.</p>
+<h2 id="variables-and-data-types">Variables and Data Types</h2>
+<p>JavaScript has three ways to declare variables:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">var</span><span> legacy</span><span class="z-5"> =</span><span class="z-7"> &quot;Avoid this in modern code&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">let</span><span> mutable</span><span class="z-5"> =</span><span class="z-7"> &quot;Can be reassigned&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> immutable</span><span class="z-5"> =</span><span class="z-7"> &quot;Cannot be reassigned&quot;</span><span class="z-4">;</span></span></code></pre><h3 id="primitive-types">Primitive Types</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// String</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> name</span><span class="z-5"> =</span><span class="z-7"> &quot;Tanuki&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Number (integers and floats)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> count</span><span class="z-5"> =</span><span class="z-16"> 42</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> price</span><span class="z-5"> =</span><span class="z-16"> 19.99</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Boolean</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> isActive</span><span class="z-5"> =</span><span class="z-16"> true</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Null and Undefined</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> empty</span><span class="z-5"> =</span><span class="z-9"> null</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">let</span><span> notAssigned</span><span class="z-4">;</span><span class="z-4 z-i"> // undefined</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Symbol (unique identifiers)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> id</span><span class="z-5"> =</span><span class="z-2 z-i"> Symbol</span><span>(</span><span class="z-7">&#39;id&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// BigInt (large integers)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> huge</span><span class="z-5"> =</span><span class="z-16"> 9007199254740991</span><span class="z-9">n</span><span class="z-4">;</span></span></code></pre><h2 id="functions">Functions</h2>
+<p>Functions are first-class citizens in JavaScript:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Function declaration</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> greet</span><span class="z-4">(</span><span class="z-10 z-i">name</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Function expression</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-2 z-i"> greet</span><span class="z-5"> =</span><span class="z-9"> function</span><span class="z-4">(</span><span class="z-10 z-i">name</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Arrow function</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-2 z-i"> greet</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">name</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Arrow function with body</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-2 z-i"> greet</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">name</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> greeting</span><span class="z-5"> =</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(greeting)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span> greeting</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h3 id="higher-order-functions">Higher-Order Functions</h3>
+<p>Functions that take or return other functions:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> numbers</span><span class="z-5"> =</span><span> [</span><span class="z-16">1</span><span class="z-4">,</span><span class="z-16"> 2</span><span class="z-4">,</span><span class="z-16"> 3</span><span class="z-4">,</span><span class="z-16"> 4</span><span class="z-4">,</span><span class="z-16"> 5</span><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// map: transform each element</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> doubled</span><span class="z-5"> =</span><span> numbers</span><span class="z-5">.</span><span class="z-2 z-i">map</span><span>(</span><span class="z-10 z-i">n</span><span class="z-9"> =&gt;</span><span> n</span><span class="z-5"> *</span><span class="z-16"> 2</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// [2, 4, 6, 8, 10]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// filter: keep elements that pass a test</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> evens</span><span class="z-5"> =</span><span> numbers</span><span class="z-5">.</span><span class="z-2 z-i">filter</span><span>(</span><span class="z-10 z-i">n</span><span class="z-9"> =&gt;</span><span> n</span><span class="z-5"> %</span><span class="z-16"> 2</span><span class="z-5"> ===</span><span class="z-16"> 0</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// [2, 4]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// reduce: combine elements into a single value</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> sum</span><span class="z-5"> =</span><span> numbers</span><span class="z-5">.</span><span class="z-2 z-i">reduce</span><span>(</span><span class="z-4">(</span><span class="z-10 z-i">acc</span><span class="z-4">,</span><span class="z-10 z-i"> n</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span> acc</span><span class="z-5"> +</span><span> n</span><span class="z-4">,</span><span class="z-16"> 0</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// 15</span></span></code></pre><h2 id="asynchronous-javascript">Asynchronous JavaScript</h2>
+<p>The web is inherently asynchronous. JavaScript provides several patterns for handling async operations.</p>
+<h3 id="promises">Promises</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> fetchUser</span><span class="z-4">(</span><span class="z-10 z-i">id</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-9 z-b"> new</span><span class="z-15 z-i"> Promise</span><span>(</span><span class="z-4">(</span><span class="z-10 z-i">resolve</span><span class="z-4">,</span><span class="z-10 z-i"> reject</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">            if</span><span> (id</span><span class="z-5"> &gt;</span><span class="z-16"> 0</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">                resolve</span><span>(</span><span class="z-4">{</span><span> id</span><span class="z-4">,</span><span> name</span><span class="z-5">:</span><span class="z-7"> &#39;Tanuki&#39;</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">            }</span><span class="z-9"> else</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">                reject</span><span>(</span><span class="z-9 z-b">new</span><span class="z-2 z-i"> Error</span><span>(</span><span class="z-7">&#39;Invalid ID&#39;</span><span>))</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">            }</span></span>
+<span class="giallo-l"><span class="z-4">        },</span><span class="z-16"> 1000</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">fetchUser</span><span>(</span><span class="z-16">1</span><span>)</span></span>
+<span class="giallo-l"><span class="z-5">    .</span><span class="z-2 z-i">then</span><span>(</span><span class="z-10 z-i">user</span><span class="z-9"> =&gt;</span><span> console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user</span><span class="z-5">.</span><span>name))</span></span>
+<span class="giallo-l"><span class="z-5">    .</span><span class="z-2 z-i">catch</span><span>(</span><span class="z-10 z-i">error</span><span class="z-9"> =&gt;</span><span> console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(error))</span><span class="z-4">;</span></span></code></pre><h3 id="async-await">Async/Await</h3>
+<p>A cleaner syntax for working with Promises:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">async function</span><span class="z-2 z-i"> displayUser</span><span class="z-4">(</span><span class="z-10 z-i">id</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-2 z-i"> fetchUser</span><span>(id)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user</span><span class="z-5">.</span><span>name)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Failed to fetch user:&#39;</span><span class="z-4">,</span><span> error)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="modules">Modules</h2>
+<p>Modern JavaScript uses ES Modules for code organization:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// math.js</span></span>
+<span class="giallo-l"><span class="z-9">export const</span><span> PI</span><span class="z-5"> =</span><span class="z-16"> 3.14159</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export function</span><span class="z-2 z-i"> add</span><span class="z-4">(</span><span class="z-10 z-i">a</span><span class="z-4">,</span><span class="z-10 z-i"> b</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span> a</span><span class="z-5"> +</span><span> b</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export default function</span><span class="z-2 z-i"> multiply</span><span class="z-4">(</span><span class="z-10 z-i">a</span><span class="z-4">,</span><span class="z-10 z-i"> b</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-10"> a</span><span class="z-5"> *</span><span class="z-10"> b</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// main.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> multiply</span><span class="z-4">, {</span><span> PI</span><span class="z-4">,</span><span> add</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;./math.js&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(PI)</span><span class="z-4">;</span><span class="z-4 z-i">           // 3.14159</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-2 z-i">add</span><span>(</span><span class="z-16">2</span><span class="z-4">,</span><span class="z-16"> 3</span><span>))</span><span class="z-4">;</span><span class="z-4 z-i">    // 5</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-2 z-i">multiply</span><span>(</span><span class="z-16">4</span><span class="z-4">,</span><span class="z-16"> 5</span><span>))</span><span class="z-4">;</span><span class="z-4 z-i"> // 20</span></span></code></pre><h2 id="the-dom-api">The DOM API</h2>
+<p>Interacting with the Document Object Model:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Selecting elements</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> button</span><span class="z-5"> =</span><span> document</span><span class="z-5">.</span><span class="z-2 z-i">querySelector</span><span>(</span><span class="z-7">&#39;.submit-btn&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> items</span><span class="z-5"> =</span><span> document</span><span class="z-5">.</span><span class="z-2 z-i">querySelectorAll</span><span>(</span><span class="z-7">&#39;.item&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Creating elements</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> div</span><span class="z-5"> =</span><span> document</span><span class="z-5">.</span><span class="z-2 z-i">createElement</span><span>(</span><span class="z-7">&#39;div&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>div</span><span class="z-5">.</span><span>className</span><span class="z-5"> =</span><span class="z-7"> &#39;card&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>div</span><span class="z-5">.</span><span>textContent</span><span class="z-5"> =</span><span class="z-7"> &#39;Hello!&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Modifying elements</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span>classList</span><span class="z-5">.</span><span class="z-2 z-i">add</span><span>(</span><span class="z-7">&#39;active&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span class="z-2 z-i">setAttribute</span><span>(</span><span class="z-7">&#39;disabled&#39;</span><span class="z-4">,</span><span class="z-16"> true</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span>style</span><span class="z-5">.</span><span>backgroundColor</span><span class="z-5"> =</span><span class="z-7"> &#39;blue&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Event handling</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;click&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    event</span><span class="z-5">.</span><span class="z-2 z-i">preventDefault</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Clicked!&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Appending to DOM</span></span>
+<span class="giallo-l"><span>document</span><span class="z-5">.</span><span>body</span><span class="z-5">.</span><span class="z-2 z-i">appendChild</span><span>(div)</span><span class="z-4">;</span></span></code></pre><h2 id="error-handling">Error Handling</h2>
+<p>Robust error handling is crucial:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> data</span><span class="z-5"> =</span><span class="z-16"> JSON</span><span class="z-5">.</span><span class="z-2 z-i">parse</span><span>(invalidJson)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    processData</span><span>(data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> SyntaxError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Invalid JSON:&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">.</span><span>message)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span class="z-9"> else</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        throw</span><span> error</span><span class="z-4">;</span><span class="z-4 z-i"> // Re-throw unexpected errors</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> finally</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    cleanup</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="summary">Summary</h2>
+<p>This chapter covered JavaScript fundamentals:</p>
+<ul>
+<li>Variables and data types</li>
+<li>Functions and higher-order functions</li>
+<li>Asynchronous programming with Promises and async/await</li>
+<li>ES Modules for code organization</li>
+<li>DOM manipulation</li>
+<li>Error handling</li>
+</ul>
+<blockquote>
+<p><strong>Remember</strong>: JavaScript is a multi-paradigm language. You can write imperative, functional, or object-oriented code. Choose the style that best fits your problem.</p>
+</blockquote>
+<p>In the next chapter, we'll explore performance optimization techniques.</p>
+
+    </div>
+
+    
+    
+    
+</article>
+
+
+
+<nav class="page-nav" aria-label="Page navigation">
+    
+
+    
+</nav>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+    
+
+
+<div id="toc-overlay" class="toc-overlay" aria-hidden="true" role="dialog" aria-label="Table of Contents">
+    <div class="toc-overlay__backdrop"></div>
+    <div class="toc-overlay__panel">
+        <div class="toc-overlay__header">
+            <h2 class="toc-overlay__title">The Tanuki Guide</h2>
+            <button class="toc-overlay__close" aria-label="Close table of contents">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="toc-overlay__nav" aria-label="Book chapters">
+            
+
+            
+            
+            
+            <ul class="toc-overlay__list">
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/" class="toc-overlay__link toc-overlay__link--section">
+                        The Art of Web Development
+                    </a>
+                </li>
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-1/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 1</span>
+                        <span class="toc-overlay__page-title">Chapter 1: The Foundation</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-2/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 2</span>
+                        <span class="toc-overlay__page-title">Chapter 2: Modern CSS</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-3/" class="toc-overlay__link toc-overlay__link--active">
+                        <span class="toc-overlay__chapter">Chapter 3</span>
+                        <span class="toc-overlay__page-title">Chapter 3: JavaScript Essentials</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-4/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 4</span>
+                        <span class="toc-overlay__page-title">Chapter 4: Performance</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-5/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 5</span>
+                        <span class="toc-overlay__page-title">Chapter 5: Accessibility</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/print/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 6</span>
+                        <span class="toc-overlay__page-title">Print Version</span>
+                    </a>
+                </li>
+                
+                
+            </ul>
+            
+            
+        </nav>
+
+        
+        <div class="toc-overlay__footer">
+            
+            
+
+            
+            
+            <div class="toc-overlay__action">
+                <span class="toc-overlay__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="toc-overlay__github" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+
+            
+            
+            <a href="/tanuki/book/print?auto=true" class="toc-overlay__print" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect width="12" height="8" x="6" y="14"/>
+                </svg>
+                <span>Print all pages</span>
+            </a>
+            
+        </div>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    <script src="/tanuki/book/js/theme.js" defer></script>
+    <script src="/tanuki/book/js/navigation.js" defer></script>
+    
+    
+    <script src="/tanuki/book/js/code.js" defer></script>
+
+    
+    <script src="/tanuki/book/elasticlunr.min.js"></script>
+    <script src="/tanuki/book/search_index.en.js"></script>
+    <script src="/tanuki/book/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>

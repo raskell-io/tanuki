@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Building Accessible Websites: A Practical Guide | Alex Chen</title>
+
+    
+    
+    <meta name="description" content="Accessibility isn&#39;t optional—it&#39;s essential. Learn the practical steps to make your website usable by everyone.">
+    
+
+    
+    
+    <meta name="keywords" content="accessibility, html, design">
+    
+
+    
+    
+    <meta name="author" content="Alex Chen">
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/blog/blog/building-accessible-websites/">
+    <link rel="alternate" hreflang="en" href="/tanuki/blog/blog/building-accessible-websites/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/blog/blog/building-accessible-websites/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/blog/blog/building-accessible-websites/">
+    
+    
+    <meta property="og:title" content="Building Accessible Websites: A Practical Guide">
+    
+    
+    <meta property="og:description" content="Accessibility isn&#39;t optional—it&#39;s essential. Learn the practical steps to make your website usable by everyone.">
+    
+    
+    <meta property="og:site_name" content="Alex Chen">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    <meta property="article:published_time" content="2024-12-12T00:00:00">
+    
+    
+    
+    
+    <meta property="article:tag" content="accessibility">
+    
+    <meta property="article:tag" content="html">
+    
+    <meta property="article:tag" content="design">
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/blog/blog/building-accessible-websites/">
+    
+    
+    <meta name="twitter:title" content="Building Accessible Websites: A Practical Guide">
+    
+    
+    <meta name="twitter:description" content="Accessibility isn&#39;t optional—it&#39;s essential. Learn the practical steps to make your website usable by everyone.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/blog#website",
+                "url": "/tanuki/blog",
+                "name": "Alex Chen",
+                "description": "Software developer writing about web technologies, design, and the craft of building things.",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Alex Chen",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/blog/blog/building-accessible-websites/#webpage",
+                "url": "/tanuki/blog/blog/building-accessible-websites/",
+                "name": "Building Accessible Websites: A Practical Guide",
+                "isPartOf": {
+                    "@id": "/tanuki/blog#website"
+                },
+                "description": "Accessibility isn&#39;t optional—it&#39;s essential. Learn the practical steps to make your website usable by everyone.",
+                "inLanguage": "en"
+                ,
+                "datePublished": "2024-12-12"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/blog/blog/building-accessible-websites/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/blog/blog/building-accessible-websites/#webpage"
+                },
+                "headline": "Building Accessible Websites: A Practical Guide",
+                
+                "description": "Accessibility isn&#39;t optional—it&#39;s essential. Learn the practical steps to make your website usable by everyone.",
+                
+                
+                "datePublished": "2024-12-12T00:00:00",
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                "keywords": "accessibility, html, design",
+                
+                
+                "wordCount": 219,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alex Chen",
+                "item": "/tanuki/blog"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Home",
+                "item": "/tanuki/blog/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "/tanuki/blog/blog/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Building Accessible Websites: A Practical Guide",
+                "item": "/tanuki/blog/blog/building-accessible-websites/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/blog/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/blog/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/blog/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/blog/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+    <link rel="alternate" type="application/rss+xml" title="Alex Chen" href="/tanuki/blog/rss.xml">
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            var colorSchemeKey = 'ThemeColorScheme';
+            var colorSchemeItem = localStorage.getItem(colorSchemeKey) || 'auto';
+            var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+            // Set theme setting (light/dark/auto)
+            document.documentElement.dataset.themeSetting = colorSchemeItem;
+
+            // Set effective theme (light/dark)
+            if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+                document.documentElement.dataset.userColorScheme = 'dark';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.dataset.userColorScheme = 'light';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-building-accessible-websites">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--blog" data-mode="blog">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="navbar" role="banner">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <a class="brand" href="/tanuki/blog" aria-label="Alex Chen Home">
+                    
+                    <span class="brand-text">Alex Chen</span>
+                </a>
+            </div>
+            <nav class="flex nav-links" role="navigation" aria-label="Main navigation">
+                
+                    
+                    <a href="/tanuki/blog/blog/">Blog</a>
+                    
+                    <a href="/tanuki/blog/projects/">Projects</a>
+                    
+                    <a href="/tanuki/blog/about/">About</a>
+                    
+                
+                
+                <button class="search-toggle" type="button" aria-label="Search" title="Search (/)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </button>
+                
+                
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-live="polite" title="Toggle theme">
+                    <span class="theme-toggle__icons">
+                        <span class="theme-toggle__sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__auto" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a7 7 0 1 0 7 7"/>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+                
+            </nav>
+            <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <nav class="mobile-menu-content" role="navigation" aria-label="Mobile navigation">
+        
+            
+            <a href="/tanuki/blog/blog/">Blog</a>
+            
+            <a href="/tanuki/blog/projects/">Projects</a>
+            
+            <a href="/tanuki/blog/about/">About</a>
+            
+        
+        
+        <button class="search-toggle mobile-search-toggle" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="search-label">Search</span>
+        </button>
+        
+        
+        <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icons">
+                <span class="theme-toggle__sun" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__moon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__auto" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a7 7 0 1 0 7 7"/>
+                    </svg>
+                </span>
+            </span>
+            <span class="theme-label">Toggle theme</span>
+        </button>
+        
+    </nav>
+</div>
+
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search</h2>
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input type="search" class="search__input" placeholder="Search articles..." autocomplete="off" aria-label="Search query">
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search__results" role="listbox" aria-label="Search results"></div>
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span class="search__hint"><kbd>↵</kbd> Select</span>
+                <span class="search__hint"><kbd>esc</kbd> Close</span>
+            </nav>
+        </footer>
+    </div>
+</div>
+
+
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/blog/blog/css-grid-vs-flexbox/" class="nav-button nav-button--prev" aria-label="Previous: CSS Grid vs Flexbox: When to Use Each">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            CSS Grid vs Flexbox: When to U…
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/blog/blog/git-workflow-for-content/" class="nav-button nav-button--next" aria-label="Next: Git Workflow for Content Teams">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Git Workflow for Content Teams
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<div class="container">
+    <article>
+        <header class="article-header">
+            <div class="thumb">
+                <div>
+                    <h1>Building Accessible Websites: A Practical Guide</h1>
+                    <div class="post-meta">
+                        <div class="meta-line">
+                            
+                            <span class="author">Alex Chen</span>
+                            
+                            
+                            <span class="separator">·</span>
+                            <time>December 12, 2024</time>
+                            
+                            
+                            <span class="separator">·</span>
+                            <span class="reading-time">1 min read</span>
+                            
+                        </div>
+                        
+                        <div class="article-taxonomies">
+                            
+                            <div class="tags">
+                                
+                                <a href="/tanuki/blog/tags/accessibility/" class="tag">accessibility</a>
+                                
+                                <a href="/tanuki/blog/tags/html/" class="tag">html</a>
+                                
+                                <a href="/tanuki/blog/tags/design/" class="tag">design</a>
+                                
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+    </article>
+
+    <div class="article-post">
+        <h1 id="building-accessible-websites-a-practical-guide">Building Accessible Websites: A Practical Guide</h1>
+<p>Web accessibility ensures your site works for everyone, including people with disabilities. Here's how to do it right.</p>
+<h2 id="semantic-html">Semantic HTML</h2>
+<p>Use the right elements for the job:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Bad --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;button&quot;</span><span class="z-15"> onclick</span><span class="z-5">=</span><span class="z-7">&quot;</span><span class="z-2 z-i">submit</span><span>()&quot;</span><span class="z-5">&gt;</span><span>Submit</span><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Good --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">button</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;submit&quot;</span><span class="z-5">&gt;</span><span>Submit</span><span class="z-5">&lt;/</span><span class="z-2">button</span><span class="z-5">&gt;</span></span></code></pre>
+<p>Semantic elements provide built-in accessibility features that <code>div</code>s don't have.</p>
+<h2 id="keyboard-navigation">Keyboard Navigation</h2>
+<p>Everything clickable should be keyboard accessible:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* Make focus visible */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span> solid</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--accent</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">    outline-offset</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">/* Don&#39;t hide focus outlines */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4">:</span><span class="z-5">not</span><span class="z-4">(:</span><span class="z-5">focus-visible</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span> none</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus-visible</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span> solid</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--accent</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre>
+<p>Test your site using only the keyboard: Tab, Shift+Tab, Enter, and Escape should work everywhere.</p>
+<h2 id="alt-text-for-images">Alt Text for Images</h2>
+<p>Every image needs alt text:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Informative image --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;chart.png&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;Sales increased 50% in Q4 2024&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Decorative image --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;divider.png&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;&quot;</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;presentation&quot;</span><span class="z-5">&gt;</span></span></code></pre>
+<p>If an image is decorative, use an empty alt attribute.</p>
+<h2 id="color-contrast">Color Contrast</h2>
+<p>Ensure sufficient contrast between text and background:</p>
+<ul>
+<li><strong>4.5:1</strong> minimum for normal text</li>
+<li><strong>3:1</strong> minimum for large text (18px+ or 14px+ bold)</li>
+</ul>
+<p>Don't rely on color alone to convey information:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Bad: color only --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">span</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;error&quot;</span><span class="z-5">&gt;</span><span>Invalid email</span><span class="z-5">&lt;/</span><span class="z-2">span</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Good: color + icon + text --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">span</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;error&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">svg</span><span class="z-15"> aria-hidden</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span><span class="z-5">&gt;</span><span class="z-4 z-i">&lt;!-- error icon --&gt;</span><span class="z-5">&lt;/</span><span class="z-2">svg</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Invalid email address</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">span</span><span class="z-5">&gt;</span></span></code></pre><h2 id="aria-labels">ARIA Labels</h2>
+<p>Use ARIA when HTML semantics aren't enough:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">button</span><span class="z-15"> aria-label</span><span class="z-5">=</span><span class="z-7">&quot;Close dialog&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">svg</span><span class="z-5">&gt;</span><span class="z-4 z-i">&lt;!-- X icon --&gt;</span><span class="z-5">&lt;/</span><span class="z-2">svg</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">button</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">nav</span><span class="z-15"> aria-label</span><span class="z-5">=</span><span class="z-7">&quot;Main navigation&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    &lt;!-- links --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">nav</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;alert&quot;</span><span class="z-15"> aria-live</span><span class="z-5">=</span><span class="z-7">&quot;polite&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Your changes have been saved.</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span></code></pre>
+<p>But remember: <strong>no ARIA is better than bad ARIA</strong>.</p>
+<h2 id="skip-links">Skip Links</h2>
+<p>Let keyboard users skip repetitive navigation:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">a</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;#main-content&quot;</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;skip-link&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Skip to main content</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">a</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- ... navigation ... --&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">main</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;main-content&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    &lt;!-- content --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">main</span><span class="z-5">&gt;</span></span></code></pre><pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">skip-link</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    position</span><span class="z-5">:</span><span> absolute</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    top</span><span class="z-5">:</span><span class="z-16"> -100%</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">skip-link</span><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    top</span><span class="z-5">:</span><span class="z-16"> 0</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="testing-accessibility">Testing Accessibility</h2>
+<p>Use these tools:</p>
+<ul>
+<li><strong>axe DevTools</strong>: Browser extension for automated testing</li>
+<li><strong>WAVE</strong>: Web accessibility evaluation tool</li>
+<li><strong>Screen readers</strong>: VoiceOver (Mac), NVDA (Windows)</li>
+</ul>
+<p>Run <code>lighthouse</code> in Chrome DevTools for an accessibility audit.</p>
+<h2 id="quick-wins">Quick Wins</h2>
+<ol>
+<li>Add <code>lang</code> attribute to <code>&lt;html&gt;</code></li>
+<li>Use descriptive link text (not "click here")</li>
+<li>Ensure form inputs have labels</li>
+<li>Add captions to videos</li>
+<li>Test at 200% zoom</li>
+</ol>
+<p>Accessibility benefits everyone—not just users with disabilities.</p>
+
+    </div>
+</div>
+
+<div class="container">
+    <nav class="flex container suggested">
+        
+        <a rel="prev" href="/tanuki/blog/blog/css-grid-vs-flexbox/" title="Previous post (older)">
+            <span>← Previous</span>
+            <strong>CSS Grid vs Flexbox: When to Use Each</strong>
+        </a>
+        
+
+        
+        <a rel="next" href="/tanuki/blog/blog/git-workflow-for-content/" title="Next post (newer)">
+            <span>Next →</span>
+            <strong>Git Workflow for Content Teams</strong>
+        </a>
+        
+    </nav>
+</div>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+
+
+
+<footer class="footer flex" role="contentinfo">
+    <section class="container">
+        <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+            
+            <a href="/tanuki/blog/rss.xml">RSS</a>
+            
+        </nav>
+    </section>
+    <script src="/tanuki/blog/js/app.js"></script>
+</footer>
+
+
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/blog/js/anchors.js"></script>
+    <script src="/tanuki/blog/js/scroll-to-top.js"></script>
+
+    
+    <script src="/tanuki/blog/elasticlunr.min.js"></script>
+    <script src="/tanuki/blog/search_index.en.js"></script>
+    <script src="/tanuki/blog/js/search-raskell.js"></script>
+    
+    
+
+    
+</body>
+</html>

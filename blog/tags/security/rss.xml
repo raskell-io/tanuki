@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - security</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/security/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Wed, 18 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Why Static Sites Are Making a Comeback</title>
+          <pubDate>Wed, 18 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/why-static-sites/</link>
+          <guid>/tanuki/blog/blog/why-static-sites/</guid>
+          <description xml:base="/tanuki/blog/blog/why-static-sites/">&lt;h1 id=&quot;why-static-sites-are-making-a-comeback&quot;&gt;Why Static Sites Are Making a Comeback&lt;/h1&gt;
+&lt;p&gt;In an era of complex web applications, static sites are experiencing a renaissance. Here&#39;s why.&lt;/p&gt;
+&lt;h2 id=&quot;performance&quot;&gt;Performance&lt;/h2&gt;
+&lt;p&gt;Static sites are &lt;em&gt;fast&lt;/em&gt;. There&#39;s no database to query, no server-side rendering to wait for. Your HTML, CSS, and JavaScript are served directly from a CDN, often in under 100ms.&lt;/p&gt;
+&lt;p&gt;Compare this to a typical WordPress site that might take 2-3 seconds to generate a page.&lt;/p&gt;
+&lt;h2 id=&quot;security&quot;&gt;Security&lt;/h2&gt;
+&lt;p&gt;With no database and no server-side code, the attack surface shrinks dramatically:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;No SQL injection&lt;/li&gt;
+&lt;li&gt;No server-side vulnerabilities&lt;/li&gt;
+&lt;li&gt;No CMS to keep patched&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Your site is essentially a folder of files. There&#39;s nothing to hack.&lt;/p&gt;
+&lt;h2 id=&quot;cost&quot;&gt;Cost&lt;/h2&gt;
+&lt;p&gt;Static hosting is cheap—often free:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GitHub Pages&lt;/strong&gt;: Free&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cloudflare Pages&lt;/strong&gt;: Free&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Netlify&lt;/strong&gt;: Free tier available&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vercel&lt;/strong&gt;: Free tier available&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;No server to maintain. No database to pay for. No DevOps headaches.&lt;/p&gt;
+&lt;h2 id=&quot;developer-experience&quot;&gt;Developer Experience&lt;/h2&gt;
+&lt;p&gt;Modern static site generators like Zola, Hugo, and Eleventy offer:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hot reload&lt;/strong&gt; during development&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Markdown&lt;/strong&gt; for content&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Git-based workflows&lt;/strong&gt; for versioning&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Build previews&lt;/strong&gt; for pull requests&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;when-static-doesn-t-work&quot;&gt;When Static Doesn&#39;t Work&lt;/h2&gt;
+&lt;p&gt;Static sites aren&#39;t for everything. You&#39;ll still need a server for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;User authentication&lt;/li&gt;
+&lt;li&gt;Real-time features&lt;/li&gt;
+&lt;li&gt;Dynamic content that changes per-user&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;But for blogs, documentation, marketing sites, and portfolios? Static is hard to beat.&lt;/p&gt;
+&lt;h2 id=&quot;the-jamstack-approach&quot;&gt;The JAMstack Approach&lt;/h2&gt;
+&lt;p&gt;The JAMstack (JavaScript, APIs, Markup) architecture extends static sites with:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Client-side JavaScript for interactivity&lt;/li&gt;
+&lt;li&gt;Third-party APIs for dynamic features&lt;/li&gt;
+&lt;li&gt;Pre-rendered markup for speed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This gives you the best of both worlds: static performance with dynamic capabilities.&lt;/p&gt;
+&lt;h2 id=&quot;getting-started&quot;&gt;Getting Started&lt;/h2&gt;
+&lt;p&gt;Ready to try static? Zola is a great starting point:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Install Zola&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;brew&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; install zola&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Create a new site&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;zola&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; init my-site&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12 z-i&quot;&gt;cd&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; my-site&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Start the dev server&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;zola&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; serve&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The future is static—and it&#39;s faster than ever.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

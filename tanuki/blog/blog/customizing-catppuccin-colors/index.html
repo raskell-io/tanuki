@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Customizing Catppuccin Colors | Alex Chen</title>
+
+    
+    
+    <meta name="description" content="Learn how to customize the Tanuki theme&#39;s color palette using CSS custom properties.">
+    
+
+    
+    
+    <meta name="keywords" content="tutorial, css, theming">
+    
+
+    
+    
+    <meta name="author" content="Alex Chen">
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/blog/blog/customizing-catppuccin-colors/">
+    <link rel="alternate" hreflang="en" href="/tanuki/blog/blog/customizing-catppuccin-colors/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/blog/blog/customizing-catppuccin-colors/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/blog/blog/customizing-catppuccin-colors/">
+    
+    
+    <meta property="og:title" content="Customizing Catppuccin Colors">
+    
+    
+    <meta property="og:description" content="Learn how to customize the Tanuki theme&#39;s color palette using CSS custom properties.">
+    
+    
+    <meta property="og:site_name" content="Alex Chen">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    <meta property="article:published_time" content="2024-12-25T00:00:00">
+    
+    
+    
+    
+    <meta property="article:tag" content="tutorial">
+    
+    <meta property="article:tag" content="css">
+    
+    <meta property="article:tag" content="theming">
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/blog/blog/customizing-catppuccin-colors/">
+    
+    
+    <meta name="twitter:title" content="Customizing Catppuccin Colors">
+    
+    
+    <meta name="twitter:description" content="Learn how to customize the Tanuki theme&#39;s color palette using CSS custom properties.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/blog#website",
+                "url": "/tanuki/blog",
+                "name": "Alex Chen",
+                "description": "Software developer writing about web technologies, design, and the craft of building things.",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Alex Chen",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/blog/blog/customizing-catppuccin-colors/#webpage",
+                "url": "/tanuki/blog/blog/customizing-catppuccin-colors/",
+                "name": "Customizing Catppuccin Colors",
+                "isPartOf": {
+                    "@id": "/tanuki/blog#website"
+                },
+                "description": "Learn how to customize the Tanuki theme&#39;s color palette using CSS custom properties.",
+                "inLanguage": "en"
+                ,
+                "datePublished": "2024-12-25"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/blog/blog/customizing-catppuccin-colors/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/blog/blog/customizing-catppuccin-colors/#webpage"
+                },
+                "headline": "Customizing Catppuccin Colors",
+                
+                "description": "Learn how to customize the Tanuki theme&#39;s color palette using CSS custom properties.",
+                
+                
+                "datePublished": "2024-12-25T00:00:00",
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                "keywords": "tutorial, css, theming",
+                
+                
+                "wordCount": 301,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alex Chen",
+                "item": "/tanuki/blog"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Home",
+                "item": "/tanuki/blog/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "/tanuki/blog/blog/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Customizing Catppuccin Colors",
+                "item": "/tanuki/blog/blog/customizing-catppuccin-colors/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/blog/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/blog/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/blog/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/blog/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+    <link rel="alternate" type="application/rss+xml" title="Alex Chen" href="/tanuki/blog/rss.xml">
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            var colorSchemeKey = 'ThemeColorScheme';
+            var colorSchemeItem = localStorage.getItem(colorSchemeKey) || 'auto';
+            var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+            // Set theme setting (light/dark/auto)
+            document.documentElement.dataset.themeSetting = colorSchemeItem;
+
+            // Set effective theme (light/dark)
+            if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+                document.documentElement.dataset.userColorScheme = 'dark';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.dataset.userColorScheme = 'light';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-customizing-catppuccin-colors">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--blog" data-mode="blog">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="navbar" role="banner">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <a class="brand" href="/tanuki/blog" aria-label="Alex Chen Home">
+                    
+                    <span class="brand-text">Alex Chen</span>
+                </a>
+            </div>
+            <nav class="flex nav-links" role="navigation" aria-label="Main navigation">
+                
+                    
+                    <a href="/tanuki/blog/blog/">Blog</a>
+                    
+                    <a href="/tanuki/blog/projects/">Projects</a>
+                    
+                    <a href="/tanuki/blog/about/">About</a>
+                    
+                
+                
+                <button class="search-toggle" type="button" aria-label="Search" title="Search (/)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </button>
+                
+                
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-live="polite" title="Toggle theme">
+                    <span class="theme-toggle__icons">
+                        <span class="theme-toggle__sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__auto" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a7 7 0 1 0 7 7"/>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+                
+            </nav>
+            <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <nav class="mobile-menu-content" role="navigation" aria-label="Mobile navigation">
+        
+            
+            <a href="/tanuki/blog/blog/">Blog</a>
+            
+            <a href="/tanuki/blog/projects/">Projects</a>
+            
+            <a href="/tanuki/blog/about/">About</a>
+            
+        
+        
+        <button class="search-toggle mobile-search-toggle" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="search-label">Search</span>
+        </button>
+        
+        
+        <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icons">
+                <span class="theme-toggle__sun" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__moon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__auto" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a7 7 0 1 0 7 7"/>
+                    </svg>
+                </span>
+            </span>
+            <span class="theme-label">Toggle theme</span>
+        </button>
+        
+    </nav>
+</div>
+
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search</h2>
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input type="search" class="search__input" placeholder="Search articles..." autocomplete="off" aria-label="Search query">
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search__results" role="listbox" aria-label="Search results"></div>
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span class="search__hint"><kbd>↵</kbd> Select</span>
+                <span class="search__hint"><kbd>esc</kbd> Close</span>
+            </nav>
+        </footer>
+    </div>
+</div>
+
+
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/blog/blog/docker-essentials/" class="nav-button nav-button--prev" aria-label="Previous: Docker Essentials for Developers">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Docker Essentials for Develope…
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/blog/blog/api-design-best-practices/" class="nav-button nav-button--next" aria-label="Next: REST API Design Best Practices">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            REST API Design Best Practices
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<div class="container">
+    <article>
+        <header class="article-header">
+            <div class="thumb">
+                <div>
+                    <h1>Customizing Catppuccin Colors</h1>
+                    <div class="post-meta">
+                        <div class="meta-line">
+                            
+                            <span class="author">Alex Chen</span>
+                            
+                            
+                            <span class="separator">·</span>
+                            <time>December 25, 2024</time>
+                            
+                            
+                            <span class="separator">·</span>
+                            <span class="reading-time">2 min read</span>
+                            
+                        </div>
+                        
+                        <div class="article-taxonomies">
+                            
+                            <div class="tags">
+                                
+                                <a href="/tanuki/blog/tags/tutorial/" class="tag">tutorial</a>
+                                
+                                <a href="/tanuki/blog/tags/css/" class="tag">css</a>
+                                
+                                <a href="/tanuki/blog/tags/theming/" class="tag">theming</a>
+                                
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+    </article>
+
+    <div class="article-post">
+        <h1 id="customizing-catppuccin-colors">Customizing Catppuccin Colors</h1>
+<p>Tanuki uses the <a rel="external" href="https://github.com/catppuccin/catppuccin">Catppuccin</a> color palette, a soothing pastel theme that's easy on the eyes. But what if you want to customize it?</p>
+<h2 id="understanding-the-color-system">Understanding the Color System</h2>
+<p>Tanuki uses CSS custom properties (variables) for all colors. This makes customization straightforward—just override the variables you want to change.</p>
+<h3 id="the-base-palette">The Base Palette</h3>
+<p>Each Catppuccin flavor (Latte for light, Mocha for dark) includes:</p>
+<table><thead><tr><th>Variable</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>--ctp-base</code></td><td>Main background</td></tr>
+<tr><td><code>--ctp-mantle</code></td><td>Secondary background</td></tr>
+<tr><td><code>--ctp-crust</code></td><td>Tertiary background</td></tr>
+<tr><td><code>--ctp-surface0/1/2</code></td><td>Surface layers</td></tr>
+<tr><td><code>--ctp-overlay0/1/2</code></td><td>Overlay layers</td></tr>
+<tr><td><code>--ctp-text</code></td><td>Primary text</td></tr>
+<tr><td><code>--ctp-subtext0/1</code></td><td>Secondary text</td></tr>
+</tbody></table>
+<h3 id="accent-colors">Accent Colors</h3>
+<p>The fun colors for highlights and accents:</p>
+<ul>
+<li><code>--ctp-rosewater</code> - Soft pink</li>
+<li><code>--ctp-flamingo</code> - Coral</li>
+<li><code>--ctp-pink</code> - Vibrant pink</li>
+<li><code>--ctp-mauve</code> - Purple (default accent)</li>
+<li><code>--ctp-red</code> - Error/danger</li>
+<li><code>--ctp-maroon</code> - Deep red</li>
+<li><code>--ctp-peach</code> - Orange</li>
+<li><code>--ctp-yellow</code> - Warning/highlight</li>
+<li><code>--ctp-green</code> - Success</li>
+<li><code>--ctp-teal</code> - Teal</li>
+<li><code>--ctp-sky</code> - Light blue</li>
+<li><code>--ctp-sapphire</code> - Blue</li>
+<li><code>--ctp-blue</code> - Primary blue</li>
+<li><code>--ctp-lavender</code> - Soft purple</li>
+</ul>
+<h2 id="changing-the-accent-color">Changing the Accent Color</h2>
+<p>The simplest customization is changing the accent color. Create a custom CSS file:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* static/css/custom.css */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">root</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">  --color-accent</span><span class="z-5">:</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--ctp-pink</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">  --color-accent-hover</span><span class="z-5">:</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--ctp-pink</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre>
+<p>Then include it in your <code>config.toml</code>:</p>
+<pre class="giallo z-code" data-lang="toml"><code data-lang="toml"><span class="giallo-l"><span class="z-4">[</span><span>extra</span><span class="z-4">]</span></span>
+<span class="giallo-l"><span>stylesheets</span><span class="z-5"> =</span><span class="z-4"> [</span><span class="z-7">&quot;css/custom.css&quot;</span><span class="z-4">]</span></span></code></pre><h2 id="creating-a-custom-theme">Creating a Custom Theme</h2>
+<p>Want something more dramatic? Override the entire palette:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* A &quot;cyberpunk&quot; variant */</span></span>
+<span class="giallo-l"><span class="z-4">[</span><span class="z-15">data-theme</span><span class="z-5">=</span><span class="z-7">&quot;dark&quot;</span><span class="z-4">] {</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-base</span><span class="z-5">:</span><span class="z-4"> #</span><span>0a0a0f</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-mantle</span><span class="z-5">:</span><span class="z-4"> #</span><span>12121a</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-crust</span><span class="z-5">:</span><span class="z-4"> #</span><span>08080c</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-text</span><span class="z-5">:</span><span class="z-4"> #</span><span>00ff9f</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-subtext0</span><span class="z-5">:</span><span class="z-4"> #</span><span>00cc7f</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-mauve</span><span class="z-5">:</span><span class="z-4"> #</span><span>ff00ff</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-pink</span><span class="z-5">:</span><span class="z-4"> #</span><span>ff1493</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="using-other-catppuccin-flavors">Using Other Catppuccin Flavors</h2>
+<p>Catppuccin has four flavors: Latte, Frappé, Macchiato, and Mocha. Tanuki uses Latte (light) and Mocha (dark) by default, but you can switch to others.</p>
+<h3 id="using-macchiato-for-dark-mode">Using Macchiato for Dark Mode</h3>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">[</span><span class="z-15">data-theme</span><span class="z-5">=</span><span class="z-7">&quot;dark&quot;</span><span class="z-4">] {</span></span>
+<span class="giallo-l"><span class="z-4 z-i">  /* Macchiato base colors */</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-rosewater</span><span class="z-5">:</span><span class="z-4"> #</span><span>f4dbd6</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-flamingo</span><span class="z-5">:</span><span class="z-4"> #</span><span>f0c6c6</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-pink</span><span class="z-5">:</span><span class="z-4"> #</span><span>f5bde6</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-mauve</span><span class="z-5">:</span><span class="z-4"> #</span><span>c6a0f6</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-red</span><span class="z-5">:</span><span class="z-4"> #</span><span>ed8796</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-maroon</span><span class="z-5">:</span><span class="z-4"> #</span><span>ee99a0</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-peach</span><span class="z-5">:</span><span class="z-4"> #</span><span>f5a97f</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-yellow</span><span class="z-5">:</span><span class="z-4"> #</span><span>eed49f</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-green</span><span class="z-5">:</span><span class="z-4"> #</span><span>a6da95</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-teal</span><span class="z-5">:</span><span class="z-4"> #</span><span>8bd5ca</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-sky</span><span class="z-5">:</span><span class="z-4"> #</span><span>91d7e3</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-sapphire</span><span class="z-5">:</span><span class="z-4"> #</span><span>7dc4e4</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-blue</span><span class="z-5">:</span><span class="z-4"> #</span><span>8aadf4</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-lavender</span><span class="z-5">:</span><span class="z-4"> #</span><span>b7bdf8</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-text</span><span class="z-5">:</span><span class="z-4"> #</span><span>cad3f5</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-subtext1</span><span class="z-5">:</span><span class="z-4"> #</span><span>b8c0e0</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-subtext0</span><span class="z-5">:</span><span class="z-4"> #</span><span>a5adcb</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-overlay2</span><span class="z-5">:</span><span class="z-4"> #</span><span>939ab7</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-overlay1</span><span class="z-5">:</span><span class="z-4"> #</span><span>8087a2</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-overlay0</span><span class="z-5">:</span><span class="z-4"> #</span><span>6e738d</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-surface2</span><span class="z-5">:</span><span class="z-4"> #</span><span>5b6078</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-surface1</span><span class="z-5">:</span><span class="z-4"> #</span><span>494d64</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-surface0</span><span class="z-5">:</span><span class="z-4"> #</span><span>363a4f</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-base</span><span class="z-5">:</span><span class="z-4"> #</span><span>24273a</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-mantle</span><span class="z-5">:</span><span class="z-4"> #</span><span>1e2030</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">  --ctp-crust</span><span class="z-5">:</span><span class="z-4"> #</span><span>181926</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="tips-for-color-customization">Tips for Color Customization</h2>
+<ol>
+<li><strong>Maintain contrast</strong> - Ensure text remains readable against backgrounds</li>
+<li><strong>Test both modes</strong> - Check your changes in both light and dark themes</li>
+<li><strong>Use the palette</strong> - Stick to Catppuccin colors for a cohesive look</li>
+<li><strong>Consider accessibility</strong> - WCAG recommends 4.5:1 contrast for normal text</li>
+</ol>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a rel="external" href="https://github.com/catppuccin/catppuccin">Catppuccin GitHub</a></li>
+<li><a rel="external" href="https://catppuccin.com/palette">Catppuccin Palette</a></li>
+<li><a rel="external" href="https://webaim.org/resources/contrastchecker/">Contrast Checker</a></li>
+</ul>
+<p>Happy theming!</p>
+
+    </div>
+</div>
+
+<div class="container">
+    <nav class="flex container suggested">
+        
+        <a rel="prev" href="/tanuki/blog/blog/docker-essentials/" title="Previous post (older)">
+            <span>← Previous</span>
+            <strong>Docker Essentials for Developers</strong>
+        </a>
+        
+
+        
+        <a rel="next" href="/tanuki/blog/blog/api-design-best-practices/" title="Next post (newer)">
+            <span>Next →</span>
+            <strong>REST API Design Best Practices</strong>
+        </a>
+        
+    </nav>
+</div>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+
+
+
+<footer class="footer flex" role="contentinfo">
+    <section class="container">
+        <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+            
+            <a href="/tanuki/blog/rss.xml">RSS</a>
+            
+        </nav>
+    </section>
+    <script src="/tanuki/blog/js/app.js"></script>
+</footer>
+
+
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/blog/js/anchors.js"></script>
+    <script src="/tanuki/blog/js/scroll-to-top.js"></script>
+
+    
+    <script src="/tanuki/blog/elasticlunr.min.js"></script>
+    <script src="/tanuki/blog/search_index.en.js"></script>
+    <script src="/tanuki/blog/js/search-raskell.js"></script>
+    
+    
+
+    
+</body>
+</html>

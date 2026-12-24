@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - accessibility</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/accessibility/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Fri, 20 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Dark Mode Best Practices for Web Development</title>
+          <pubDate>Fri, 20 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/dark-mode-best-practices/</link>
+          <guid>/tanuki/blog/blog/dark-mode-best-practices/</guid>
+          <description xml:base="/tanuki/blog/blog/dark-mode-best-practices/">&lt;h1 id=&quot;dark-mode-best-practices-for-web-development&quot;&gt;Dark Mode Best Practices for Web Development&lt;/h1&gt;
+&lt;p&gt;Dark mode has become an essential feature for modern websites. Here&#39;s how to implement it properly.&lt;/p&gt;
+&lt;h2 id=&quot;respect-system-preferences&quot;&gt;Respect System Preferences&lt;/h2&gt;
+&lt;p&gt;The first rule of dark mode is to respect what the user has already chosen at the OS level:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;@media&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; (&lt;/span&gt;&lt;span&gt;prefers-color-scheme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; dark&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;    :&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;        --bg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;1e1e2e&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;        --text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;cdd6f4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;use-css-custom-properties&quot;&gt;Use CSS Custom Properties&lt;/h2&gt;
+&lt;p&gt;CSS custom properties make theme switching trivial:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --bg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;eff1f5&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;4c4f69&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;data-theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;dark&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;] {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --bg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;1e1e2e&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    --text&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; #&lt;/span&gt;&lt;span&gt;cdd6f4&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;body&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    background&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--bg&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    color&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--text&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;avoid-pure-black&quot;&gt;Avoid Pure Black&lt;/h2&gt;
+&lt;p&gt;Pure black (&lt;code&gt;#000000&lt;/code&gt;) on screens can cause eye strain. Use a softer dark color like Catppuccin Mocha&#39;s base (&lt;code&gt;#1e1e2e&lt;/code&gt;) instead.&lt;/p&gt;
+&lt;h2 id=&quot;consider-contrast-ratios&quot;&gt;Consider Contrast Ratios&lt;/h2&gt;
+&lt;p&gt;WCAG guidelines recommend:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;4.5:1&lt;/strong&gt; for normal text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3:1&lt;/strong&gt; for large text and UI components&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tools like the &lt;a rel=&quot;external&quot; href=&quot;https://webaim.org/resources/contrastchecker/&quot;&gt;WebAIM Contrast Checker&lt;/a&gt; can help verify your choices.&lt;/p&gt;
+&lt;h2 id=&quot;persist-user-choice&quot;&gt;Persist User Choice&lt;/h2&gt;
+&lt;p&gt;Store the user&#39;s preference so it persists across sessions:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;javascript&quot;&gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;const&lt;/span&gt;&lt;span&gt; theme&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span&gt; localStorage&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;getItem&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;theme&amp;#39;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; ||&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;#39;auto&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;document&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span&gt;documentElement&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;setAttribute&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;#39;data-theme&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; theme)&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;smooth-transitions&quot;&gt;Smooth Transitions&lt;/h2&gt;
+&lt;p&gt;Add a subtle transition to prevent jarring switches:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;body&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    transition&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; background-color &lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;0.2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;s&lt;/span&gt;&lt;span&gt; ease&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; color&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0.2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;s&lt;/span&gt;&lt;span&gt; ease&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;test-both-modes&quot;&gt;Test Both Modes&lt;/h2&gt;
+&lt;p&gt;Always test your site in both light and dark modes. Images, syntax highlighting, and embedded content can look different—or broken—in each mode.&lt;/p&gt;
+&lt;p&gt;Dark mode done right improves accessibility, reduces eye strain, and gives users control over their experience.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Building Accessible Websites: A Practical Guide</title>
+          <pubDate>Thu, 12 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/building-accessible-websites/</link>
+          <guid>/tanuki/blog/blog/building-accessible-websites/</guid>
+          <description xml:base="/tanuki/blog/blog/building-accessible-websites/">&lt;h1 id=&quot;building-accessible-websites-a-practical-guide&quot;&gt;Building Accessible Websites: A Practical Guide&lt;/h1&gt;
+&lt;p&gt;Web accessibility ensures your site works for everyone, including people with disabilities. Here&#39;s how to do it right.&lt;/p&gt;
+&lt;h2 id=&quot;semantic-html&quot;&gt;Semantic HTML&lt;/h2&gt;
+&lt;p&gt;Use the right elements for the job:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;html&quot;&gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- Bad --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;div&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; class&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;button&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; onclick&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;submit&lt;/span&gt;&lt;span&gt;()&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;Submit&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;div&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- Good --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;button&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; type&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;submit&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;Submit&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;button&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Semantic elements provide built-in accessibility features that &lt;code&gt;div&lt;/code&gt;s don&#39;t have.&lt;/p&gt;
+&lt;h2 id=&quot;keyboard-navigation&quot;&gt;Keyboard Navigation&lt;/h2&gt;
+&lt;p&gt;Everything clickable should be keyboard accessible:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* Make focus visible */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;focus&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    outline&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span&gt; solid&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--accent&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    outline-offset&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;/* Don&amp;#39;t hide focus outlines */&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;focus&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;not&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;focus-visible&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    outline&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; none&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;focus-visible&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    outline&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;px&lt;/span&gt;&lt;span&gt; solid&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; var&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;--accent&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Test your site using only the keyboard: Tab, Shift+Tab, Enter, and Escape should work everywhere.&lt;/p&gt;
+&lt;h2 id=&quot;alt-text-for-images&quot;&gt;Alt Text for Images&lt;/h2&gt;
+&lt;p&gt;Every image needs alt text:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;html&quot;&gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- Informative image --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;img&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; src&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;chart.png&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; alt&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;Sales increased 50% in Q4 2024&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- Decorative image --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;img&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; src&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;divider.png&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; alt&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; role&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;presentation&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If an image is decorative, use an empty alt attribute.&lt;/p&gt;
+&lt;h2 id=&quot;color-contrast&quot;&gt;Color Contrast&lt;/h2&gt;
+&lt;p&gt;Ensure sufficient contrast between text and background:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;4.5:1&lt;/strong&gt; minimum for normal text&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3:1&lt;/strong&gt; minimum for large text (18px+ or 14px+ bold)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Don&#39;t rely on color alone to convey information:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;html&quot;&gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- Bad: color only --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;span&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; class&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;error&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;Invalid email&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;span&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- Good: color + icon + text --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;span&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; class&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;error&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;svg&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; aria-hidden&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;true&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- error icon --&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;svg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Invalid email address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;span&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;aria-labels&quot;&gt;ARIA Labels&lt;/h2&gt;
+&lt;p&gt;Use ARIA when HTML semantics aren&#39;t enough:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;html&quot;&gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;button&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; aria-label&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;Close dialog&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;svg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- X icon --&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;svg&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;button&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;nav&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; aria-label&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;Main navigation&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;    &amp;lt;!-- links --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;nav&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;div&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; role&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;alert&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; aria-live&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;polite&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Your changes have been saved.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;div&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;But remember: &lt;strong&gt;no ARIA is better than bad ARIA&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;skip-links&quot;&gt;Skip Links&lt;/h2&gt;
+&lt;p&gt;Let keyboard users skip repetitive navigation:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;html&quot;&gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; href&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;#main-content&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; class&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;skip-link&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Skip to main content&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;&amp;lt;!-- ... navigation ... --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;main&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; id&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;main-content&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;    &amp;lt;!-- content --&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;main&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;css&quot;&gt;&lt;code data-lang=&quot;css&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;skip-link&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    position&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span&gt; absolute&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; -100%&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;skip-link&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;focus&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    top&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;testing-accessibility&quot;&gt;Testing Accessibility&lt;/h2&gt;
+&lt;p&gt;Use these tools:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;axe DevTools&lt;/strong&gt;: Browser extension for automated testing&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WAVE&lt;/strong&gt;: Web accessibility evaluation tool&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Screen readers&lt;/strong&gt;: VoiceOver (Mac), NVDA (Windows)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Run &lt;code&gt;lighthouse&lt;/code&gt; in Chrome DevTools for an accessibility audit.&lt;/p&gt;
+&lt;h2 id=&quot;quick-wins&quot;&gt;Quick Wins&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Add &lt;code&gt;lang&lt;/code&gt; attribute to &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Use descriptive link text (not &quot;click here&quot;)&lt;/li&gt;
+&lt;li&gt;Ensure form inputs have labels&lt;/li&gt;
+&lt;li&gt;Add captions to videos&lt;/li&gt;
+&lt;li&gt;Test at 200% zoom&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Accessibility benefits everyone—not just users with disabilities.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

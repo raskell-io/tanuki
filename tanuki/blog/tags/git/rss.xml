@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - git</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/git/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Sun, 08 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Git Workflow for Content Teams</title>
+          <pubDate>Sun, 08 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/git-workflow-for-content/</link>
+          <guid>/tanuki/blog/blog/git-workflow-for-content/</guid>
+          <description xml:base="/tanuki/blog/blog/git-workflow-for-content/">&lt;h1 id=&quot;git-workflow-for-content-teams&quot;&gt;Git Workflow for Content Teams&lt;/h1&gt;
+&lt;p&gt;Static sites store content as files in a Git repository. This unlocks powerful workflows for content teams.&lt;/p&gt;
+&lt;h2 id=&quot;why-git-for-content&quot;&gt;Why Git for Content?&lt;/h2&gt;
+&lt;p&gt;Traditional CMS platforms have their own versioning, but Git offers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Complete history&lt;/strong&gt;: Every change is tracked forever&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Branching&lt;/strong&gt;: Work on drafts without affecting the live site&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Review process&lt;/strong&gt;: Pull requests for editorial review&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rollback&lt;/strong&gt;: Instantly revert any change&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Collaboration&lt;/strong&gt;: Multiple people can work simultaneously&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;the-basic-workflow&quot;&gt;The Basic Workflow&lt;/h2&gt;
+&lt;h3 id=&quot;1-create-a-branch&quot;&gt;1. Create a Branch&lt;/h3&gt;
+&lt;p&gt;Never work directly on &lt;code&gt;main&lt;/code&gt;. Create a branch for your changes:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; checkout -b post/new-article-title&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;2-make-your-changes&quot;&gt;2. Make Your Changes&lt;/h3&gt;
+&lt;p&gt;Edit or create Markdown files in the &lt;code&gt;content/&lt;/code&gt; directory:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;markdown&quot;&gt;&lt;code data-lang=&quot;markdown&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;title = &amp;quot;My New Article&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;date = 2024-12-08&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Article content goes here...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;3-commit-your-work&quot;&gt;3. Commit Your Work&lt;/h3&gt;
+&lt;p&gt;Save your changes with a descriptive message:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add content/my-new-article.md&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; commit -m &amp;quot;Add article about Git workflows&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;4-push-and-create-a-pull-request&quot;&gt;4. Push and Create a Pull Request&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; push origin post/new-article-title&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then create a pull request on GitHub for review.&lt;/p&gt;
+&lt;h3 id=&quot;5-review-and-merge&quot;&gt;5. Review and Merge&lt;/h3&gt;
+&lt;p&gt;Team members can:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Comment on specific lines&lt;/li&gt;
+&lt;li&gt;Suggest edits&lt;/li&gt;
+&lt;li&gt;Preview the changes (with deploy previews)&lt;/li&gt;
+&lt;li&gt;Approve and merge&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;deploy-previews&quot;&gt;Deploy Previews&lt;/h2&gt;
+&lt;p&gt;Services like Netlify and Vercel create preview URLs for every pull request. This lets editors see exactly how their changes will look before merging.&lt;/p&gt;
+&lt;h2 id=&quot;branch-naming-conventions&quot;&gt;Branch Naming Conventions&lt;/h2&gt;
+&lt;p&gt;Use consistent prefixes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;post/&lt;/code&gt; - New blog posts&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;docs/&lt;/code&gt; - Documentation updates&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;fix/&lt;/code&gt; - Corrections and typos&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;feature/&lt;/code&gt; - New site features&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;handling-conflicts&quot;&gt;Handling Conflicts&lt;/h2&gt;
+&lt;p&gt;If two people edit the same file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; pull origin main&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Resolve conflicts in your editor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; commit -m &amp;quot;Resolve merge conflict&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;tips-for-non-developers&quot;&gt;Tips for Non-Developers&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Use GitHub&#39;s web editor&lt;/strong&gt; for simple changes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Use a desktop app&lt;/strong&gt; like GitHub Desktop or VS Code&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Write good commit messages&lt;/strong&gt; describing what and why&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Don&#39;t fear branches&lt;/strong&gt; - they&#39;re cheap and easy to delete&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ask for help&lt;/strong&gt; - Git has a learning curve&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;automating-quality-checks&quot;&gt;Automating Quality Checks&lt;/h2&gt;
+&lt;p&gt;Add CI checks to catch issues before merge:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Spell checking&lt;/li&gt;
+&lt;li&gt;Link validation&lt;/li&gt;
+&lt;li&gt;Build verification&lt;/li&gt;
+&lt;li&gt;Image optimization&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Git transforms content management from a black box into a transparent, collaborative process.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

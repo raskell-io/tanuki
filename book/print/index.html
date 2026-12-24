@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>The Tanuki Guide - Print Version</title>
+
+    <link rel="stylesheet" href="/tanuki/book/style.css">
+
+    <style>
+        /* Print-specific overrides */
+        body {
+            background: white;
+            color: black;
+        }
+
+        .print-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .print-page__header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .print-page__header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .print-page__meta {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .print-page__toc {
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .print-page__toc h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        .print-page__toc-section {
+            margin-top: 1rem;
+        }
+
+        .print-page__toc-section-title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .print-page__toc ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .print-page__toc li {
+            margin: 0.25rem 0;
+        }
+
+        .print-page__section {
+            margin-bottom: 2rem;
+        }
+
+        .print-page__section-title {
+            font-size: 1.5rem;
+            color: #555;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            page-break-after: avoid;
+        }
+
+        .print-page__chapter {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+            page-break-after: always;
+        }
+
+        .print-page__chapter:last-child {
+            border-bottom: none;
+            page-break-after: auto;
+        }
+
+        .print-page__chapter h1 {
+            color: #333;
+            page-break-after: avoid;
+        }
+
+        /* Hide interactive elements */
+        .no-print,
+        .code-buttons {
+            display: none !important;
+        }
+
+        @media print {
+            body {
+                font-size: 11pt;
+            }
+
+            .print-page {
+                padding: 0;
+            }
+
+            .print-page__toc {
+                background: none;
+                border: 1px solid #ddd;
+            }
+
+            pre {
+                background: #f5f5f5 !important;
+                border: 1px solid #ddd !important;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+
+            a {
+                color: #333;
+                text-decoration: underline;
+            }
+
+            @page {
+                margin: 2cm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-page">
+        <header class="print-page__header">
+            <h1>The Tanuki Guide</h1>
+            <p class="print-page__meta">
+                E-book example for the Tanuki theme
+                <br>
+                Generated on December 24, 2026
+            </p>
+        </header>
+
+        
+        <nav class="print-page__toc">
+            <h2>Table of Contents</h2>
+
+            
+
+            
+            
+            <ol>
+                
+                
+                
+                <li><a href="#page-chapter-1">Chapter 1: The Foundation</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-chapter-2">Chapter 2: Modern CSS</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-chapter-3">Chapter 3: JavaScript Essentials</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-chapter-4">Chapter 4: Performance</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-chapter-5">Chapter 5: Accessibility</a></li>
+                
+                
+                
+                
+                
+                
+                
+            </ol>
+            
+
+            
+            
+        </nav>
+
+        
+        
+
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-chapter-1">
+            <h1>Chapter 1: The Foundation</h1>
+            <h1 id="chapter-1-the-foundation">Chapter 1: The Foundation</h1>
+<p>Before we build castles in the sky, we must first understand the ground beneath our feet. The web is built on three fundamental technologies: HTML, CSS, and JavaScript. Each plays a crucial role in creating the experiences we use every day.</p>
+<h2 id="the-triad-of-web-technologies">The Triad of Web Technologies</h2>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+<h3 id="html-the-structure">HTML: The Structure</h3>
+<p>HTML (HyperText Markup Language) provides the semantic structure of web pages. Think of it as the skeleton of your website—the bones that give it shape and meaning.</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-9">&lt;!DOCTYPE</span><span class="z-15"> html</span><span class="z-9">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">html</span><span class="z-15"> lang</span><span class="z-5">=</span><span class="z-7">&quot;en&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">head</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">meta</span><span class="z-15"> charset</span><span class="z-5">=</span><span class="z-7">&quot;UTF-8&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">title</span><span class="z-5">&gt;</span><span>My First Page</span><span class="z-5">&lt;/</span><span class="z-2">title</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">head</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">body</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">header</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">h1</span><span class="z-5">&gt;</span><span>Welcome</span><span class="z-5">&lt;/</span><span class="z-2">h1</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">header</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">main</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">p</span><span class="z-5">&gt;</span><span>Hello, World!</span><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">main</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">body</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">html</span><span class="z-5">&gt;</span></span></code></pre>
+<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+<h3 id="css-the-style">CSS: The Style</h3>
+<p>CSS (Cascading Style Sheets) controls the visual presentation. It's the skin, the clothes, the paint on the walls—everything that makes your site visually appealing.</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-2">body</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    font-family</span><span class="z-5">:</span><span> system-ui</span><span class="z-4">,</span><span> sans-serif</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    line-height</span><span class="z-5">:</span><span class="z-16"> 1.6</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    color</span><span class="z-5">:</span><span class="z-4"> #</span><span>333</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">h1</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    color</span><span class="z-5">:</span><span class="z-4"> #</span><span>1e40af</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    font-size</span><span class="z-5">:</span><span class="z-16"> 2.5</span><span class="z-9">rem</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre>
+<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+<h3 id="javascript-the-behavior">JavaScript: The Behavior</h3>
+<p>JavaScript brings interactivity to the web. It's the muscles and nervous system—the parts that let your site respond and react.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>document</span><span class="z-5">.</span><span class="z-2 z-i">querySelector</span><span>(</span><span class="z-7">&#39;button&#39;</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;click&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Button clicked!&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    alert</span><span>(</span><span class="z-7">&#39;Hello, interactive web!&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="the-document-object-model">The Document Object Model</h2>
+<p>The DOM is the bridge between your HTML and JavaScript. It represents your page as a tree of objects that can be manipulated programmatically.</p>
+<table><thead><tr><th>Concept</th><th>Description</th></tr></thead><tbody>
+<tr><td>Node</td><td>Any point in the DOM tree</td></tr>
+<tr><td>Element</td><td>An HTML element node</td></tr>
+<tr><td>Attribute</td><td>Properties of elements</td></tr>
+<tr><td>Text</td><td>Text content within elements</td></tr>
+</tbody></table>
+<h2 id="summary">Summary</h2>
+<p>In this chapter, we explored:</p>
+<ul>
+<li>The three core technologies: HTML, CSS, and JavaScript</li>
+<li>How each technology contributes to the web experience</li>
+<li>The basics of the Document Object Model</li>
+</ul>
+<blockquote>
+<p><strong>Key Insight</strong>: Understanding these fundamentals deeply will make you a better developer. Don't rush past the basics—they're the foundation everything else is built upon.</p>
+</blockquote>
+<p>In the next chapter, we'll dive deeper into modern CSS and explore the powerful layout systems available to us today.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-chapter-2">
+            <h1>Chapter 2: Modern CSS</h1>
+            <h1 id="chapter-2-modern-css">Chapter 2: Modern CSS</h1>
+<p>CSS has evolved dramatically over the past decade. Gone are the days of float-based layouts and clearfix hacks. Today, we have powerful tools like Flexbox and Grid that make complex layouts straightforward.</p>
+<h2 id="the-flexbox-revolution">The Flexbox Revolution</h2>
+<p>Flexbox (Flexible Box Layout) is designed for one-dimensional layouts—either rows or columns. It excels at distributing space and aligning items.</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">container</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    display</span><span class="z-5">:</span><span> flex</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    justify-content</span><span class="z-5">:</span><span> space-between</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    align-items</span><span class="z-5">:</span><span> center</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    gap</span><span class="z-5">:</span><span class="z-16"> 1</span><span class="z-9">rem</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">item</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    flex</span><span class="z-5">:</span><span class="z-16"> 1</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h3 id="flex-direction-and-wrapping">Flex Direction and Wrapping</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. The <code>flex-direction</code> property controls the main axis:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">row</span><span class="z-4"> {</span><span class="z-2"> flex-direction</span><span class="z-5">:</span><span> row</span><span class="z-4">; }</span><span class="z-4 z-i">        /* Default: left to right */</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">column</span><span class="z-4"> {</span><span class="z-2"> flex-direction</span><span class="z-5">:</span><span> column</span><span class="z-4">; }</span><span class="z-4 z-i">  /* Top to bottom */</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">row-reverse</span><span class="z-4"> {</span><span class="z-2"> flex-direction</span><span class="z-5">:</span><span> row-reverse</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">column-reverse</span><span class="z-4"> {</span><span class="z-2"> flex-direction</span><span class="z-5">:</span><span> column-reverse</span><span class="z-4">; }</span></span></code></pre>
+<p>Nulla facilisi. Sed euismod, nisl nec ultricies lacinia, nisl nisl aliquam nisl, eget aliquam nisl nisl sit amet nisl.</p>
+<h2 id="css-grid-two-dimensional-layouts">CSS Grid: Two-Dimensional Layouts</h2>
+<p>Grid Layout is the answer to two-dimensional layouts. It handles both rows and columns simultaneously.</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">grid-container</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    display</span><span class="z-5">:</span><span> grid</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    grid-template-columns</span><span class="z-5">:</span><span class="z-2 z-i"> repeat</span><span class="z-4">(</span><span class="z-16">3</span><span class="z-4">,</span><span class="z-16"> 1</span><span class="z-9">fr</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">    grid-template-rows</span><span class="z-5">:</span><span> auto</span><span class="z-16"> 1</span><span class="z-9">fr</span><span> auto</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    gap</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">rem</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">header</span><span class="z-4"> {</span><span class="z-2"> grid-column</span><span class="z-5">:</span><span class="z-16"> 1</span><span> / </span><span class="z-16">-1</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">sidebar</span><span class="z-4"> {</span><span class="z-2"> grid-row</span><span class="z-5">:</span><span class="z-16"> 2</span><span> / </span><span class="z-16">3</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">main</span><span class="z-4"> {</span><span class="z-2"> grid-column</span><span class="z-5">:</span><span class="z-16"> 2</span><span> / </span><span class="z-16">4</span><span class="z-4">; }</span></span></code></pre><h3 id="grid-template-areas">Grid Template Areas</h3>
+<p>For complex layouts, named grid areas provide clarity:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">layout</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    display</span><span class="z-5">:</span><span> grid</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    grid-template-areas</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;header header header&quot;</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;sidebar main main&quot;</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;footer footer footer&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    grid-template-columns</span><span class="z-5">:</span><span class="z-16"> 200</span><span class="z-9">px</span><span class="z-16"> 1</span><span class="z-9">fr</span><span class="z-16"> 1</span><span class="z-9">fr</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">header</span><span class="z-4"> {</span><span class="z-2"> grid-area</span><span class="z-5">:</span><span> header</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">sidebar</span><span class="z-4"> {</span><span class="z-2"> grid-area</span><span class="z-5">:</span><span> sidebar</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">main</span><span class="z-4"> {</span><span class="z-2"> grid-area</span><span class="z-5">:</span><span> main</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">footer</span><span class="z-4"> {</span><span class="z-2"> grid-area</span><span class="z-5">:</span><span> footer</span><span class="z-4">; }</span></span></code></pre><h2 id="custom-properties-css-variables">Custom Properties (CSS Variables)</h2>
+<p>CSS Custom Properties bring the power of variables to stylesheets:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">:</span><span class="z-5">root</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    --color-primary</span><span class="z-5">:</span><span class="z-4"> #</span><span>3b82f6</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    --color-secondary</span><span class="z-5">:</span><span class="z-4"> #</span><span>10b981</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    --spacing-unit</span><span class="z-5">:</span><span class="z-16"> 8</span><span class="z-9">px</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    --border-radius</span><span class="z-5">:</span><span class="z-16"> 4</span><span class="z-9">px</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">button</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    background</span><span class="z-5">:</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--color-primary</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">    padding</span><span class="z-5">:</span><span class="z-2 z-i"> calc</span><span class="z-4">(</span><span class="z-2 z-i">var</span><span class="z-4">(</span><span class="z-2">--spacing-unit</span><span class="z-4">)</span><span class="z-5"> *</span><span class="z-16"> 2</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">    border-radius</span><span class="z-5">:</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--border-radius</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h3 id="dynamic-theming">Dynamic Theming</h3>
+<p>Variables can be changed at runtime with JavaScript:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>document</span><span class="z-5">.</span><span>documentElement</span><span class="z-5">.</span><span>style</span><span class="z-5">.</span><span class="z-2 z-i">setProperty</span><span>(</span><span class="z-7">&#39;--color-primary&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;#8b5cf6&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<p>Or scoped to specific elements:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">dark-theme</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    --color-background</span><span class="z-5">:</span><span class="z-4"> #</span><span>1a1a2e</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    --color-text</span><span class="z-5">:</span><span class="z-4"> #</span><span>eaeaea</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="container-queries">Container Queries</h2>
+<p>The newest addition to responsive design—container queries let you style based on parent size, not viewport:</p>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4">.</span><span class="z-15">card-container</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    container-type</span><span class="z-5">:</span><span> inline-size</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    container-name</span><span class="z-5">:</span><span> card</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">@container</span><span> card (min-width: 400px)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-4">    .</span><span class="z-15">card</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">        display</span><span class="z-5">:</span><span> flex</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">        flex-direction</span><span class="z-5">:</span><span> row</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="summary">Summary</h2>
+<p>Modern CSS provides powerful tools for layout and styling:</p>
+<ul>
+<li><strong>Flexbox</strong> for one-dimensional layouts</li>
+<li><strong>Grid</strong> for two-dimensional layouts</li>
+<li><strong>Custom Properties</strong> for maintainable, themeable CSS</li>
+<li><strong>Container Queries</strong> for component-based responsive design</li>
+</ul>
+<blockquote>
+<p><strong>Pro Tip</strong>: Don't choose between Flexbox and Grid—use both! Grid for page layouts, Flexbox for component internals.</p>
+</blockquote>
+<p>Next, we'll explore JavaScript in depth and learn how to make our pages interactive.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-chapter-3">
+            <h1>Chapter 3: JavaScript Essentials</h1>
+            <h1 id="chapter-3-javascript-essentials">Chapter 3: JavaScript Essentials</h1>
+<p>JavaScript is the programming language of the web. From simple interactions to complex single-page applications, JavaScript powers the dynamic experiences users expect.</p>
+<h2 id="variables-and-data-types">Variables and Data Types</h2>
+<p>JavaScript has three ways to declare variables:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">var</span><span> legacy</span><span class="z-5"> =</span><span class="z-7"> &quot;Avoid this in modern code&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">let</span><span> mutable</span><span class="z-5"> =</span><span class="z-7"> &quot;Can be reassigned&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> immutable</span><span class="z-5"> =</span><span class="z-7"> &quot;Cannot be reassigned&quot;</span><span class="z-4">;</span></span></code></pre><h3 id="primitive-types">Primitive Types</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// String</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> name</span><span class="z-5"> =</span><span class="z-7"> &quot;Tanuki&quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Number (integers and floats)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> count</span><span class="z-5"> =</span><span class="z-16"> 42</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> price</span><span class="z-5"> =</span><span class="z-16"> 19.99</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Boolean</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> isActive</span><span class="z-5"> =</span><span class="z-16"> true</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Null and Undefined</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> empty</span><span class="z-5"> =</span><span class="z-9"> null</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">let</span><span> notAssigned</span><span class="z-4">;</span><span class="z-4 z-i"> // undefined</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Symbol (unique identifiers)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> id</span><span class="z-5"> =</span><span class="z-2 z-i"> Symbol</span><span>(</span><span class="z-7">&#39;id&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// BigInt (large integers)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> huge</span><span class="z-5"> =</span><span class="z-16"> 9007199254740991</span><span class="z-9">n</span><span class="z-4">;</span></span></code></pre><h2 id="functions">Functions</h2>
+<p>Functions are first-class citizens in JavaScript:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Function declaration</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> greet</span><span class="z-4">(</span><span class="z-10 z-i">name</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Function expression</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-2 z-i"> greet</span><span class="z-5"> =</span><span class="z-9"> function</span><span class="z-4">(</span><span class="z-10 z-i">name</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Arrow function</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-2 z-i"> greet</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">name</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Arrow function with body</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-2 z-i"> greet</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">name</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> greeting</span><span class="z-5"> =</span><span class="z-7"> `Hello, </span><span class="z-4">${</span><span>name</span><span class="z-4">}</span><span class="z-7">!`</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(greeting)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span> greeting</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h3 id="higher-order-functions">Higher-Order Functions</h3>
+<p>Functions that take or return other functions:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> numbers</span><span class="z-5"> =</span><span> [</span><span class="z-16">1</span><span class="z-4">,</span><span class="z-16"> 2</span><span class="z-4">,</span><span class="z-16"> 3</span><span class="z-4">,</span><span class="z-16"> 4</span><span class="z-4">,</span><span class="z-16"> 5</span><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// map: transform each element</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> doubled</span><span class="z-5"> =</span><span> numbers</span><span class="z-5">.</span><span class="z-2 z-i">map</span><span>(</span><span class="z-10 z-i">n</span><span class="z-9"> =&gt;</span><span> n</span><span class="z-5"> *</span><span class="z-16"> 2</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// [2, 4, 6, 8, 10]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// filter: keep elements that pass a test</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> evens</span><span class="z-5"> =</span><span> numbers</span><span class="z-5">.</span><span class="z-2 z-i">filter</span><span>(</span><span class="z-10 z-i">n</span><span class="z-9"> =&gt;</span><span> n</span><span class="z-5"> %</span><span class="z-16"> 2</span><span class="z-5"> ===</span><span class="z-16"> 0</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// [2, 4]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// reduce: combine elements into a single value</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> sum</span><span class="z-5"> =</span><span> numbers</span><span class="z-5">.</span><span class="z-2 z-i">reduce</span><span>(</span><span class="z-4">(</span><span class="z-10 z-i">acc</span><span class="z-4">,</span><span class="z-10 z-i"> n</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span> acc</span><span class="z-5"> +</span><span> n</span><span class="z-4">,</span><span class="z-16"> 0</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// 15</span></span></code></pre><h2 id="asynchronous-javascript">Asynchronous JavaScript</h2>
+<p>The web is inherently asynchronous. JavaScript provides several patterns for handling async operations.</p>
+<h3 id="promises">Promises</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> fetchUser</span><span class="z-4">(</span><span class="z-10 z-i">id</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-9 z-b"> new</span><span class="z-15 z-i"> Promise</span><span>(</span><span class="z-4">(</span><span class="z-10 z-i">resolve</span><span class="z-4">,</span><span class="z-10 z-i"> reject</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">            if</span><span> (id</span><span class="z-5"> &gt;</span><span class="z-16"> 0</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">                resolve</span><span>(</span><span class="z-4">{</span><span> id</span><span class="z-4">,</span><span> name</span><span class="z-5">:</span><span class="z-7"> &#39;Tanuki&#39;</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">            }</span><span class="z-9"> else</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">                reject</span><span>(</span><span class="z-9 z-b">new</span><span class="z-2 z-i"> Error</span><span>(</span><span class="z-7">&#39;Invalid ID&#39;</span><span>))</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">            }</span></span>
+<span class="giallo-l"><span class="z-4">        },</span><span class="z-16"> 1000</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">fetchUser</span><span>(</span><span class="z-16">1</span><span>)</span></span>
+<span class="giallo-l"><span class="z-5">    .</span><span class="z-2 z-i">then</span><span>(</span><span class="z-10 z-i">user</span><span class="z-9"> =&gt;</span><span> console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user</span><span class="z-5">.</span><span>name))</span></span>
+<span class="giallo-l"><span class="z-5">    .</span><span class="z-2 z-i">catch</span><span>(</span><span class="z-10 z-i">error</span><span class="z-9"> =&gt;</span><span> console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(error))</span><span class="z-4">;</span></span></code></pre><h3 id="async-await">Async/Await</h3>
+<p>A cleaner syntax for working with Promises:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">async function</span><span class="z-2 z-i"> displayUser</span><span class="z-4">(</span><span class="z-10 z-i">id</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-2 z-i"> fetchUser</span><span>(id)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user</span><span class="z-5">.</span><span>name)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Failed to fetch user:&#39;</span><span class="z-4">,</span><span> error)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="modules">Modules</h2>
+<p>Modern JavaScript uses ES Modules for code organization:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// math.js</span></span>
+<span class="giallo-l"><span class="z-9">export const</span><span> PI</span><span class="z-5"> =</span><span class="z-16"> 3.14159</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export function</span><span class="z-2 z-i"> add</span><span class="z-4">(</span><span class="z-10 z-i">a</span><span class="z-4">,</span><span class="z-10 z-i"> b</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span> a</span><span class="z-5"> +</span><span> b</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export default function</span><span class="z-2 z-i"> multiply</span><span class="z-4">(</span><span class="z-10 z-i">a</span><span class="z-4">,</span><span class="z-10 z-i"> b</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-10"> a</span><span class="z-5"> *</span><span class="z-10"> b</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// main.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> multiply</span><span class="z-4">, {</span><span> PI</span><span class="z-4">,</span><span> add</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;./math.js&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(PI)</span><span class="z-4">;</span><span class="z-4 z-i">           // 3.14159</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-2 z-i">add</span><span>(</span><span class="z-16">2</span><span class="z-4">,</span><span class="z-16"> 3</span><span>))</span><span class="z-4">;</span><span class="z-4 z-i">    // 5</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-2 z-i">multiply</span><span>(</span><span class="z-16">4</span><span class="z-4">,</span><span class="z-16"> 5</span><span>))</span><span class="z-4">;</span><span class="z-4 z-i"> // 20</span></span></code></pre><h2 id="the-dom-api">The DOM API</h2>
+<p>Interacting with the Document Object Model:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Selecting elements</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> button</span><span class="z-5"> =</span><span> document</span><span class="z-5">.</span><span class="z-2 z-i">querySelector</span><span>(</span><span class="z-7">&#39;.submit-btn&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> items</span><span class="z-5"> =</span><span> document</span><span class="z-5">.</span><span class="z-2 z-i">querySelectorAll</span><span>(</span><span class="z-7">&#39;.item&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Creating elements</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> div</span><span class="z-5"> =</span><span> document</span><span class="z-5">.</span><span class="z-2 z-i">createElement</span><span>(</span><span class="z-7">&#39;div&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>div</span><span class="z-5">.</span><span>className</span><span class="z-5"> =</span><span class="z-7"> &#39;card&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>div</span><span class="z-5">.</span><span>textContent</span><span class="z-5"> =</span><span class="z-7"> &#39;Hello!&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Modifying elements</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span>classList</span><span class="z-5">.</span><span class="z-2 z-i">add</span><span>(</span><span class="z-7">&#39;active&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span class="z-2 z-i">setAttribute</span><span>(</span><span class="z-7">&#39;disabled&#39;</span><span class="z-4">,</span><span class="z-16"> true</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span>style</span><span class="z-5">.</span><span>backgroundColor</span><span class="z-5"> =</span><span class="z-7"> &#39;blue&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Event handling</span></span>
+<span class="giallo-l"><span>button</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;click&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    event</span><span class="z-5">.</span><span class="z-2 z-i">preventDefault</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Clicked!&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Appending to DOM</span></span>
+<span class="giallo-l"><span>document</span><span class="z-5">.</span><span>body</span><span class="z-5">.</span><span class="z-2 z-i">appendChild</span><span>(div)</span><span class="z-4">;</span></span></code></pre><h2 id="error-handling">Error Handling</h2>
+<p>Robust error handling is crucial:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> data</span><span class="z-5"> =</span><span class="z-16"> JSON</span><span class="z-5">.</span><span class="z-2 z-i">parse</span><span>(invalidJson)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    processData</span><span>(data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> SyntaxError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Invalid JSON:&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">.</span><span>message)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span class="z-9"> else</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        throw</span><span> error</span><span class="z-4">;</span><span class="z-4 z-i"> // Re-throw unexpected errors</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> finally</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    cleanup</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="summary">Summary</h2>
+<p>This chapter covered JavaScript fundamentals:</p>
+<ul>
+<li>Variables and data types</li>
+<li>Functions and higher-order functions</li>
+<li>Asynchronous programming with Promises and async/await</li>
+<li>ES Modules for code organization</li>
+<li>DOM manipulation</li>
+<li>Error handling</li>
+</ul>
+<blockquote>
+<p><strong>Remember</strong>: JavaScript is a multi-paradigm language. You can write imperative, functional, or object-oriented code. Choose the style that best fits your problem.</p>
+</blockquote>
+<p>In the next chapter, we'll explore performance optimization techniques.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-chapter-4">
+            <h1>Chapter 4: Performance</h1>
+            <h1 id="chapter-4-performance">Chapter 4: Performance</h1>
+<p>Performance is a feature. Slow websites lose users, reduce conversions, and rank lower in search results. This chapter covers the key strategies for building fast web applications.</p>
+<h2 id="understanding-performance-metrics">Understanding Performance Metrics</h2>
+<p>Modern performance measurement focuses on user-centric metrics:</p>
+<table><thead><tr><th>Metric</th><th>What It Measures</th><th>Target</th></tr></thead><tbody>
+<tr><td><strong>LCP</strong> (Largest Contentful Paint)</td><td>Loading performance</td><td>&lt; 2.5s</td></tr>
+<tr><td><strong>FID</strong> (First Input Delay)</td><td>Interactivity</td><td>&lt; 100ms</td></tr>
+<tr><td><strong>CLS</strong> (Cumulative Layout Shift)</td><td>Visual stability</td><td>&lt; 0.1</td></tr>
+<tr><td><strong>TTFB</strong> (Time to First Byte)</td><td>Server response</td><td>&lt; 200ms</td></tr>
+<tr><td><strong>FCP</strong> (First Contentful Paint)</td><td>Initial render</td><td>&lt; 1.8s</td></tr>
+</tbody></table>
+<h2 id="optimizing-loading-performance">Optimizing Loading Performance</h2>
+<h3 id="critical-rendering-path">Critical Rendering Path</h3>
+<p>The browser must complete several steps before rendering:</p>
+<ol>
+<li>Parse HTML → Build DOM</li>
+<li>Parse CSS → Build CSSOM</li>
+<li>Combine → Render Tree</li>
+<li>Layout → Paint → Composite</li>
+</ol>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Inline critical CSS --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">style</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    /* Only what&#39;s needed for above-the-fold content */</span></span>
+<span class="giallo-l"><span class="z-2">    body</span><span class="z-4"> {</span><span class="z-2"> font-family</span><span class="z-5">:</span><span> system-ui</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">    .</span><span class="z-15">hero</span><span class="z-4"> {</span><span class="z-2"> height</span><span class="z-5">:</span><span class="z-16"> 100</span><span class="z-9">vh</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span>&lt;</span><span class="z-5">/</span><span class="z-2">style</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Defer non-critical CSS --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;preload&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;styles.css&quot;</span><span class="z-15"> as</span><span class="z-5">=</span><span class="z-7">&quot;style&quot;</span><span class="z-15"> onload</span><span class="z-5">=</span><span class="z-7">&quot;</span><span class="z-12">this</span><span class="z-5">.</span><span>onload</span><span class="z-5">=</span><span class="z-9">null</span><span class="z-4">;</span><span class="z-12">this</span><span class="z-5">.</span><span>rel</span><span class="z-5">=</span><span class="z-7">&#39;stylesheet&#39;</span><span>&quot;</span><span class="z-5">&gt;</span></span></code></pre><h3 id="resource-hints">Resource Hints</h3>
+<p>Tell the browser about resources you'll need:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- DNS prefetch for external origins --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;dns-prefetch&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;//api.example.com&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Preconnect for critical third parties --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;preconnect&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;https://fonts.googleapis.com&quot;</span><span class="z-15"> crossorigin</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Preload critical resources --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;preload&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;/fonts/main.woff2&quot;</span><span class="z-15"> as</span><span class="z-5">=</span><span class="z-7">&quot;font&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;font/woff2&quot;</span><span class="z-15"> crossorigin</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Prefetch likely next pages --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;prefetch&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;/about&quot;</span><span class="z-5">&gt;</span></span></code></pre><h2 id="image-optimization">Image Optimization</h2>
+<p>Images are often the largest assets on a page.</p>
+<h3 id="modern-formats">Modern Formats</h3>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">picture</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">source</span><span class="z-15"> srcset</span><span class="z-5">=</span><span class="z-7">&quot;image.avif&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;image/avif&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">source</span><span class="z-15"> srcset</span><span class="z-5">=</span><span class="z-7">&quot;image.webp&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;image/webp&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;image.jpg&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;Description&quot;</span><span class="z-15"> loading</span><span class="z-5">=</span><span class="z-7">&quot;lazy&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">picture</span><span class="z-5">&gt;</span></span></code></pre><h3 id="responsive-images">Responsive Images</h3>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span></span>
+<span class="giallo-l"><span class="z-15">    srcset</span><span class="z-5">=</span><span class="z-7">&quot;small.jpg 400w, medium.jpg 800w, large.jpg 1200w&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    sizes</span><span class="z-5">=</span><span class="z-7">&quot;(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    src</span><span class="z-5">=</span><span class="z-7">&quot;medium.jpg&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    alt</span><span class="z-5">=</span><span class="z-7">&quot;Description&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    loading</span><span class="z-5">=</span><span class="z-7">&quot;lazy&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    decoding</span><span class="z-5">=</span><span class="z-7">&quot;async&quot;</span></span>
+<span class="giallo-l"><span class="z-5">&gt;</span></span></code></pre><h2 id="javascript-performance">JavaScript Performance</h2>
+<h3 id="code-splitting">Code Splitting</h3>
+<p>Load only what's needed:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Dynamic imports</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> module</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./heavy-module.js&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Route-based splitting (framework example)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> routes</span><span class="z-5"> =</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/&#39;</span><span class="z-5">:</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./pages/Home.js&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/about&#39;</span><span class="z-5">:</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./pages/About.js&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/dashboard&#39;</span><span class="z-5">:</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./pages/Dashboard.js&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h3 id="debouncing-and-throttling">Debouncing and Throttling</h3>
+<p>Control how often functions execute:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Debounce: wait until action stops</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> debounce</span><span class="z-4">(</span><span class="z-10 z-i">fn</span><span class="z-4">,</span><span class="z-10 z-i"> delay</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    let</span><span> timeout</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-4"> (</span><span class="z-5">...</span><span class="z-10 z-i">args</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        clearTimeout</span><span>(timeout)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>        timeout</span><span class="z-5"> =</span><span class="z-2 z-i"> setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-2 z-i"> fn</span><span>(</span><span class="z-5">...</span><span>args)</span><span class="z-4">,</span><span> delay)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    };</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Throttle: limit execution rate</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> throttle</span><span class="z-4">(</span><span class="z-10 z-i">fn</span><span class="z-4">,</span><span class="z-10 z-i"> limit</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    let</span><span> inThrottle</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-4"> (</span><span class="z-5">...</span><span class="z-10 z-i">args</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        if</span><span> (</span><span class="z-5">!</span><span>inThrottle)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            fn</span><span>(</span><span class="z-5">...</span><span>args)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>            inThrottle</span><span class="z-5"> =</span><span class="z-16"> true</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span> inThrottle</span><span class="z-5"> =</span><span class="z-16"> false</span><span class="z-4">,</span><span> limit)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span></span>
+<span class="giallo-l"><span class="z-4">    };</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Usage</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> handleScroll</span><span class="z-5"> =</span><span class="z-2 z-i"> throttle</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Scroll position:&#39;</span><span class="z-4">,</span><span> window</span><span class="z-5">.</span><span>scrollY)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">},</span><span class="z-16"> 100</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>window</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;scroll&#39;</span><span class="z-4">,</span><span> handleScroll)</span><span class="z-4">;</span></span></code></pre><h3 id="web-workers">Web Workers</h3>
+<p>Offload heavy computation:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// main.js</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> worker</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Worker</span><span>(</span><span class="z-7">&#39;worker.js&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>worker</span><span class="z-5">.</span><span class="z-2 z-i">postMessage</span><span>(</span><span class="z-4">{</span><span> data</span><span class="z-5">:</span><span> largeArray</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>worker</span><span class="z-5">.</span><span class="z-2 z-i">onmessage</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Result:&#39;</span><span class="z-4">,</span><span> event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// worker.js</span></span>
+<span class="giallo-l"><span>self</span><span class="z-5">.</span><span class="z-2 z-i">onmessage</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> result</span><span class="z-5"> =</span><span class="z-2 z-i"> heavyComputation</span><span>(event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    self</span><span class="z-5">.</span><span class="z-2 z-i">postMessage</span><span>(result)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h2 id="caching-strategies">Caching Strategies</h2>
+<h3 id="service-worker-caching">Service Worker Caching</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// sw.js</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> CACHE_NAME</span><span class="z-5"> =</span><span class="z-7"> &#39;v1&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> ASSETS</span><span class="z-5"> =</span><span> [</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/styles.css&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/app.js&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/offline.html&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>self</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;install&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    event</span><span class="z-5">.</span><span class="z-2 z-i">waitUntil</span><span>(</span></span>
+<span class="giallo-l"><span>        caches</span><span class="z-5">.</span><span class="z-2 z-i">open</span><span>(CACHE_NAME)</span></span>
+<span class="giallo-l"><span class="z-5">            .</span><span class="z-2 z-i">then</span><span>(</span><span class="z-10 z-i">cache</span><span class="z-9"> =&gt;</span><span> cache</span><span class="z-5">.</span><span class="z-2 z-i">addAll</span><span>(ASSETS))</span></span>
+<span class="giallo-l"><span>    )</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>self</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;fetch&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    event</span><span class="z-5">.</span><span class="z-2 z-i">respondWith</span><span>(</span></span>
+<span class="giallo-l"><span>        caches</span><span class="z-5">.</span><span class="z-2 z-i">match</span><span>(event</span><span class="z-5">.</span><span>request)</span></span>
+<span class="giallo-l"><span class="z-5">            .</span><span class="z-2 z-i">then</span><span>(</span><span class="z-10 z-i">response</span><span class="z-9"> =&gt;</span><span> response</span><span class="z-5"> ||</span><span class="z-2 z-i"> fetch</span><span>(event</span><span class="z-5">.</span><span>request))</span></span>
+<span class="giallo-l"><span>    )</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="measuring-performance">Measuring Performance</h2>
+<p>Use the Performance API:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Measure custom timings</span></span>
+<span class="giallo-l"><span>performance</span><span class="z-5">.</span><span class="z-2 z-i">mark</span><span>(</span><span class="z-7">&#39;start-operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// ... do work ...</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>performance</span><span class="z-5">.</span><span class="z-2 z-i">mark</span><span>(</span><span class="z-7">&#39;end-operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>performance</span><span class="z-5">.</span><span class="z-2 z-i">measure</span><span>(</span><span class="z-7">&#39;operation&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;start-operation&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;end-operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Get measurements</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> measures</span><span class="z-5"> =</span><span> performance</span><span class="z-5">.</span><span class="z-2 z-i">getEntriesByName</span><span>(</span><span class="z-7">&#39;operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">`Operation took </span><span class="z-4">${</span><span>measures</span><span class="z-7">[</span><span class="z-16">0</span><span class="z-7">]</span><span class="z-5">.</span><span>duration</span><span class="z-4">}</span><span class="z-7">ms`</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="summary">Summary</h2>
+<p>Performance optimization requires attention to:</p>
+<ul>
+<li>Core Web Vitals (LCP, FID, CLS)</li>
+<li>Critical rendering path optimization</li>
+<li>Image optimization and modern formats</li>
+<li>JavaScript code splitting and async loading</li>
+<li>Effective caching strategies</li>
+<li>Continuous measurement and monitoring</li>
+</ul>
+<blockquote>
+<p><strong>Golden Rule</strong>: Measure first, optimize second. Don't guess where performance problems are—use real data from real users.</p>
+</blockquote>
+<p>In our final chapter, we'll cover accessibility and inclusive design.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-chapter-5">
+            <h1>Chapter 5: Accessibility</h1>
+            <h1 id="chapter-5-accessibility">Chapter 5: Accessibility</h1>
+<p>Accessibility (often abbreviated as a11y) ensures that websites work for everyone, including people with disabilities. It's not just about compliance—it's about creating better experiences for all users.</p>
+<h2 id="why-accessibility-matters">Why Accessibility Matters</h2>
+<p>Consider these statistics:</p>
+<ul>
+<li>~15% of the world's population has some form of disability</li>
+<li>Many more have temporary or situational impairments</li>
+<li>Accessible sites often have better SEO and usability for everyone</li>
+</ul>
+<blockquote>
+<p><strong>Remember</strong>: Accessibility is a spectrum, not a checkbox. Every improvement helps.</p>
+</blockquote>
+<h2 id="semantic-html">Semantic HTML</h2>
+<p>The foundation of accessibility is semantic HTML:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Bad: Divs for everything --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;header&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;nav&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;nav-item&quot;</span><span class="z-5">&gt;</span><span>Home</span><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Good: Semantic elements --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">header</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">nav</span><span class="z-15"> aria-label</span><span class="z-5">=</span><span class="z-7">&quot;Main navigation&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">a</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;/&quot;</span><span class="z-5">&gt;</span><span>Home</span><span class="z-5">&lt;/</span><span class="z-2">a</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">nav</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">header</span><span class="z-5">&gt;</span></span></code></pre><h3 id="key-semantic-elements">Key Semantic Elements</h3>
+<table><thead><tr><th>Element</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>&lt;header&gt;</code></td><td>Introductory content</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>Navigation links</td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>Primary content</td></tr>
+<tr><td><code>&lt;article&gt;</code></td><td>Self-contained content</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>Thematic grouping</td></tr>
+<tr><td><code>&lt;aside&gt;</code></td><td>Tangentially related content</td></tr>
+<tr><td><code>&lt;footer&gt;</code></td><td>Footer content</td></tr>
+</tbody></table>
+<h2 id="aria-when-html-isn-t-enough">ARIA: When HTML Isn't Enough</h2>
+<p>ARIA (Accessible Rich Internet Applications) enhances semantics:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Role: Define what an element is --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;dialog&quot;</span><span class="z-15"> aria-labelledby</span><span class="z-5">=</span><span class="z-7">&quot;dialog-title&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">h2</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;dialog-title&quot;</span><span class="z-5">&gt;</span><span>Confirm Action</span><span class="z-5">&lt;/</span><span class="z-2">h2</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">p</span><span class="z-5">&gt;</span><span>Are you sure you want to proceed?</span><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- State: Communicate dynamic changes --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">button</span><span class="z-15"> aria-expanded</span><span class="z-5">=</span><span class="z-7">&quot;false&quot;</span><span class="z-15"> aria-controls</span><span class="z-5">=</span><span class="z-7">&quot;menu&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Open Menu</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">button</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">ul</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;menu&quot;</span><span class="z-15"> hidden</span><span class="z-5">&gt;</span><span>...</span><span class="z-5">&lt;/</span><span class="z-2">ul</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Properties: Provide additional context --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">input</span></span>
+<span class="giallo-l"><span class="z-15">    type</span><span class="z-5">=</span><span class="z-7">&quot;search&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-label</span><span class="z-5">=</span><span class="z-7">&quot;Search products&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-describedby</span><span class="z-5">=</span><span class="z-7">&quot;search-help&quot;</span></span>
+<span class="giallo-l"><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">p</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;search-help&quot;</span><span class="z-5">&gt;</span><span>Enter product name or SKU</span><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span></code></pre><h3 id="common-aria-patterns">Common ARIA Patterns</h3>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Live regions: Announce dynamic content --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> aria-live</span><span class="z-5">=</span><span class="z-7">&quot;polite&quot;</span><span class="z-15"> aria-atomic</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Item added to cart</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Error messages --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">input</span></span>
+<span class="giallo-l"><span class="z-15">    type</span><span class="z-5">=</span><span class="z-7">&quot;email&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-invalid</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-describedby</span><span class="z-5">=</span><span class="z-7">&quot;email-error&quot;</span></span>
+<span class="giallo-l"><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">p</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;email-error&quot;</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;alert&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Please enter a valid email address</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span></code></pre><h2 id="keyboard-navigation">Keyboard Navigation</h2>
+<p>All functionality must be accessible via keyboard:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Custom keyboard navigation</span></span>
+<span class="giallo-l"><span>document</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;keydown&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span class="z-4"> {</span><span> key</span><span class="z-4"> }</span><span class="z-5"> =</span><span> event</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    switch</span><span> (key)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        case</span><span class="z-7"> &#39;Escape&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            closeModal</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">            break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        case</span><span class="z-7"> &#39;ArrowDown&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            focusNextItem</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>            event</span><span class="z-5">.</span><span class="z-2 z-i">preventDefault</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">            break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        case</span><span class="z-7"> &#39;ArrowUp&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            focusPreviousItem</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>            event</span><span class="z-5">.</span><span class="z-2 z-i">preventDefault</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">            break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="focus-management">Focus Management</h3>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* Never hide focus entirely */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span> solid</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--color-focus</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">    outline-offset</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">/* Use :focus-visible for mouse users */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4">:</span><span class="z-5">not</span><span class="z-4">(:</span><span class="z-5">focus-visible</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span> none</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus-visible</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span> solid</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--color-focus</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Manage focus when content changes</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> openModal</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span>    modal</span><span class="z-5">.</span><span>hidden</span><span class="z-5"> =</span><span class="z-16"> false</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    modal</span><span class="z-5">.</span><span class="z-2 z-i">querySelector</span><span>(</span><span class="z-7">&#39;[autofocus]&#39;</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">focus</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> closeModal</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span>    modal</span><span class="z-5">.</span><span>hidden</span><span class="z-5"> =</span><span class="z-16"> true</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    triggerButton</span><span class="z-5">.</span><span class="z-2 z-i">focus</span><span>()</span><span class="z-4">;</span><span class="z-4 z-i"> // Return focus to trigger</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="color-and-contrast">Color and Contrast</h2>
+<p>Ensure sufficient color contrast:</p>
+<table><thead><tr><th>Context</th><th>Minimum Ratio (WCAG AA)</th></tr></thead><tbody>
+<tr><td>Normal text</td><td>4.5:1</td></tr>
+<tr><td>Large text (18px+ bold, 24px+)</td><td>3:1</td></tr>
+<tr><td>UI components</td><td>3:1</td></tr>
+</tbody></table>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* Good contrast */</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">text</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    color</span><span class="z-5">:</span><span class="z-4"> #</span><span>1a1a1a</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    background</span><span class="z-5">:</span><span class="z-4"> #</span><span>ffffff</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    /* Contrast ratio: 16.1:1 */</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">/* Don&#39;t rely on color alone */</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">error</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    color</span><span class="z-5">:</span><span class="z-4"> #</span><span>dc2626</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    border-left</span><span class="z-5">:</span><span class="z-16"> 4</span><span class="z-9">px</span><span> solid</span><span class="z-4"> #</span><span>dc2626</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">error</span><span class="z-4">::</span><span class="z-15">before</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    content</span><span class="z-5">:</span><span class="z-7"> &quot;⚠ Error: &quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    font-weight</span><span class="z-5">:</span><span> bold</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="images-and-media">Images and Media</h2>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Informative images need alt text --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;chart.png&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;Sales increased 25% in Q4 2024&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Decorative images should be hidden --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;decorative.svg&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;&quot;</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;presentation&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Complex images need longer descriptions --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">figure</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;diagram.png&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;System architecture diagram&quot;</span><span class="z-15"> aria-describedby</span><span class="z-5">=</span><span class="z-7">&quot;diagram-desc&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">figcaption</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;diagram-desc&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>        The system consists of three main components:</span></span>
+<span class="giallo-l"><span>        the API gateway, the processing service, and the database layer...</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">figcaption</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">figure</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Video with captions --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">video</span><span class="z-15"> controls</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">source</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;tutorial.mp4&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;video/mp4&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">track</span><span class="z-15"> kind</span><span class="z-5">=</span><span class="z-7">&quot;captions&quot;</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;captions.vtt&quot;</span><span class="z-15"> srclang</span><span class="z-5">=</span><span class="z-7">&quot;en&quot;</span><span class="z-15"> label</span><span class="z-5">=</span><span class="z-7">&quot;English&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">video</span><span class="z-5">&gt;</span></span></code></pre><h2 id="forms">Forms</h2>
+<p>Accessible forms are crucial:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">form</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;field&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">label</span><span class="z-15"> for</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span><span class="z-5">&gt;</span><span>Full Name *</span><span class="z-5">&lt;/</span><span class="z-2">label</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">input</span></span>
+<span class="giallo-l"><span class="z-15">            type</span><span class="z-5">=</span><span class="z-7">&quot;text&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            id</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            name</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            required</span></span>
+<span class="giallo-l"><span class="z-15">            aria-required</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            autocomplete</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span></span>
+<span class="giallo-l"><span class="z-5">        &gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">fieldset</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">legend</span><span class="z-5">&gt;</span><span>Notification Preferences</span><span class="z-5">&lt;/</span><span class="z-2">legend</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">input</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;checkbox&quot;</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;email-notify&quot;</span><span class="z-15"> name</span><span class="z-5">=</span><span class="z-7">&quot;notify&quot;</span><span class="z-15"> value</span><span class="z-5">=</span><span class="z-7">&quot;email&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">label</span><span class="z-15"> for</span><span class="z-5">=</span><span class="z-7">&quot;email-notify&quot;</span><span class="z-5">&gt;</span><span>Email notifications</span><span class="z-5">&lt;/</span><span class="z-2">label</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">input</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;checkbox&quot;</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;sms-notify&quot;</span><span class="z-15"> name</span><span class="z-5">=</span><span class="z-7">&quot;notify&quot;</span><span class="z-15"> value</span><span class="z-5">=</span><span class="z-7">&quot;sms&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">label</span><span class="z-15"> for</span><span class="z-5">=</span><span class="z-7">&quot;sms-notify&quot;</span><span class="z-5">&gt;</span><span>SMS notifications</span><span class="z-5">&lt;/</span><span class="z-2">label</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">fieldset</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">button</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;submit&quot;</span><span class="z-5">&gt;</span><span>Subscribe</span><span class="z-5">&lt;/</span><span class="z-2">button</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">form</span><span class="z-5">&gt;</span></span></code></pre><h2 id="testing-for-accessibility">Testing for Accessibility</h2>
+<h3 id="automated-testing">Automated Testing</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Example with axe-core</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> axe</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;axe-core&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">async function</span><span class="z-2 z-i"> runAccessibilityTests</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> results</span><span class="z-5"> =</span><span class="z-9"> await</span><span> axe</span><span class="z-5">.</span><span class="z-2 z-i">run</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Violations:&#39;</span><span class="z-4">,</span><span> results</span><span class="z-5">.</span><span>violations)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h3 id="manual-testing-checklist">Manual Testing Checklist</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Navigate the entire page using only keyboard</li>
+<li><input disabled="" type="checkbox"/>
+Test with a screen reader (VoiceOver, NVDA)</li>
+<li><input disabled="" type="checkbox"/>
+Zoom to 200% and verify layout</li>
+<li><input disabled="" type="checkbox"/>
+Check with Windows High Contrast mode</li>
+<li><input disabled="" type="checkbox"/>
+Verify all images have appropriate alt text</li>
+<li><input disabled="" type="checkbox"/>
+Confirm form errors are announced</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Building accessible websites requires:</p>
+<ul>
+<li>Semantic HTML as the foundation</li>
+<li>ARIA for enhanced semantics where needed</li>
+<li>Full keyboard navigation support</li>
+<li>Sufficient color contrast</li>
+<li>Alternative text for images</li>
+<li>Accessible forms with proper labeling</li>
+<li>Regular testing with assistive technologies</li>
+</ul>
+<blockquote>
+<p><strong>Final Thought</strong>: Accessibility benefits everyone. Curb cuts help wheelchair users, but also parents with strollers, travelers with luggage, and delivery workers with carts. Digital accessibility works the same way.</p>
+</blockquote>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>Congratulations on completing "The Art of Web Development"! You've learned:</p>
+<ol>
+<li>The foundational triad of HTML, CSS, and JavaScript</li>
+<li>Modern CSS layout techniques with Flexbox and Grid</li>
+<li>JavaScript essentials for interactive applications</li>
+<li>Performance optimization strategies</li>
+<li>Accessibility best practices for inclusive design</li>
+</ol>
+<p>The web is constantly evolving, but these fundamentals remain constant. Master them, and you'll be prepared for whatever comes next.</p>
+<p>Happy coding!</p>
+
+        </article>
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+
+        <footer class="print-page__footer">
+            <p>&copy; 2026 The Tanuki Guide</p>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-print when page loads (if triggered from print button)
+        if (window.location.search.includes('auto=true')) {
+            window.onload = function() {
+                // Close the tab after print dialog is closed (print or cancel)
+                window.addEventListener('afterprint', function() {
+                    window.close();
+                });
+
+                // Trigger print dialog
+                window.print();
+
+                // Fallback for browsers that don't fire afterprint reliably
+                // Close after a short delay if still open
+                setTimeout(function() {
+                    window.close();
+                }, 1000);
+            };
+        }
+    </script>
+</body>
+</html>

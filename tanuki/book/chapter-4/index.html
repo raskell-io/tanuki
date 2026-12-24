@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Chapter 4: Performance | The Tanuki Guide</title>
+
+    
+    
+    <meta name="description" content="Optimizing web application performance.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/book/chapter-4/">
+    <link rel="alternate" hreflang="en" href="/tanuki/book/chapter-4/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/book/chapter-4/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/book/chapter-4/">
+    
+    
+    <meta property="og:title" content="Chapter 4: Performance">
+    
+    
+    <meta property="og:description" content="Optimizing web application performance.">
+    
+    
+    <meta property="og:site_name" content="The Tanuki Guide">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/book/chapter-4/">
+    
+    
+    <meta name="twitter:title" content="Chapter 4: Performance">
+    
+    
+    <meta name="twitter:description" content="Optimizing web application performance.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/book#website",
+                "url": "/tanuki/book",
+                "name": "The Tanuki Guide",
+                "description": "E-book example for the Tanuki theme",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/book?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "raskell.io",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/book/chapter-4/#webpage",
+                "url": "/tanuki/book/chapter-4/",
+                "name": "Chapter 4: Performance",
+                "isPartOf": {
+                    "@id": "/tanuki/book#website"
+                },
+                "description": "Optimizing web application performance.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/book/chapter-4/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/book/chapter-4/#webpage"
+                },
+                "headline": "Chapter 4: Performance",
+                
+                "description": "Optimizing web application performance.",
+                
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                
+                "wordCount": 231,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "The Tanuki Guide",
+                "item": "/tanuki/book"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Art of Web Development",
+                "item": "/tanuki/book/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Chapter 4: Performance",
+                "item": "/tanuki/book/chapter-4/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/book/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/book/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/book/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/book/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-chapter-4">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--book" data-mode="book">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+
+        
+        
+
+        
+        
+        <button class="toc-toggle" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc-overlay" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 5H3"/>
+                <path d="M16 12H3"/>
+                <path d="M16 19H3"/>
+                <path d="M21 5h.01"/>
+                <path d="M21 12h.01"/>
+                <path d="M21 19h.01"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        <a href="/tanuki/book" class="header__logo" aria-label="The Tanuki Guide - Go to homepage">
+            
+            <span>The Tanuki Guide</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/book/chapter-3/" class="nav-button nav-button--prev" aria-label="Previous: Chapter 3: JavaScript Essentials">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Chapter 3: JavaScript Essentia…
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/book/chapter-5/" class="nav-button nav-button--next" aria-label="Next: Chapter 5: Accessibility">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Chapter 5: Accessibility
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<article class="article" itemscope itemtype="https://schema.org/Article" aria-labelledby="article-title">
+    
+    <header class="article__header article__header--docs">
+        <h1 id="article-title" itemprop="headline">Chapter 4: Performance</h1>
+        
+        <p class="article__description" itemprop="description">Optimizing web application performance.</p>
+        
+    </header>
+
+    <div class="article__content" itemprop="articleBody">
+        <h1 id="chapter-4-performance">Chapter 4: Performance</h1>
+<p>Performance is a feature. Slow websites lose users, reduce conversions, and rank lower in search results. This chapter covers the key strategies for building fast web applications.</p>
+<h2 id="understanding-performance-metrics">Understanding Performance Metrics</h2>
+<p>Modern performance measurement focuses on user-centric metrics:</p>
+<table><thead><tr><th>Metric</th><th>What It Measures</th><th>Target</th></tr></thead><tbody>
+<tr><td><strong>LCP</strong> (Largest Contentful Paint)</td><td>Loading performance</td><td>&lt; 2.5s</td></tr>
+<tr><td><strong>FID</strong> (First Input Delay)</td><td>Interactivity</td><td>&lt; 100ms</td></tr>
+<tr><td><strong>CLS</strong> (Cumulative Layout Shift)</td><td>Visual stability</td><td>&lt; 0.1</td></tr>
+<tr><td><strong>TTFB</strong> (Time to First Byte)</td><td>Server response</td><td>&lt; 200ms</td></tr>
+<tr><td><strong>FCP</strong> (First Contentful Paint)</td><td>Initial render</td><td>&lt; 1.8s</td></tr>
+</tbody></table>
+<h2 id="optimizing-loading-performance">Optimizing Loading Performance</h2>
+<h3 id="critical-rendering-path">Critical Rendering Path</h3>
+<p>The browser must complete several steps before rendering:</p>
+<ol>
+<li>Parse HTML → Build DOM</li>
+<li>Parse CSS → Build CSSOM</li>
+<li>Combine → Render Tree</li>
+<li>Layout → Paint → Composite</li>
+</ol>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Inline critical CSS --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">style</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    /* Only what&#39;s needed for above-the-fold content */</span></span>
+<span class="giallo-l"><span class="z-2">    body</span><span class="z-4"> {</span><span class="z-2"> font-family</span><span class="z-5">:</span><span> system-ui</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span class="z-4">    .</span><span class="z-15">hero</span><span class="z-4"> {</span><span class="z-2"> height</span><span class="z-5">:</span><span class="z-16"> 100</span><span class="z-9">vh</span><span class="z-4">; }</span></span>
+<span class="giallo-l"><span>&lt;</span><span class="z-5">/</span><span class="z-2">style</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Defer non-critical CSS --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;preload&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;styles.css&quot;</span><span class="z-15"> as</span><span class="z-5">=</span><span class="z-7">&quot;style&quot;</span><span class="z-15"> onload</span><span class="z-5">=</span><span class="z-7">&quot;</span><span class="z-12">this</span><span class="z-5">.</span><span>onload</span><span class="z-5">=</span><span class="z-9">null</span><span class="z-4">;</span><span class="z-12">this</span><span class="z-5">.</span><span>rel</span><span class="z-5">=</span><span class="z-7">&#39;stylesheet&#39;</span><span>&quot;</span><span class="z-5">&gt;</span></span></code></pre><h3 id="resource-hints">Resource Hints</h3>
+<p>Tell the browser about resources you'll need:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- DNS prefetch for external origins --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;dns-prefetch&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;//api.example.com&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Preconnect for critical third parties --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;preconnect&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;https://fonts.googleapis.com&quot;</span><span class="z-15"> crossorigin</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Preload critical resources --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;preload&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;/fonts/main.woff2&quot;</span><span class="z-15"> as</span><span class="z-5">=</span><span class="z-7">&quot;font&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;font/woff2&quot;</span><span class="z-15"> crossorigin</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Prefetch likely next pages --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">link</span><span class="z-15"> rel</span><span class="z-5">=</span><span class="z-7">&quot;prefetch&quot;</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;/about&quot;</span><span class="z-5">&gt;</span></span></code></pre><h2 id="image-optimization">Image Optimization</h2>
+<p>Images are often the largest assets on a page.</p>
+<h3 id="modern-formats">Modern Formats</h3>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">picture</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">source</span><span class="z-15"> srcset</span><span class="z-5">=</span><span class="z-7">&quot;image.avif&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;image/avif&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">source</span><span class="z-15"> srcset</span><span class="z-5">=</span><span class="z-7">&quot;image.webp&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;image/webp&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;image.jpg&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;Description&quot;</span><span class="z-15"> loading</span><span class="z-5">=</span><span class="z-7">&quot;lazy&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">picture</span><span class="z-5">&gt;</span></span></code></pre><h3 id="responsive-images">Responsive Images</h3>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span></span>
+<span class="giallo-l"><span class="z-15">    srcset</span><span class="z-5">=</span><span class="z-7">&quot;small.jpg 400w, medium.jpg 800w, large.jpg 1200w&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    sizes</span><span class="z-5">=</span><span class="z-7">&quot;(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    src</span><span class="z-5">=</span><span class="z-7">&quot;medium.jpg&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    alt</span><span class="z-5">=</span><span class="z-7">&quot;Description&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    loading</span><span class="z-5">=</span><span class="z-7">&quot;lazy&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    decoding</span><span class="z-5">=</span><span class="z-7">&quot;async&quot;</span></span>
+<span class="giallo-l"><span class="z-5">&gt;</span></span></code></pre><h2 id="javascript-performance">JavaScript Performance</h2>
+<h3 id="code-splitting">Code Splitting</h3>
+<p>Load only what's needed:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Dynamic imports</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> module</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./heavy-module.js&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Route-based splitting (framework example)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> routes</span><span class="z-5"> =</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/&#39;</span><span class="z-5">:</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./pages/Home.js&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/about&#39;</span><span class="z-5">:</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./pages/About.js&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/dashboard&#39;</span><span class="z-5">:</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-5"> import</span><span>(</span><span class="z-7">&#39;./pages/Dashboard.js&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h3 id="debouncing-and-throttling">Debouncing and Throttling</h3>
+<p>Control how often functions execute:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Debounce: wait until action stops</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> debounce</span><span class="z-4">(</span><span class="z-10 z-i">fn</span><span class="z-4">,</span><span class="z-10 z-i"> delay</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    let</span><span> timeout</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-4"> (</span><span class="z-5">...</span><span class="z-10 z-i">args</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        clearTimeout</span><span>(timeout)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>        timeout</span><span class="z-5"> =</span><span class="z-2 z-i"> setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-2 z-i"> fn</span><span>(</span><span class="z-5">...</span><span>args)</span><span class="z-4">,</span><span> delay)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    };</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Throttle: limit execution rate</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> throttle</span><span class="z-4">(</span><span class="z-10 z-i">fn</span><span class="z-4">,</span><span class="z-10 z-i"> limit</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    let</span><span> inThrottle</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-4"> (</span><span class="z-5">...</span><span class="z-10 z-i">args</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        if</span><span> (</span><span class="z-5">!</span><span>inThrottle)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            fn</span><span>(</span><span class="z-5">...</span><span>args)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>            inThrottle</span><span class="z-5"> =</span><span class="z-16"> true</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span> inThrottle</span><span class="z-5"> =</span><span class="z-16"> false</span><span class="z-4">,</span><span> limit)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span></span>
+<span class="giallo-l"><span class="z-4">    };</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Usage</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> handleScroll</span><span class="z-5"> =</span><span class="z-2 z-i"> throttle</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Scroll position:&#39;</span><span class="z-4">,</span><span> window</span><span class="z-5">.</span><span>scrollY)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">},</span><span class="z-16"> 100</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>window</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;scroll&#39;</span><span class="z-4">,</span><span> handleScroll)</span><span class="z-4">;</span></span></code></pre><h3 id="web-workers">Web Workers</h3>
+<p>Offload heavy computation:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// main.js</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> worker</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Worker</span><span>(</span><span class="z-7">&#39;worker.js&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>worker</span><span class="z-5">.</span><span class="z-2 z-i">postMessage</span><span>(</span><span class="z-4">{</span><span> data</span><span class="z-5">:</span><span> largeArray</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>worker</span><span class="z-5">.</span><span class="z-2 z-i">onmessage</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Result:&#39;</span><span class="z-4">,</span><span> event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// worker.js</span></span>
+<span class="giallo-l"><span>self</span><span class="z-5">.</span><span class="z-2 z-i">onmessage</span><span class="z-5"> =</span><span class="z-4"> (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> result</span><span class="z-5"> =</span><span class="z-2 z-i"> heavyComputation</span><span>(event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    self</span><span class="z-5">.</span><span class="z-2 z-i">postMessage</span><span>(result)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h2 id="caching-strategies">Caching Strategies</h2>
+<h3 id="service-worker-caching">Service Worker Caching</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// sw.js</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> CACHE_NAME</span><span class="z-5"> =</span><span class="z-7"> &#39;v1&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> ASSETS</span><span class="z-5"> =</span><span> [</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/styles.css&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/app.js&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">    &#39;/offline.html&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>self</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;install&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    event</span><span class="z-5">.</span><span class="z-2 z-i">waitUntil</span><span>(</span></span>
+<span class="giallo-l"><span>        caches</span><span class="z-5">.</span><span class="z-2 z-i">open</span><span>(CACHE_NAME)</span></span>
+<span class="giallo-l"><span class="z-5">            .</span><span class="z-2 z-i">then</span><span>(</span><span class="z-10 z-i">cache</span><span class="z-9"> =&gt;</span><span> cache</span><span class="z-5">.</span><span class="z-2 z-i">addAll</span><span>(ASSETS))</span></span>
+<span class="giallo-l"><span>    )</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>self</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;fetch&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    event</span><span class="z-5">.</span><span class="z-2 z-i">respondWith</span><span>(</span></span>
+<span class="giallo-l"><span>        caches</span><span class="z-5">.</span><span class="z-2 z-i">match</span><span>(event</span><span class="z-5">.</span><span>request)</span></span>
+<span class="giallo-l"><span class="z-5">            .</span><span class="z-2 z-i">then</span><span>(</span><span class="z-10 z-i">response</span><span class="z-9"> =&gt;</span><span> response</span><span class="z-5"> ||</span><span class="z-2 z-i"> fetch</span><span>(event</span><span class="z-5">.</span><span>request))</span></span>
+<span class="giallo-l"><span>    )</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="measuring-performance">Measuring Performance</h2>
+<p>Use the Performance API:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Measure custom timings</span></span>
+<span class="giallo-l"><span>performance</span><span class="z-5">.</span><span class="z-2 z-i">mark</span><span>(</span><span class="z-7">&#39;start-operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// ... do work ...</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>performance</span><span class="z-5">.</span><span class="z-2 z-i">mark</span><span>(</span><span class="z-7">&#39;end-operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>performance</span><span class="z-5">.</span><span class="z-2 z-i">measure</span><span>(</span><span class="z-7">&#39;operation&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;start-operation&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;end-operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Get measurements</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> measures</span><span class="z-5"> =</span><span> performance</span><span class="z-5">.</span><span class="z-2 z-i">getEntriesByName</span><span>(</span><span class="z-7">&#39;operation&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">`Operation took </span><span class="z-4">${</span><span>measures</span><span class="z-7">[</span><span class="z-16">0</span><span class="z-7">]</span><span class="z-5">.</span><span>duration</span><span class="z-4">}</span><span class="z-7">ms`</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="summary">Summary</h2>
+<p>Performance optimization requires attention to:</p>
+<ul>
+<li>Core Web Vitals (LCP, FID, CLS)</li>
+<li>Critical rendering path optimization</li>
+<li>Image optimization and modern formats</li>
+<li>JavaScript code splitting and async loading</li>
+<li>Effective caching strategies</li>
+<li>Continuous measurement and monitoring</li>
+</ul>
+<blockquote>
+<p><strong>Golden Rule</strong>: Measure first, optimize second. Don't guess where performance problems are—use real data from real users.</p>
+</blockquote>
+<p>In our final chapter, we'll cover accessibility and inclusive design.</p>
+
+    </div>
+
+    
+    
+    
+</article>
+
+
+
+<nav class="page-nav" aria-label="Page navigation">
+    
+
+    
+</nav>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+    
+
+
+<div id="toc-overlay" class="toc-overlay" aria-hidden="true" role="dialog" aria-label="Table of Contents">
+    <div class="toc-overlay__backdrop"></div>
+    <div class="toc-overlay__panel">
+        <div class="toc-overlay__header">
+            <h2 class="toc-overlay__title">The Tanuki Guide</h2>
+            <button class="toc-overlay__close" aria-label="Close table of contents">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="toc-overlay__nav" aria-label="Book chapters">
+            
+
+            
+            
+            
+            <ul class="toc-overlay__list">
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/" class="toc-overlay__link toc-overlay__link--section">
+                        The Art of Web Development
+                    </a>
+                </li>
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-1/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 1</span>
+                        <span class="toc-overlay__page-title">Chapter 1: The Foundation</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-2/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 2</span>
+                        <span class="toc-overlay__page-title">Chapter 2: Modern CSS</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-3/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 3</span>
+                        <span class="toc-overlay__page-title">Chapter 3: JavaScript Essentials</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-4/" class="toc-overlay__link toc-overlay__link--active">
+                        <span class="toc-overlay__chapter">Chapter 4</span>
+                        <span class="toc-overlay__page-title">Chapter 4: Performance</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-5/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 5</span>
+                        <span class="toc-overlay__page-title">Chapter 5: Accessibility</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/print/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 6</span>
+                        <span class="toc-overlay__page-title">Print Version</span>
+                    </a>
+                </li>
+                
+                
+            </ul>
+            
+            
+        </nav>
+
+        
+        <div class="toc-overlay__footer">
+            
+            
+
+            
+            
+            <div class="toc-overlay__action">
+                <span class="toc-overlay__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="toc-overlay__github" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+
+            
+            
+            <a href="/tanuki/book/print?auto=true" class="toc-overlay__print" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect width="12" height="8" x="6" y="14"/>
+                </svg>
+                <span>Print all pages</span>
+            </a>
+            
+        </div>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    <script src="/tanuki/book/js/theme.js" defer></script>
+    <script src="/tanuki/book/js/navigation.js" defer></script>
+    
+    
+    <script src="/tanuki/book/js/code.js" defer></script>
+
+    
+    <script src="/tanuki/book/elasticlunr.min.js"></script>
+    <script src="/tanuki/book/search_index.en.js"></script>
+    <script src="/tanuki/book/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>

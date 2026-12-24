@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Docker Essentials for Developers | Alex Chen</title>
+
+    
+    
+    <meta name="description" content="Containers changed how we deploy software. Here&#39;s what every developer needs to know about Docker.">
+    
+
+    
+    
+    <meta name="keywords" content="docker, devops, containers">
+    
+
+    
+    
+    <meta name="author" content="Alex Chen">
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/blog/blog/docker-essentials/">
+    <link rel="alternate" hreflang="en" href="/tanuki/blog/blog/docker-essentials/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/blog/blog/docker-essentials/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/blog/blog/docker-essentials/">
+    
+    
+    <meta property="og:title" content="Docker Essentials for Developers">
+    
+    
+    <meta property="og:description" content="Containers changed how we deploy software. Here&#39;s what every developer needs to know about Docker.">
+    
+    
+    <meta property="og:site_name" content="Alex Chen">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    <meta property="article:published_time" content="2024-12-25T00:00:00">
+    
+    
+    
+    
+    <meta property="article:tag" content="docker">
+    
+    <meta property="article:tag" content="devops">
+    
+    <meta property="article:tag" content="containers">
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/blog/blog/docker-essentials/">
+    
+    
+    <meta name="twitter:title" content="Docker Essentials for Developers">
+    
+    
+    <meta name="twitter:description" content="Containers changed how we deploy software. Here&#39;s what every developer needs to know about Docker.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/blog#website",
+                "url": "/tanuki/blog",
+                "name": "Alex Chen",
+                "description": "Software developer writing about web technologies, design, and the craft of building things.",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Alex Chen",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/blog/blog/docker-essentials/#webpage",
+                "url": "/tanuki/blog/blog/docker-essentials/",
+                "name": "Docker Essentials for Developers",
+                "isPartOf": {
+                    "@id": "/tanuki/blog#website"
+                },
+                "description": "Containers changed how we deploy software. Here&#39;s what every developer needs to know about Docker.",
+                "inLanguage": "en"
+                ,
+                "datePublished": "2024-12-25"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/blog/blog/docker-essentials/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/blog/blog/docker-essentials/#webpage"
+                },
+                "headline": "Docker Essentials for Developers",
+                
+                "description": "Containers changed how we deploy software. Here&#39;s what every developer needs to know about Docker.",
+                
+                
+                "datePublished": "2024-12-25T00:00:00",
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                "keywords": "docker, devops, containers",
+                
+                
+                "wordCount": 205,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alex Chen",
+                "item": "/tanuki/blog"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Home",
+                "item": "/tanuki/blog/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "/tanuki/blog/blog/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Docker Essentials for Developers",
+                "item": "/tanuki/blog/blog/docker-essentials/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/blog/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/blog/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/blog/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/blog/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+    <link rel="alternate" type="application/rss+xml" title="Alex Chen" href="/tanuki/blog/rss.xml">
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            var colorSchemeKey = 'ThemeColorScheme';
+            var colorSchemeItem = localStorage.getItem(colorSchemeKey) || 'auto';
+            var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+            // Set theme setting (light/dark/auto)
+            document.documentElement.dataset.themeSetting = colorSchemeItem;
+
+            // Set effective theme (light/dark)
+            if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+                document.documentElement.dataset.userColorScheme = 'dark';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.dataset.userColorScheme = 'light';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-docker-essentials">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--blog" data-mode="blog">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="navbar" role="banner">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <a class="brand" href="/tanuki/blog" aria-label="Alex Chen Home">
+                    
+                    <span class="brand-text">Alex Chen</span>
+                </a>
+            </div>
+            <nav class="flex nav-links" role="navigation" aria-label="Main navigation">
+                
+                    
+                    <a href="/tanuki/blog/blog/">Blog</a>
+                    
+                    <a href="/tanuki/blog/projects/">Projects</a>
+                    
+                    <a href="/tanuki/blog/about/">About</a>
+                    
+                
+                
+                <button class="search-toggle" type="button" aria-label="Search" title="Search (/)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </button>
+                
+                
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-live="polite" title="Toggle theme">
+                    <span class="theme-toggle__icons">
+                        <span class="theme-toggle__sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__auto" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a7 7 0 1 0 7 7"/>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+                
+            </nav>
+            <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <nav class="mobile-menu-content" role="navigation" aria-label="Mobile navigation">
+        
+            
+            <a href="/tanuki/blog/blog/">Blog</a>
+            
+            <a href="/tanuki/blog/projects/">Projects</a>
+            
+            <a href="/tanuki/blog/about/">About</a>
+            
+        
+        
+        <button class="search-toggle mobile-search-toggle" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="search-label">Search</span>
+        </button>
+        
+        
+        <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icons">
+                <span class="theme-toggle__sun" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__moon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__auto" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a7 7 0 1 0 7 7"/>
+                    </svg>
+                </span>
+            </span>
+            <span class="theme-label">Toggle theme</span>
+        </button>
+        
+    </nav>
+</div>
+
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search</h2>
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input type="search" class="search__input" placeholder="Search articles..." autocomplete="off" aria-label="Search query">
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search__results" role="listbox" aria-label="Search results"></div>
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span class="search__hint"><kbd>↵</kbd> Select</span>
+                <span class="search__hint"><kbd>esc</kbd> Close</span>
+            </nav>
+        </footer>
+    </div>
+</div>
+
+
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/blog/blog/getting-started-with-zola/" class="nav-button nav-button--prev" aria-label="Previous: Getting Started with Zola">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Getting Started with Zola
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/blog/blog/customizing-catppuccin-colors/" class="nav-button nav-button--next" aria-label="Next: Customizing Catppuccin Colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Customizing Catppuccin Colors
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<div class="container">
+    <article>
+        <header class="article-header">
+            <div class="thumb">
+                <div>
+                    <h1>Docker Essentials for Developers</h1>
+                    <div class="post-meta">
+                        <div class="meta-line">
+                            
+                            <span class="author">Alex Chen</span>
+                            
+                            
+                            <span class="separator">·</span>
+                            <time>December 25, 2024</time>
+                            
+                            
+                            <span class="separator">·</span>
+                            <span class="reading-time">1 min read</span>
+                            
+                        </div>
+                        
+                        <div class="article-taxonomies">
+                            
+                            <div class="tags">
+                                
+                                <a href="/tanuki/blog/tags/docker/" class="tag">docker</a>
+                                
+                                <a href="/tanuki/blog/tags/devops/" class="tag">devops</a>
+                                
+                                <a href="/tanuki/blog/tags/containers/" class="tag">containers</a>
+                                
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+    </article>
+
+    <div class="article-post">
+        <h1 id="docker-essentials-for-developers">Docker Essentials for Developers</h1>
+<p>"Works on my machine" used to be a punchline. Docker makes it a guarantee.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<p><strong>Image</strong>: A read-only template with your application and dependencies.</p>
+<p><strong>Container</strong>: A running instance of an image.</p>
+<p><strong>Dockerfile</strong>: Instructions to build an image.</p>
+<p><strong>Registry</strong>: Storage for images (Docker Hub, GitHub Container Registry).</p>
+<h2 id="your-first-dockerfile">Your First Dockerfile</h2>
+<p>For a Node.js application:</p>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-4 z-i"># Start from a base image</span></span>
+<span class="giallo-l"><span class="z-9">FROM</span><span> node:20-alpine</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Set working directory</span></span>
+<span class="giallo-l"><span class="z-9">WORKDIR</span><span> /app</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Copy package files first (for caching)</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> package*.json ./</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Install dependencies</span></span>
+<span class="giallo-l"><span class="z-9">RUN</span><span> npm ci --only=production</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Copy application code</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> . .</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Expose the port</span></span>
+<span class="giallo-l"><span class="z-9">EXPOSE</span><span> 3000</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Run the application</span></span>
+<span class="giallo-l"><span class="z-9">CMD</span><span> [</span><span class="z-7">&quot;node&quot;</span><span>, </span><span class="z-7">&quot;server.js&quot;</span><span>]</span></span></code></pre>
+<p>Build and run:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> build -t myapp .</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> run -p 3000:3000 myapp</span></span></code></pre><h2 id="layer-caching">Layer Caching</h2>
+<p>Docker caches layers. Order matters:</p>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-4 z-i"># Bad: reinstalls deps on any code change</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> . .</span></span>
+<span class="giallo-l"><span class="z-9">RUN</span><span> npm install</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Good: deps only reinstall when package.json changes</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> package*.json ./</span></span>
+<span class="giallo-l"><span class="z-9">RUN</span><span> npm install</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> . .</span></span></code></pre><h2 id="multi-stage-builds">Multi-Stage Builds</h2>
+<p>Keep production images small:</p>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-4 z-i"># Build stage</span></span>
+<span class="giallo-l"><span class="z-9">FROM</span><span> node:20 </span><span class="z-9">AS</span><span> builder</span></span>
+<span class="giallo-l"><span class="z-9">WORKDIR</span><span> /app</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> package*.json ./</span></span>
+<span class="giallo-l"><span class="z-9">RUN</span><span> npm ci</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> . .</span></span>
+<span class="giallo-l"><span class="z-9">RUN</span><span> npm run build</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Production stage</span></span>
+<span class="giallo-l"><span class="z-9">FROM</span><span> node:20-alpine</span></span>
+<span class="giallo-l"><span class="z-9">WORKDIR</span><span> /app</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> --from=builder /app/dist ./dist</span></span>
+<span class="giallo-l"><span class="z-9">COPY</span><span> --from=builder /app/node_modules ./node_modules</span></span>
+<span class="giallo-l"><span class="z-9">EXPOSE</span><span> 3000</span></span>
+<span class="giallo-l"><span class="z-9">CMD</span><span> [</span><span class="z-7">&quot;node&quot;</span><span>, </span><span class="z-7">&quot;dist/server.js&quot;</span><span>]</span></span></code></pre>
+<p>Result: A fraction of the size.</p>
+<h2 id="docker-compose">Docker Compose</h2>
+<p>Define multi-container applications:</p>
+<pre class="giallo z-code" data-lang="yaml"><code data-lang="yaml"><span class="giallo-l"><span class="z-4 z-i"># docker-compose.yml</span></span>
+<span class="giallo-l"><span class="z-2">services</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">  web</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">    build</span><span class="z-5">:</span><span class="z-16"> .</span></span>
+<span class="giallo-l"><span class="z-2">    ports</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> &quot;3000:3000&quot;</span></span>
+<span class="giallo-l"><span class="z-2">    environment</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> DATABASE_URL=postgres://db:5432/myapp</span></span>
+<span class="giallo-l"><span class="z-2">    depends_on</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> db</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">  db</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">    image</span><span class="z-5">:</span><span class="z-7"> postgres:16-alpine</span></span>
+<span class="giallo-l"><span class="z-2">    environment</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> POSTGRES_DB=myapp</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> POSTGRES_PASSWORD=secret</span></span>
+<span class="giallo-l"><span class="z-2">    volumes</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> postgres_data:/var/lib/postgresql/data</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">volumes</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">  postgres_data</span><span class="z-5">:</span></span></code></pre>
+<p>Run everything:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> compose up -d</span></span></code></pre><h2 id="essential-commands">Essential Commands</h2>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># Images</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> build -t name:tag .</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> images</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> rmi image_name</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Containers</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> run -d -p 8080:80 nginx</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> ps</span><span class="z-4 z-i">                    # Running containers</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> ps -a</span><span class="z-4 z-i">                 # All containers</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> stop container_id</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> rm container_id</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Logs and debugging</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> logs container_id</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> logs -f container_id</span><span class="z-4 z-i">  # Follow logs</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> exec -it container_id sh</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Cleanup</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> system prune</span><span class="z-4 z-i">          # Remove unused data</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> system prune -a</span><span class="z-4 z-i">       # Remove everything unused</span></span></code></pre><h2 id="volumes-persistent-data">Volumes: Persistent Data</h2>
+<p>Data inside containers is ephemeral. Use volumes:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># Named volume</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> run -v mydata:/app/data myapp</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Bind mount (development)</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> run -v</span><span class="z-4"> $(</span><span class="z-12 z-i">pwd</span><span class="z-4">)</span><span class="z-7">:/app myapp</span></span></code></pre>
+<p>In Compose:</p>
+<pre class="giallo z-code" data-lang="yaml"><code data-lang="yaml"><span class="giallo-l"><span class="z-2">services</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">  app</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">    volumes</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> ./src:/app/src</span><span class="z-4 z-i">        # Bind mount for hot reload</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> node_modules:/app/node_modules</span><span class="z-4 z-i">  # Named volume</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">volumes</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">  node_modules</span><span class="z-5">:</span></span></code></pre><h2 id="environment-variables">Environment Variables</h2>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-4 z-i"># Default value in Dockerfile</span></span>
+<span class="giallo-l"><span class="z-9">ENV</span><span> NODE_ENV=production</span></span></code></pre>
+<p>Override at runtime:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> run -e NODE_ENV=development myapp</span></span></code></pre>
+<p>Or use <code>.env</code> files with Compose:</p>
+<pre class="giallo z-code" data-lang="yaml"><code data-lang="yaml"><span class="giallo-l"><span class="z-2">services</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">  app</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">    env_file</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> .env</span></span></code></pre><h2 id="health-checks">Health Checks</h2>
+<p>Let Docker know if your app is healthy:</p>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-9">HEALTHCHECK</span><span> --interval=30s --timeout=3s --start-period=5s \</span></span>
+<span class="giallo-l"><span class="z-9">    CMD</span><span> curl -f http://localhost:3000/health || exit 1</span></span></code></pre><h2 id="security-best-practices">Security Best Practices</h2>
+<h3 id="don-t-run-as-root">Don't run as root</h3>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-9">RUN</span><span> addgroup -S appgroup &amp;&amp; adduser -S appuser -G appgroup</span></span>
+<span class="giallo-l"><span class="z-9">USER</span><span> appuser</span></span></code></pre><h3 id="use-specific-image-tags">Use specific image tags</h3>
+<pre class="giallo z-code" data-lang="docker"><code data-lang="docker"><span class="giallo-l"><span class="z-4 z-i"># Bad: unpredictable</span></span>
+<span class="giallo-l"><span class="z-9">FROM</span><span> node:latest</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Good: reproducible</span></span>
+<span class="giallo-l"><span class="z-9">FROM</span><span> node:20.10-alpine3.18</span></span></code></pre><h3 id="don-t-store-secrets-in-images">Don't store secrets in images</h3>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># Bad</span></span>
+<span class="giallo-l"><span class="z-2 z-i">ENV</span><span class="z-7"> API_KEY=secret123</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Good: pass at runtime</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> run -e API_KEY=</span><span>$API_KEY</span><span class="z-7"> myapp</span></span></code></pre><h2 id="dockerignore">.dockerignore</h2>
+<p>Keep images lean:</p>
+<pre class="giallo z-code" data-lang="plain"><code data-lang="plain"><span class="giallo-l"><span>node_modules</span></span>
+<span class="giallo-l"><span>.git</span></span>
+<span class="giallo-l"><span>.env</span></span>
+<span class="giallo-l"><span>*.md</span></span>
+<span class="giallo-l"><span>Dockerfile</span></span>
+<span class="giallo-l"><span>docker-compose.yml</span></span>
+<span class="giallo-l"><span>.dockerignore</span></span>
+<span class="giallo-l"><span>coverage</span></span>
+<span class="giallo-l"><span>.nyc_output</span></span></code></pre><h2 id="development-workflow">Development Workflow</h2>
+<pre class="giallo z-code" data-lang="yaml"><code data-lang="yaml"><span class="giallo-l"><span class="z-4 z-i"># docker-compose.dev.yml</span></span>
+<span class="giallo-l"><span class="z-2">services</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">  app</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">    build</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-2">      context</span><span class="z-5">:</span><span class="z-16"> .</span></span>
+<span class="giallo-l"><span class="z-2">      dockerfile</span><span class="z-5">:</span><span class="z-7"> Dockerfile.dev</span></span>
+<span class="giallo-l"><span class="z-2">    volumes</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> .:/app</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> /app/node_modules</span></span>
+<span class="giallo-l"><span class="z-2">    environment</span><span class="z-5">:</span></span>
+<span class="giallo-l"><span class="z-4">      -</span><span class="z-7"> NODE_ENV=development</span></span>
+<span class="giallo-l"><span class="z-2">    command</span><span class="z-5">:</span><span class="z-7"> npm run dev</span></span></code></pre><pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> compose -f docker-compose.dev.yml up</span></span></code></pre><h2 id="debugging-containers">Debugging Containers</h2>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># Shell into running container</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> exec -it container_id sh</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Inspect container details</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> inspect container_id</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># View resource usage</span></span>
+<span class="giallo-l"><span class="z-2 z-i">docker</span><span class="z-7"> stats</span></span></code></pre><h2 id="quick-reference">Quick Reference</h2>
+<table><thead><tr><th>Task</th><th>Command</th></tr></thead><tbody>
+<tr><td>Build image</td><td><code>docker build -t name .</code></td></tr>
+<tr><td>Run container</td><td><code>docker run -d -p 8080:80 name</code></td></tr>
+<tr><td>View logs</td><td><code>docker logs -f container</code></td></tr>
+<tr><td>Shell access</td><td><code>docker exec -it container sh</code></td></tr>
+<tr><td>Stop all</td><td><code>docker stop $(docker ps -q)</code></td></tr>
+<tr><td>Clean up</td><td><code>docker system prune -a</code></td></tr>
+</tbody></table>
+<p>Docker transforms "it works on my machine" into "it works everywhere."</p>
+
+    </div>
+</div>
+
+<div class="container">
+    <nav class="flex container suggested">
+        
+        <a rel="prev" href="/tanuki/blog/blog/getting-started-with-zola/" title="Previous post (older)">
+            <span>← Previous</span>
+            <strong>Getting Started with Zola</strong>
+        </a>
+        
+
+        
+        <a rel="next" href="/tanuki/blog/blog/customizing-catppuccin-colors/" title="Next post (newer)">
+            <span>Next →</span>
+            <strong>Customizing Catppuccin Colors</strong>
+        </a>
+        
+    </nav>
+</div>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+
+
+
+<footer class="footer flex" role="contentinfo">
+    <section class="container">
+        <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+            
+            <a href="/tanuki/blog/rss.xml">RSS</a>
+            
+        </nav>
+    </section>
+    <script src="/tanuki/blog/js/app.js"></script>
+</footer>
+
+
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/blog/js/anchors.js"></script>
+    <script src="/tanuki/blog/js/scroll-to-top.js"></script>
+
+    
+    <script src="/tanuki/blog/elasticlunr.min.js"></script>
+    <script src="/tanuki/blog/search_index.en.js"></script>
+    <script src="/tanuki/blog/js/search-raskell.js"></script>
+    
+    
+
+    
+</body>
+</html>

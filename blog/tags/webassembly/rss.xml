@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+      <title>Alex Chen - webassembly</title>
+      <link>/tanuki/blog</link>
+      <description>Software developer writing about web technologies, design, and the craft of building things.</description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="/tanuki/blog/tags/webassembly/rss.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Wed, 18 Dec 2024 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Introduction to WebAssembly</title>
+          <pubDate>Wed, 18 Dec 2024 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>/tanuki/blog/blog/introduction-to-webassembly/</link>
+          <guid>/tanuki/blog/blog/introduction-to-webassembly/</guid>
+          <description xml:base="/tanuki/blog/blog/introduction-to-webassembly/">&lt;h1 id=&quot;introduction-to-webassembly&quot;&gt;Introduction to WebAssembly&lt;/h1&gt;
+&lt;p&gt;WebAssembly (Wasm) is a binary instruction format that runs in browsers at near-native speed. It&#39;s not here to replace JavaScript—it&#39;s here to complement it.&lt;/p&gt;
+&lt;h2 id=&quot;why-webassembly&quot;&gt;Why WebAssembly?&lt;/h2&gt;
+&lt;p&gt;JavaScript is incredibly versatile, but some tasks need more performance:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Image/video processing&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Games and 3D graphics&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Compression/encryption&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scientific computing&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CAD applications&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;WebAssembly handles these without plugins or browser extensions.&lt;/p&gt;
+&lt;h2 id=&quot;how-it-works&quot;&gt;How It Works&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;plain&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Source Code → Compiler → .wasm binary → Browser Runtime&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;(Rust, C++)              (portable)      (sandboxed)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The browser downloads the &lt;code&gt;.wasm&lt;/code&gt; file and executes it in a secure sandbox alongside JavaScript.&lt;/p&gt;
+&lt;h2 id=&quot;your-first-webassembly-with-rust&quot;&gt;Your First WebAssembly (with Rust)&lt;/h2&gt;
+&lt;h3 id=&quot;1-set-up&quot;&gt;1. Set Up&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Install the Wasm target&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;rustup&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; target add wasm32-unknown-unknown&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Install wasm-pack&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;cargo&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; install wasm-pack&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;2-create-a-project&quot;&gt;2. Create a Project&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;cargo&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; new --lib hello-wasm&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12 z-i&quot;&gt;cd&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; hello-wasm&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;3-configure-cargo-toml&quot;&gt;3. Configure Cargo.toml&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;toml&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;package&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;name&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;hello-wasm&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;version&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;0.1.0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;edition&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;2021&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;lib&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;crate-type&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;cdylib&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;dependencies&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;wasm-bindgen&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;0.2&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;4-write-rust-code&quot;&gt;4. Write Rust Code&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;rust&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;use&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; wasm_bindgen&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prelude&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;::*&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;wasm_bindgen&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;pub fn&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; greet&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;name&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;: &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt; String&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    format!&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;Hello, &lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;{}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;!&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; name&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;wasm_bindgen&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;pub fn&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; fibonacci&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; u32&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; u32&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    match&lt;/span&gt;&lt;span&gt; n&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-16&quot;&gt;        0&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-16&quot;&gt;        1&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        _&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; fibonacci&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;n&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; fibonacci&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span&gt;n&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; -&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;),&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;5-build&quot;&gt;5. Build&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;shellscript&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;wasm-pack&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; build --target web&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;6-use-in-javascript&quot;&gt;6. Use in JavaScript&lt;/h3&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;html&quot;&gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;script&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; type&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;module&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    import&lt;/span&gt;&lt;span&gt; init&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;, {&lt;/span&gt;&lt;span&gt; greet&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;,&lt;/span&gt;&lt;span&gt; fibonacci&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; }&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; from&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;#39;./pkg/hello_wasm.js&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;    async function&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; main&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;        await&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; init&lt;/span&gt;&lt;span&gt;()&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        console&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;log&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;greet&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;World&amp;quot;&lt;/span&gt;&lt;span&gt;))&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        console&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;log&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;fibonacci&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt;40&lt;/span&gt;&lt;span&gt;))&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-4 z-i&quot;&gt; // Much faster than JS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;    main&lt;/span&gt;&lt;span&gt;()&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;script&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;performance-comparison&quot;&gt;Performance Comparison&lt;/h2&gt;
+&lt;p&gt;Computing Fibonacci(45):&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Language&lt;/th&gt;&lt;th&gt;Time&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;JavaScript&lt;/td&gt;&lt;td&gt;~8 seconds&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;WebAssembly (Rust)&lt;/td&gt;&lt;td&gt;~4 seconds&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Native Rust&lt;/td&gt;&lt;td&gt;~3 seconds&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;For compute-heavy tasks, Wasm can be 2-10x faster than JavaScript.&lt;/p&gt;
+&lt;h2 id=&quot;real-world-use-cases&quot;&gt;Real-World Use Cases&lt;/h2&gt;
+&lt;h3 id=&quot;figma&quot;&gt;Figma&lt;/h3&gt;
+&lt;p&gt;The design tool uses WebAssembly for its rendering engine, enabling smooth performance with complex designs.&lt;/p&gt;
+&lt;h3 id=&quot;photoshop-web&quot;&gt;Photoshop Web&lt;/h3&gt;
+&lt;p&gt;Adobe ported significant portions of Photoshop to Wasm for the web version.&lt;/p&gt;
+&lt;h3 id=&quot;google-earth&quot;&gt;Google Earth&lt;/h3&gt;
+&lt;p&gt;Complex 3D rendering runs smoothly thanks to WebAssembly.&lt;/p&gt;
+&lt;h3 id=&quot;sqlite-in-the-browser&quot;&gt;SQLite in the Browser&lt;/h3&gt;
+&lt;p&gt;The entire SQLite database engine compiled to Wasm.&lt;/p&gt;
+&lt;h2 id=&quot;interacting-with-the-dom&quot;&gt;Interacting with the DOM&lt;/h2&gt;
+&lt;p&gt;WebAssembly can&#39;t directly access the DOM—it must go through JavaScript:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;rust&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;use&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; wasm_bindgen&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt;prelude&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;::*&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;use&lt;/span&gt;&lt;span class=&quot;z-15&quot;&gt; web_sys&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;::&lt;/span&gt;&lt;span&gt;console&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;wasm_bindgen&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;start&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;pub fn&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; main&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-15&quot;&gt;    console&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;log_1&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;Hello from Wasm!&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;into&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;());&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;toml&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;# Add to Cargo.toml&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span&gt;dependencies.web-sys&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;version&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; &amp;quot;0.3&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;features&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;&amp;quot;console&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;memory-management&quot;&gt;Memory Management&lt;/h2&gt;
+&lt;p&gt;Wasm has its own linear memory that JavaScript can read:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; data-lang=&quot;rust&quot;&gt;&lt;code data-lang=&quot;rust&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;#&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt;wasm_bindgen&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-9&quot;&gt;pub fn&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt; process_image&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;data&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;: &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;u8&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;])&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; -&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-15 z-i&quot;&gt; Vec&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;u8&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4 z-i&quot;&gt;    // Process and return new data&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    data&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;iter&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;()&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;|&amp;amp;&lt;/span&gt;&lt;span&gt;x&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-16&quot;&gt; 255&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt; -&lt;/span&gt;&lt;span&gt; x&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-5&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2 z-i&quot;&gt;collect&lt;/span&gt;&lt;span class=&quot;z-4&quot;&gt;()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-4&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;when-not-to-use-webassembly&quot;&gt;When NOT to Use WebAssembly&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Simple DOM manipulation&lt;/strong&gt;: JavaScript is faster to develop&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Small utilities&lt;/strong&gt;: The Wasm overhead isn&#39;t worth it&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;I/O-bound tasks&lt;/strong&gt;: Network/file operations are limited by the browser&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;When bundle size matters&lt;/strong&gt;: Wasm adds payload&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;the-future&quot;&gt;The Future&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;WASI&lt;/strong&gt;: WebAssembly System Interface for running outside browsers&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Component Model&lt;/strong&gt;: Better interoperability between Wasm modules&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Garbage Collection&lt;/strong&gt;: Native GC support coming soon&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Threads&lt;/strong&gt;: Shared memory and threading support&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;WebAssembly isn&#39;t just for browsers anymore—it&#39;s becoming a universal runtime.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>

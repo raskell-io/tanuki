@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>/tanuki/book/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/book/chapter-1/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/book/chapter-2/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/book/chapter-3/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/book/chapter-4/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/book/chapter-5/</loc>
+    </url>
+    <url>
+        <loc>/tanuki/book/print/</loc>
+    </url>
+</urlset>

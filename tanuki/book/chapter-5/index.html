@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Chapter 5: Accessibility | The Tanuki Guide</title>
+
+    
+    
+    <meta name="description" content="Building inclusive web experiences for everyone.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/book/chapter-5/">
+    <link rel="alternate" hreflang="en" href="/tanuki/book/chapter-5/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/book/chapter-5/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/book/chapter-5/">
+    
+    
+    <meta property="og:title" content="Chapter 5: Accessibility">
+    
+    
+    <meta property="og:description" content="Building inclusive web experiences for everyone.">
+    
+    
+    <meta property="og:site_name" content="The Tanuki Guide">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/book/chapter-5/">
+    
+    
+    <meta name="twitter:title" content="Chapter 5: Accessibility">
+    
+    
+    <meta name="twitter:description" content="Building inclusive web experiences for everyone.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/book#website",
+                "url": "/tanuki/book",
+                "name": "The Tanuki Guide",
+                "description": "E-book example for the Tanuki theme",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/book?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "raskell.io",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/book/chapter-5/#webpage",
+                "url": "/tanuki/book/chapter-5/",
+                "name": "Chapter 5: Accessibility",
+                "isPartOf": {
+                    "@id": "/tanuki/book#website"
+                },
+                "description": "Building inclusive web experiences for everyone.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/book/chapter-5/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/book/chapter-5/#webpage"
+                },
+                "headline": "Chapter 5: Accessibility",
+                
+                "description": "Building inclusive web experiences for everyone.",
+                
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                
+                "wordCount": 353,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "The Tanuki Guide",
+                "item": "/tanuki/book"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "The Art of Web Development",
+                "item": "/tanuki/book/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Chapter 5: Accessibility",
+                "item": "/tanuki/book/chapter-5/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/book/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/book/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/book/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/book/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-chapter-5">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--book" data-mode="book">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+
+        
+        
+
+        
+        
+        <button class="toc-toggle" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc-overlay" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 5H3"/>
+                <path d="M16 12H3"/>
+                <path d="M16 19H3"/>
+                <path d="M21 5h.01"/>
+                <path d="M21 12h.01"/>
+                <path d="M21 19h.01"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        <a href="/tanuki/book" class="header__logo" aria-label="The Tanuki Guide - Go to homepage">
+            
+            <span>The Tanuki Guide</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/book/chapter-4/" class="nav-button nav-button--prev" aria-label="Previous: Chapter 4: Performance">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Chapter 4: Performance
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/book/print/" class="nav-button nav-button--next" aria-label="Next: Print Version">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Print Version
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<article class="article" itemscope itemtype="https://schema.org/Article" aria-labelledby="article-title">
+    
+    <header class="article__header article__header--docs">
+        <h1 id="article-title" itemprop="headline">Chapter 5: Accessibility</h1>
+        
+        <p class="article__description" itemprop="description">Building inclusive web experiences for everyone.</p>
+        
+    </header>
+
+    <div class="article__content" itemprop="articleBody">
+        <h1 id="chapter-5-accessibility">Chapter 5: Accessibility</h1>
+<p>Accessibility (often abbreviated as a11y) ensures that websites work for everyone, including people with disabilities. It's not just about compliance—it's about creating better experiences for all users.</p>
+<h2 id="why-accessibility-matters">Why Accessibility Matters</h2>
+<p>Consider these statistics:</p>
+<ul>
+<li>~15% of the world's population has some form of disability</li>
+<li>Many more have temporary or situational impairments</li>
+<li>Accessible sites often have better SEO and usability for everyone</li>
+</ul>
+<blockquote>
+<p><strong>Remember</strong>: Accessibility is a spectrum, not a checkbox. Every improvement helps.</p>
+</blockquote>
+<h2 id="semantic-html">Semantic HTML</h2>
+<p>The foundation of accessibility is semantic HTML:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Bad: Divs for everything --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;header&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;nav&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;nav-item&quot;</span><span class="z-5">&gt;</span><span>Home</span><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Good: Semantic elements --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">header</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">nav</span><span class="z-15"> aria-label</span><span class="z-5">=</span><span class="z-7">&quot;Main navigation&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">a</span><span class="z-15"> href</span><span class="z-5">=</span><span class="z-7">&quot;/&quot;</span><span class="z-5">&gt;</span><span>Home</span><span class="z-5">&lt;/</span><span class="z-2">a</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">nav</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">header</span><span class="z-5">&gt;</span></span></code></pre><h3 id="key-semantic-elements">Key Semantic Elements</h3>
+<table><thead><tr><th>Element</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>&lt;header&gt;</code></td><td>Introductory content</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>Navigation links</td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>Primary content</td></tr>
+<tr><td><code>&lt;article&gt;</code></td><td>Self-contained content</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>Thematic grouping</td></tr>
+<tr><td><code>&lt;aside&gt;</code></td><td>Tangentially related content</td></tr>
+<tr><td><code>&lt;footer&gt;</code></td><td>Footer content</td></tr>
+</tbody></table>
+<h2 id="aria-when-html-isn-t-enough">ARIA: When HTML Isn't Enough</h2>
+<p>ARIA (Accessible Rich Internet Applications) enhances semantics:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Role: Define what an element is --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;dialog&quot;</span><span class="z-15"> aria-labelledby</span><span class="z-5">=</span><span class="z-7">&quot;dialog-title&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">h2</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;dialog-title&quot;</span><span class="z-5">&gt;</span><span>Confirm Action</span><span class="z-5">&lt;/</span><span class="z-2">h2</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">p</span><span class="z-5">&gt;</span><span>Are you sure you want to proceed?</span><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- State: Communicate dynamic changes --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">button</span><span class="z-15"> aria-expanded</span><span class="z-5">=</span><span class="z-7">&quot;false&quot;</span><span class="z-15"> aria-controls</span><span class="z-5">=</span><span class="z-7">&quot;menu&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Open Menu</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">button</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">ul</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;menu&quot;</span><span class="z-15"> hidden</span><span class="z-5">&gt;</span><span>...</span><span class="z-5">&lt;/</span><span class="z-2">ul</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Properties: Provide additional context --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">input</span></span>
+<span class="giallo-l"><span class="z-15">    type</span><span class="z-5">=</span><span class="z-7">&quot;search&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-label</span><span class="z-5">=</span><span class="z-7">&quot;Search products&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-describedby</span><span class="z-5">=</span><span class="z-7">&quot;search-help&quot;</span></span>
+<span class="giallo-l"><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">p</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;search-help&quot;</span><span class="z-5">&gt;</span><span>Enter product name or SKU</span><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span></code></pre><h3 id="common-aria-patterns">Common ARIA Patterns</h3>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Live regions: Announce dynamic content --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">div</span><span class="z-15"> aria-live</span><span class="z-5">=</span><span class="z-7">&quot;polite&quot;</span><span class="z-15"> aria-atomic</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Item added to cart</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Error messages --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">input</span></span>
+<span class="giallo-l"><span class="z-15">    type</span><span class="z-5">=</span><span class="z-7">&quot;email&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-invalid</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span></span>
+<span class="giallo-l"><span class="z-15">    aria-describedby</span><span class="z-5">=</span><span class="z-7">&quot;email-error&quot;</span></span>
+<span class="giallo-l"><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">p</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;email-error&quot;</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;alert&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>    Please enter a valid email address</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">p</span><span class="z-5">&gt;</span></span></code></pre><h2 id="keyboard-navigation">Keyboard Navigation</h2>
+<p>All functionality must be accessible via keyboard:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Custom keyboard navigation</span></span>
+<span class="giallo-l"><span>document</span><span class="z-5">.</span><span class="z-2 z-i">addEventListener</span><span>(</span><span class="z-7">&#39;keydown&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span class="z-4"> {</span><span> key</span><span class="z-4"> }</span><span class="z-5"> =</span><span> event</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    switch</span><span> (key)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        case</span><span class="z-7"> &#39;Escape&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            closeModal</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">            break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        case</span><span class="z-7"> &#39;ArrowDown&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            focusNextItem</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>            event</span><span class="z-5">.</span><span class="z-2 z-i">preventDefault</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">            break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        case</span><span class="z-7"> &#39;ArrowUp&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            focusPreviousItem</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>            event</span><span class="z-5">.</span><span class="z-2 z-i">preventDefault</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">            break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="focus-management">Focus Management</h3>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* Never hide focus entirely */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span> solid</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--color-focus</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-2">    outline-offset</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">/* Use :focus-visible for mouse users */</span></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus</span><span class="z-4">:</span><span class="z-5">not</span><span class="z-4">(:</span><span class="z-5">focus-visible</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span> none</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">:</span><span class="z-5">focus-visible</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    outline</span><span class="z-5">:</span><span class="z-16"> 2</span><span class="z-9">px</span><span> solid</span><span class="z-2 z-i"> var</span><span class="z-4">(</span><span class="z-2">--color-focus</span><span class="z-4">);</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Manage focus when content changes</span></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> openModal</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span>    modal</span><span class="z-5">.</span><span>hidden</span><span class="z-5"> =</span><span class="z-16"> false</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    modal</span><span class="z-5">.</span><span class="z-2 z-i">querySelector</span><span>(</span><span class="z-7">&#39;[autofocus]&#39;</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">focus</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">function</span><span class="z-2 z-i"> closeModal</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span>    modal</span><span class="z-5">.</span><span>hidden</span><span class="z-5"> =</span><span class="z-16"> true</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    triggerButton</span><span class="z-5">.</span><span class="z-2 z-i">focus</span><span>()</span><span class="z-4">;</span><span class="z-4 z-i"> // Return focus to trigger</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="color-and-contrast">Color and Contrast</h2>
+<p>Ensure sufficient color contrast:</p>
+<table><thead><tr><th>Context</th><th>Minimum Ratio (WCAG AA)</th></tr></thead><tbody>
+<tr><td>Normal text</td><td>4.5:1</td></tr>
+<tr><td>Large text (18px+ bold, 24px+)</td><td>3:1</td></tr>
+<tr><td>UI components</td><td>3:1</td></tr>
+</tbody></table>
+<pre class="giallo z-code" data-lang="css"><code data-lang="css"><span class="giallo-l"><span class="z-4 z-i">/* Good contrast */</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">text</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    color</span><span class="z-5">:</span><span class="z-4"> #</span><span>1a1a1a</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    background</span><span class="z-5">:</span><span class="z-4"> #</span><span>ffffff</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    /* Contrast ratio: 16.1:1 */</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">/* Don&#39;t rely on color alone */</span></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">error</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    color</span><span class="z-5">:</span><span class="z-4"> #</span><span>dc2626</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    border-left</span><span class="z-5">:</span><span class="z-16"> 4</span><span class="z-9">px</span><span> solid</span><span class="z-4"> #</span><span>dc2626</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4">.</span><span class="z-15">error</span><span class="z-4">::</span><span class="z-15">before</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2">    content</span><span class="z-5">:</span><span class="z-7"> &quot;⚠ Error: &quot;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2">    font-weight</span><span class="z-5">:</span><span> bold</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="images-and-media">Images and Media</h2>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-4 z-i">&lt;!-- Informative images need alt text --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;chart.png&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;Sales increased 25% in Q4 2024&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Decorative images should be hidden --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;decorative.svg&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;&quot;</span><span class="z-15"> role</span><span class="z-5">=</span><span class="z-7">&quot;presentation&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Complex images need longer descriptions --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">figure</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">img</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;diagram.png&quot;</span><span class="z-15"> alt</span><span class="z-5">=</span><span class="z-7">&quot;System architecture diagram&quot;</span><span class="z-15"> aria-describedby</span><span class="z-5">=</span><span class="z-7">&quot;diagram-desc&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">figcaption</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;diagram-desc&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span>        The system consists of three main components:</span></span>
+<span class="giallo-l"><span>        the API gateway, the processing service, and the database layer...</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">figcaption</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">figure</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">&lt;!-- Video with captions --&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">video</span><span class="z-15"> controls</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">source</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;tutorial.mp4&quot;</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;video/mp4&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">track</span><span class="z-15"> kind</span><span class="z-5">=</span><span class="z-7">&quot;captions&quot;</span><span class="z-15"> src</span><span class="z-5">=</span><span class="z-7">&quot;captions.vtt&quot;</span><span class="z-15"> srclang</span><span class="z-5">=</span><span class="z-7">&quot;en&quot;</span><span class="z-15"> label</span><span class="z-5">=</span><span class="z-7">&quot;English&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">video</span><span class="z-5">&gt;</span></span></code></pre><h2 id="forms">Forms</h2>
+<p>Accessible forms are crucial:</p>
+<pre class="giallo z-code" data-lang="html"><code data-lang="html"><span class="giallo-l"><span class="z-5">&lt;</span><span class="z-2">form</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">div</span><span class="z-15"> class</span><span class="z-5">=</span><span class="z-7">&quot;field&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">label</span><span class="z-15"> for</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span><span class="z-5">&gt;</span><span>Full Name *</span><span class="z-5">&lt;/</span><span class="z-2">label</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">input</span></span>
+<span class="giallo-l"><span class="z-15">            type</span><span class="z-5">=</span><span class="z-7">&quot;text&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            id</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            name</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            required</span></span>
+<span class="giallo-l"><span class="z-15">            aria-required</span><span class="z-5">=</span><span class="z-7">&quot;true&quot;</span></span>
+<span class="giallo-l"><span class="z-15">            autocomplete</span><span class="z-5">=</span><span class="z-7">&quot;name&quot;</span></span>
+<span class="giallo-l"><span class="z-5">        &gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">fieldset</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">legend</span><span class="z-5">&gt;</span><span>Notification Preferences</span><span class="z-5">&lt;/</span><span class="z-2">legend</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">input</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;checkbox&quot;</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;email-notify&quot;</span><span class="z-15"> name</span><span class="z-5">=</span><span class="z-7">&quot;notify&quot;</span><span class="z-15"> value</span><span class="z-5">=</span><span class="z-7">&quot;email&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">label</span><span class="z-15"> for</span><span class="z-5">=</span><span class="z-7">&quot;email-notify&quot;</span><span class="z-5">&gt;</span><span>Email notifications</span><span class="z-5">&lt;/</span><span class="z-2">label</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">        &lt;</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">input</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;checkbox&quot;</span><span class="z-15"> id</span><span class="z-5">=</span><span class="z-7">&quot;sms-notify&quot;</span><span class="z-15"> name</span><span class="z-5">=</span><span class="z-7">&quot;notify&quot;</span><span class="z-15"> value</span><span class="z-5">=</span><span class="z-7">&quot;sms&quot;</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">            &lt;</span><span class="z-2">label</span><span class="z-15"> for</span><span class="z-5">=</span><span class="z-7">&quot;sms-notify&quot;</span><span class="z-5">&gt;</span><span>SMS notifications</span><span class="z-5">&lt;/</span><span class="z-2">label</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">        &lt;/</span><span class="z-2">div</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">    &lt;/</span><span class="z-2">fieldset</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-5">    &lt;</span><span class="z-2">button</span><span class="z-15"> type</span><span class="z-5">=</span><span class="z-7">&quot;submit&quot;</span><span class="z-5">&gt;</span><span>Subscribe</span><span class="z-5">&lt;/</span><span class="z-2">button</span><span class="z-5">&gt;</span></span>
+<span class="giallo-l"><span class="z-5">&lt;/</span><span class="z-2">form</span><span class="z-5">&gt;</span></span></code></pre><h2 id="testing-for-accessibility">Testing for Accessibility</h2>
+<h3 id="automated-testing">Automated Testing</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Example with axe-core</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> axe</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;axe-core&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">async function</span><span class="z-2 z-i"> runAccessibilityTests</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> results</span><span class="z-5"> =</span><span class="z-9"> await</span><span> axe</span><span class="z-5">.</span><span class="z-2 z-i">run</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Violations:&#39;</span><span class="z-4">,</span><span> results</span><span class="z-5">.</span><span>violations)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h3 id="manual-testing-checklist">Manual Testing Checklist</h3>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Navigate the entire page using only keyboard</li>
+<li><input disabled="" type="checkbox"/>
+Test with a screen reader (VoiceOver, NVDA)</li>
+<li><input disabled="" type="checkbox"/>
+Zoom to 200% and verify layout</li>
+<li><input disabled="" type="checkbox"/>
+Check with Windows High Contrast mode</li>
+<li><input disabled="" type="checkbox"/>
+Verify all images have appropriate alt text</li>
+<li><input disabled="" type="checkbox"/>
+Confirm form errors are announced</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Building accessible websites requires:</p>
+<ul>
+<li>Semantic HTML as the foundation</li>
+<li>ARIA for enhanced semantics where needed</li>
+<li>Full keyboard navigation support</li>
+<li>Sufficient color contrast</li>
+<li>Alternative text for images</li>
+<li>Accessible forms with proper labeling</li>
+<li>Regular testing with assistive technologies</li>
+</ul>
+<blockquote>
+<p><strong>Final Thought</strong>: Accessibility benefits everyone. Curb cuts help wheelchair users, but also parents with strollers, travelers with luggage, and delivery workers with carts. Digital accessibility works the same way.</p>
+</blockquote>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>Congratulations on completing "The Art of Web Development"! You've learned:</p>
+<ol>
+<li>The foundational triad of HTML, CSS, and JavaScript</li>
+<li>Modern CSS layout techniques with Flexbox and Grid</li>
+<li>JavaScript essentials for interactive applications</li>
+<li>Performance optimization strategies</li>
+<li>Accessibility best practices for inclusive design</li>
+</ol>
+<p>The web is constantly evolving, but these fundamentals remain constant. Master them, and you'll be prepared for whatever comes next.</p>
+<p>Happy coding!</p>
+
+    </div>
+
+    
+    
+    
+</article>
+
+
+
+<nav class="page-nav" aria-label="Page navigation">
+    
+
+    
+</nav>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+    
+
+
+<div id="toc-overlay" class="toc-overlay" aria-hidden="true" role="dialog" aria-label="Table of Contents">
+    <div class="toc-overlay__backdrop"></div>
+    <div class="toc-overlay__panel">
+        <div class="toc-overlay__header">
+            <h2 class="toc-overlay__title">The Tanuki Guide</h2>
+            <button class="toc-overlay__close" aria-label="Close table of contents">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="toc-overlay__nav" aria-label="Book chapters">
+            
+
+            
+            
+            
+            <ul class="toc-overlay__list">
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/" class="toc-overlay__link toc-overlay__link--section">
+                        The Art of Web Development
+                    </a>
+                </li>
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-1/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 1</span>
+                        <span class="toc-overlay__page-title">Chapter 1: The Foundation</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-2/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 2</span>
+                        <span class="toc-overlay__page-title">Chapter 2: Modern CSS</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-3/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 3</span>
+                        <span class="toc-overlay__page-title">Chapter 3: JavaScript Essentials</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-4/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 4</span>
+                        <span class="toc-overlay__page-title">Chapter 4: Performance</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-5/" class="toc-overlay__link toc-overlay__link--active">
+                        <span class="toc-overlay__chapter">Chapter 5</span>
+                        <span class="toc-overlay__page-title">Chapter 5: Accessibility</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/print/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 6</span>
+                        <span class="toc-overlay__page-title">Print Version</span>
+                    </a>
+                </li>
+                
+                
+            </ul>
+            
+            
+        </nav>
+
+        
+        <div class="toc-overlay__footer">
+            
+            
+
+            
+            
+            <div class="toc-overlay__action">
+                <span class="toc-overlay__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="toc-overlay__github" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+
+            
+            
+            <a href="/tanuki/book/print?auto=true" class="toc-overlay__print" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect width="12" height="8" x="6" y="14"/>
+                </svg>
+                <span>Print all pages</span>
+            </a>
+            
+        </div>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    <script src="/tanuki/book/js/theme.js" defer></script>
+    <script src="/tanuki/book/js/navigation.js" defer></script>
+    
+    
+    <script src="/tanuki/book/js/code.js" defer></script>
+
+    
+    <script src="/tanuki/book/elasticlunr.min.js"></script>
+    <script src="/tanuki/book/search_index.en.js"></script>
+    <script src="/tanuki/book/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>

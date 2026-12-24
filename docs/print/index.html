@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Acme SDK - Print Version</title>
+
+    <link rel="stylesheet" href="/tanuki/docs/style.css">
+
+    <style>
+        /* Print-specific overrides */
+        body {
+            background: white;
+            color: black;
+        }
+
+        .print-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .print-page__header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .print-page__header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .print-page__meta {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .print-page__toc {
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .print-page__toc h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+
+        .print-page__toc-section {
+            margin-top: 1rem;
+        }
+
+        .print-page__toc-section-title {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .print-page__toc ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .print-page__toc li {
+            margin: 0.25rem 0;
+        }
+
+        .print-page__section {
+            margin-bottom: 2rem;
+        }
+
+        .print-page__section-title {
+            font-size: 1.5rem;
+            color: #555;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            page-break-after: avoid;
+        }
+
+        .print-page__chapter {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+            page-break-after: always;
+        }
+
+        .print-page__chapter:last-child {
+            border-bottom: none;
+            page-break-after: auto;
+        }
+
+        .print-page__chapter h1 {
+            color: #333;
+            page-break-after: avoid;
+        }
+
+        /* Hide interactive elements */
+        .no-print,
+        .code-buttons {
+            display: none !important;
+        }
+
+        @media print {
+            body {
+                font-size: 11pt;
+            }
+
+            .print-page {
+                padding: 0;
+            }
+
+            .print-page__toc {
+                background: none;
+                border: 1px solid #ddd;
+            }
+
+            pre {
+                background: #f5f5f5 !important;
+                border: 1px solid #ddd !important;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+
+            a {
+                color: #333;
+                text-decoration: underline;
+            }
+
+            @page {
+                margin: 2cm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-page">
+        <header class="print-page__header">
+            <h1>Acme SDK</h1>
+            <p class="print-page__meta">
+                Official documentation for the Acme SDK
+                <br>
+                Generated on December 24, 2026
+            </p>
+        </header>
+
+        
+        <nav class="print-page__toc">
+            <h2>Table of Contents</h2>
+
+            
+
+            
+            
+            <ol>
+                
+                
+                
+                <li><a href="#page-installation">Installation</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-configuration">Configuration</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-components">API Reference</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-customization">Advanced Usage</a></li>
+                
+                
+                
+                
+                
+                <li><a href="#page-deployment">Deployment</a></li>
+                
+                
+                
+                
+                
+                
+                
+            </ol>
+            
+
+            
+            
+        </nav>
+
+        
+        
+
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-installation">
+            <h1>Installation</h1>
+            <h1 id="installation"><a class="zola-anchor" href="#installation" aria-label="Anchor link for: installation">🔗</a>Installation</h1>
+<p>Get started with the Acme SDK in your project.</p>
+<h2 id="requirements"><a class="zola-anchor" href="#requirements" aria-label="Anchor link for: requirements">🔗</a>Requirements</h2>
+<ul>
+<li>Node.js 18.0 or later</li>
+<li>npm, yarn, or pnpm</li>
+</ul>
+<h2 id="quick-start"><a class="zola-anchor" href="#quick-start" aria-label="Anchor link for: quick-start">🔗</a>Quick Start</h2>
+<p>Install the SDK using your preferred package manager:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># npm</span></span>
+<span class="giallo-l"><span class="z-2 z-i">npm</span><span class="z-7"> install @acme/sdk@1.2.0</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># yarn</span></span>
+<span class="giallo-l"><span class="z-2 z-i">yarn</span><span class="z-7"> add @acme/sdk@1.2.0</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># pnpm</span></span>
+<span class="giallo-l"><span class="z-2 z-i">pnpm</span><span class="z-7"> add @acme/sdk@1.2.0</span></span></code></pre><h2 id="verify-installation"><a class="zola-anchor" href="#verify-installation" aria-label="Anchor link for: verify-installation">🔗</a>Verify Installation</h2>
+<p>Create a simple test to verify the SDK is working:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Test the connection</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> status</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span class="z-2 z-i">ping</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Acme SDK connected:&#39;</span><span class="z-4">,</span><span> status)</span><span class="z-4">;</span></span></code></pre><h2 id="version-compatibility"><a class="zola-anchor" href="#version-compatibility" aria-label="Anchor link for: version-compatibility">🔗</a>Version Compatibility</h2>
+<table><thead><tr><th>SDK Version</th><th>Node.js</th><th>API Version</th></tr></thead><tbody>
+<tr><td>1.2.x</td><td>≥18.0</td><td>v3</td></tr>
+<tr><td>1.1.x</td><td>≥16.0</td><td>v2</td></tr>
+<tr><td>1.0.x</td><td>≥14.0</td><td>v1</td></tr>
+</tbody></table>
+<blockquote>
+<p><strong>Upgrading?</strong> See the <a href="/configuration/">migration guide</a> for breaking changes between versions.</p>
+</blockquote>
+<h2 id="next-steps"><a class="zola-anchor" href="#next-steps" aria-label="Anchor link for: next-steps">🔗</a>Next Steps</h2>
+<p>Once installed, head to <a href="/configuration/">Configuration</a> to set up your API credentials.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-configuration">
+            <h1>Configuration</h1>
+            <h1 id="configuration"><a class="zola-anchor" href="#configuration" aria-label="Anchor link for: configuration">🔗</a>Configuration</h1>
+<p>Learn how to configure the Acme SDK for different environments and use cases.</p>
+<h2 id="api-credentials"><a class="zola-anchor" href="#api-credentials" aria-label="Anchor link for: api-credentials">🔗</a>API Credentials</h2>
+<p>The SDK requires an API key for authentication. Get your key from the <a rel="external" href="https://dashboard.acme.dev">Acme Dashboard</a>.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span class="z-7"> &#39;your-api-key&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4 z-i">  // Optional: specify API version (defaults to v3 in SDK 1.2.0)</span></span>
+<span class="giallo-l"><span>  apiVersion</span><span class="z-5">:</span><span class="z-7"> &#39;v3&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="environment-variables"><a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a>Environment Variables</h2>
+<p>We recommend using environment variables for sensitive configuration:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># .env</span></span>
+<span class="giallo-l"><span>ACME_API_KEY</span><span class="z-5">=</span><span class="z-7">sk_live_xxxxx</span></span>
+<span class="giallo-l"><span>ACME_API_VERSION</span><span class="z-5">=</span><span class="z-7">v3</span></span>
+<span class="giallo-l"><span>ACME_TIMEOUT</span><span class="z-5">=</span><span class="z-7">30000</span></span></code></pre><pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  apiVersion</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_VERSION</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  timeout</span><span class="z-5">:</span><span class="z-2 z-i"> parseInt</span><span>(process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_TIMEOUT</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="configuration-options"><a class="zola-anchor" href="#configuration-options" aria-label="Anchor link for: configuration-options">🔗</a>Configuration Options</h2>
+<table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>apiKey</code></td><td>string</td><td>required</td><td>Your Acme API key</td></tr>
+<tr><td><code>apiVersion</code></td><td>string</td><td><code>"v3"</code></td><td>API version to use</td></tr>
+<tr><td><code>timeout</code></td><td>number</td><td><code>30000</code></td><td>Request timeout in ms</td></tr>
+<tr><td><code>retries</code></td><td>number</td><td><code>3</code></td><td>Number of retry attempts</td></tr>
+<tr><td><code>baseUrl</code></td><td>string</td><td><code>"https://api.acme.dev"</code></td><td>API base URL</td></tr>
+</tbody></table>
+<h2 id="environment-specific-config"><a class="zola-anchor" href="#environment-specific-config" aria-label="Anchor link for: environment-specific-config">🔗</a>Environment-Specific Config</h2>
+<h3 id="development"><a class="zola-anchor" href="#development" aria-label="Anchor link for: development">🔗</a>Development</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  baseUrl</span><span class="z-5">:</span><span class="z-7"> &#39;https://sandbox.acme.dev&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  debug</span><span class="z-5">:</span><span class="z-16"> true</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="production"><a class="zola-anchor" href="#production" aria-label="Anchor link for: production">🔗</a>Production</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  retries</span><span class="z-5">:</span><span class="z-16"> 5</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  timeout</span><span class="z-5">:</span><span class="z-16"> 60000</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="typescript-support"><a class="zola-anchor" href="#typescript-support" aria-label="Anchor link for: typescript-support">🔗</a>TypeScript Support</h2>
+<p>The SDK includes full TypeScript definitions:</p>
+<pre class="giallo z-code" data-lang="typescript"><code data-lang="typescript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4">,</span><span> AcmeConfig</span><span class="z-4">,</span><span> User</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> config</span><span class="z-5">:</span><span class="z-15 z-i"> AcmeConfig</span><span class="z-5"> =</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-5">!</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  apiVersion</span><span class="z-5">:</span><span class="z-7"> &#39;v3&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(config)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5">:</span><span class="z-15 z-i"> User</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="next-steps"><a class="zola-anchor" href="#next-steps" aria-label="Anchor link for: next-steps">🔗</a>Next Steps</h2>
+<p>See <a href="/components/">API Reference</a> for available methods and types.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-components">
+            <h1>API Reference</h1>
+            <h1 id="api-reference"><a class="zola-anchor" href="#api-reference" aria-label="Anchor link for: api-reference">🔗</a>API Reference</h1>
+<p>Complete reference for all Acme SDK methods and types.</p>
+<h2 id="users"><a class="zola-anchor" href="#users" aria-label="Anchor link for: users">🔗</a>Users</h2>
+<p>Manage user accounts and profiles.</p>
+<h3 id="users-get-id"><a class="zola-anchor" href="#users-get-id" aria-label="Anchor link for: users-get-id">🔗</a><code>users.get(id)</code></h3>
+<p>Retrieve a user by ID.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// Returns: { id, email, name, createdAt, ... }</span></span></code></pre><h3 id="users-list-options"><a class="zola-anchor" href="#users-list-options" aria-label="Anchor link for: users-list-options">🔗</a><code>users.list(options?)</code></h3>
+<p>List all users with optional filtering.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> users</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">list</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  limit</span><span class="z-5">:</span><span class="z-16"> 20</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  offset</span><span class="z-5">:</span><span class="z-16"> 0</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  status</span><span class="z-5">:</span><span class="z-7"> &#39;active&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="users-create-data"><a class="zola-anchor" href="#users-create-data" aria-label="Anchor link for: users-create-data">🔗</a><code>users.create(data)</code></h3>
+<p>Create a new user.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">create</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  email</span><span class="z-5">:</span><span class="z-7"> &#39;jane@example.com&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  name</span><span class="z-5">:</span><span class="z-7"> &#39;Jane Doe&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  role</span><span class="z-5">:</span><span class="z-7"> &#39;member&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="users-update-id-data"><a class="zola-anchor" href="#users-update-id-data" aria-label="Anchor link for: users-update-id-data">🔗</a><code>users.update(id, data)</code></h3>
+<p>Update an existing user.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">update</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span class="z-4">, {</span></span>
+<span class="giallo-l"><span>  name</span><span class="z-5">:</span><span class="z-7"> &#39;Jane Smith&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="users-delete-id"><a class="zola-anchor" href="#users-delete-id" aria-label="Anchor link for: users-delete-id">🔗</a><code>users.delete(id)</code></h3>
+<p>Delete a user.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">delete</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<hr />
+<h2 id="widgets"><a class="zola-anchor" href="#widgets" aria-label="Anchor link for: widgets">🔗</a>Widgets</h2>
+<blockquote>
+<p><strong>New in v1.2.0</strong> — Build custom UI components with the Widgets API.</p>
+</blockquote>
+<h3 id="widgets-create-config"><a class="zola-anchor" href="#widgets-create-config" aria-label="Anchor link for: widgets-create-config">🔗</a><code>widgets.create(config)</code></h3>
+<p>Create a new widget instance.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> widget</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>widgets</span><span class="z-5">.</span><span class="z-2 z-i">create</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  type</span><span class="z-5">:</span><span class="z-7"> &#39;payment-form&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  container</span><span class="z-5">:</span><span class="z-7"> &#39;#widget-container&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  theme</span><span class="z-5">:</span><span class="z-7"> &#39;dark&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="widgets-render"><a class="zola-anchor" href="#widgets-render" aria-label="Anchor link for: widgets-render">🔗</a><code>widgets.render()</code></h3>
+<p>Render the widget to the DOM.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">await</span><span> widget</span><span class="z-5">.</span><span class="z-2 z-i">render</span><span>()</span><span class="z-4">;</span></span></code></pre><h3 id="widgets-on-event-handler"><a class="zola-anchor" href="#widgets-on-event-handler" aria-label="Anchor link for: widgets-on-event-handler">🔗</a><code>widgets.on(event, handler)</code></h3>
+<p>Subscribe to widget events.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>widget</span><span class="z-5">.</span><span class="z-2 z-i">on</span><span>(</span><span class="z-7">&#39;success&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">data</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Payment successful:&#39;</span><span class="z-4">,</span><span> data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>widget</span><span class="z-5">.</span><span class="z-2 z-i">on</span><span>(</span><span class="z-7">&#39;error&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">error</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Widget error:&#39;</span><span class="z-4">,</span><span> error)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<hr />
+<h2 id="events"><a class="zola-anchor" href="#events" aria-label="Anchor link for: events">🔗</a>Events</h2>
+<p>Real-time event subscriptions.</p>
+<h3 id="events-subscribe-channel"><a class="zola-anchor" href="#events-subscribe-channel" aria-label="Anchor link for: events-subscribe-channel">🔗</a><code>events.subscribe(channel)</code></h3>
+<p>Subscribe to a channel for real-time updates.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> subscription</span><span class="z-5"> =</span><span> client</span><span class="z-5">.</span><span>events</span><span class="z-5">.</span><span class="z-2 z-i">subscribe</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>subscription</span><span class="z-5">.</span><span class="z-2 z-i">on</span><span>(</span><span class="z-7">&#39;user.updated&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;User updated:&#39;</span><span class="z-4">,</span><span> event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="events-unsubscribe-channel"><a class="zola-anchor" href="#events-unsubscribe-channel" aria-label="Anchor link for: events-unsubscribe-channel">🔗</a><code>events.unsubscribe(channel)</code></h3>
+<p>Unsubscribe from a channel.</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>client</span><span class="z-5">.</span><span>events</span><span class="z-5">.</span><span class="z-2 z-i">unsubscribe</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre>
+<hr />
+<h2 id="error-handling"><a class="zola-anchor" href="#error-handling" aria-label="Anchor link for: error-handling">🔗</a>Error Handling</h2>
+<p>The SDK throws typed errors for different scenarios:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> AcmeError</span><span class="z-4">,</span><span> RateLimitError</span><span class="z-4">,</span><span> AuthError</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> RateLimitError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Rate limited, retry after:&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">.</span><span>retryAfter)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> else if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> AuthError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;Invalid API key&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> else if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> AcmeError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">&#39;API error:&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">.</span><span>message)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="next-steps"><a class="zola-anchor" href="#next-steps" aria-label="Anchor link for: next-steps">🔗</a>Next Steps</h2>
+<p>Learn about <a href="/customization/">Customization</a> for advanced usage patterns.</p>
+
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-customization">
+            <h1>Advanced Usage</h1>
+            <h1 id="advanced-usage"><a class="zola-anchor" href="#advanced-usage" aria-label="Anchor link for: advanced-usage">🔗</a>Advanced Usage</h1>
+<p>Learn advanced patterns for getting the most out of the Acme SDK.</p>
+<h2 id="middleware"><a class="zola-anchor" href="#middleware" aria-label="Anchor link for: middleware">🔗</a>Middleware</h2>
+<p>Add custom middleware to intercept requests and responses:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  middleware</span><span class="z-5">:</span><span> [</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    // Logging middleware</span></span>
+<span class="giallo-l"><span class="z-9">    async</span><span class="z-4"> (</span><span class="z-10 z-i">request</span><span class="z-4">,</span><span class="z-10 z-i"> next</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>      console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">`[Acme] </span><span class="z-4">${</span><span>request</span><span class="z-5">.</span><span>method</span><span class="z-4">} ${</span><span>request</span><span class="z-5">.</span><span>url</span><span class="z-4">}</span><span class="z-7">`</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">      const</span><span> start</span><span class="z-5"> =</span><span> Date</span><span class="z-5">.</span><span class="z-2 z-i">now</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">      const</span><span> response</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-2 z-i"> next</span><span>(request)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>      console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">`[Acme] Completed in </span><span class="z-4">${</span><span>Date</span><span class="z-5">.</span><span class="z-2 z-i">now</span><span class="z-7">()</span><span class="z-5"> -</span><span> start</span><span class="z-4">}</span><span class="z-7">ms`</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">      return</span><span> response</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    },</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    // Auth refresh middleware</span></span>
+<span class="giallo-l"><span class="z-9">    async</span><span class="z-4"> (</span><span class="z-10 z-i">request</span><span class="z-4">,</span><span class="z-10 z-i"> next</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">      try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        return await</span><span class="z-2 z-i"> next</span><span>(request)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">      }</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        if</span><span> (error</span><span class="z-5">.</span><span>code</span><span class="z-5"> ===</span><span class="z-7"> &#39;TOKEN_EXPIRED&#39;</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">          await</span><span class="z-2 z-i"> refreshToken</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">          return</span><span class="z-2 z-i"> next</span><span>(request)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span></span>
+<span class="giallo-l"><span class="z-9">        throw</span><span> error</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">      }</span></span>
+<span class="giallo-l"><span class="z-4">    },</span></span>
+<span class="giallo-l"><span>  ]</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="batching-requests"><a class="zola-anchor" href="#batching-requests" aria-label="Anchor link for: batching-requests">🔗</a>Batching Requests</h2>
+<p>Batch multiple operations for better performance:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> results</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span class="z-2 z-i">batch</span><span>([</span></span>
+<span class="giallo-l"><span class="z-4">  {</span><span> method</span><span class="z-5">:</span><span class="z-7"> &#39;users.get&#39;</span><span class="z-4">,</span><span> params</span><span class="z-5">:</span><span class="z-4"> {</span><span> id</span><span class="z-5">:</span><span class="z-7"> &#39;user_1&#39;</span><span class="z-4"> } },</span></span>
+<span class="giallo-l"><span class="z-4">  {</span><span> method</span><span class="z-5">:</span><span class="z-7"> &#39;users.get&#39;</span><span class="z-4">,</span><span> params</span><span class="z-5">:</span><span class="z-4"> {</span><span> id</span><span class="z-5">:</span><span class="z-7"> &#39;user_2&#39;</span><span class="z-4"> } },</span></span>
+<span class="giallo-l"><span class="z-4">  {</span><span> method</span><span class="z-5">:</span><span class="z-7"> &#39;users.get&#39;</span><span class="z-4">,</span><span> params</span><span class="z-5">:</span><span class="z-4"> {</span><span> id</span><span class="z-5">:</span><span class="z-7"> &#39;user_3&#39;</span><span class="z-4"> } },</span></span>
+<span class="giallo-l"><span>])</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// results[0] = user_1 data</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// results[1] = user_2 data</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// results[2] = user_3 data</span></span></code></pre><h2 id="pagination"><a class="zola-anchor" href="#pagination" aria-label="Anchor link for: pagination">🔗</a>Pagination</h2>
+<p>Handle paginated responses with built-in iterators:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Manual pagination</span></span>
+<span class="giallo-l"><span class="z-9">let</span><span> page</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">list</span><span>(</span><span class="z-4">{</span><span> limit</span><span class="z-5">:</span><span class="z-16"> 100</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">while</span><span> (page</span><span class="z-5">.</span><span>hasMore)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  for</span><span> (</span><span class="z-9">const</span><span> user</span><span class="z-9"> of</span><span> page</span><span class="z-5">.</span><span>data)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user</span><span class="z-5">.</span><span>name)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span>  page</span><span class="z-5"> =</span><span class="z-9"> await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">next</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Async iterator (recommended)</span></span>
+<span class="giallo-l"><span class="z-9">for await</span><span> (</span><span class="z-9">const</span><span> user</span><span class="z-9"> of</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">listAll</span><span>())</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user</span><span class="z-5">.</span><span>name)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="custom-http-client"><a class="zola-anchor" href="#custom-http-client" aria-label="Anchor link for: custom-http-client">🔗</a>Custom HTTP Client</h2>
+<p>Use your own HTTP client for advanced networking needs:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> axios</span><span class="z-9"> from</span><span class="z-7"> &#39;axios&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> httpClient</span><span class="z-5"> =</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  async</span><span class="z-2 z-i"> request</span><span class="z-4">(</span><span class="z-10 z-i">config</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> response</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-2 z-i"> axios</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>      url</span><span class="z-5">:</span><span> config</span><span class="z-5">.</span><span>url</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      method</span><span class="z-5">:</span><span> config</span><span class="z-5">.</span><span>method</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      headers</span><span class="z-5">:</span><span> config</span><span class="z-5">.</span><span>headers</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      data</span><span class="z-5">:</span><span> config</span><span class="z-5">.</span><span>body</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>      status</span><span class="z-5">:</span><span> response</span><span class="z-5">.</span><span>status</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      headers</span><span class="z-5">:</span><span> response</span><span class="z-5">.</span><span>headers</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      body</span><span class="z-5">:</span><span> response</span><span class="z-5">.</span><span>data</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">    };</span></span>
+<span class="giallo-l"><span class="z-4">  },</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  httpClient</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="webhooks"><a class="zola-anchor" href="#webhooks" aria-label="Anchor link for: webhooks">🔗</a>Webhooks</h2>
+<p>Verify and handle incoming webhooks:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4">,</span><span> WebhookError</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> express</span><span class="z-9"> from</span><span class="z-7"> &#39;express&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> app</span><span class="z-5"> =</span><span class="z-2 z-i"> express</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>app</span><span class="z-5">.</span><span class="z-2 z-i">post</span><span>(</span><span class="z-7">&#39;/webhooks/acme&#39;</span><span class="z-4">,</span><span> express</span><span class="z-5">.</span><span class="z-2 z-i">raw</span><span>(</span><span class="z-4">{</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;*/*&#39;</span><span class="z-4"> }</span><span>)</span><span class="z-4">, (</span><span class="z-10 z-i">req</span><span class="z-4">,</span><span class="z-10 z-i"> res</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  const</span><span> signature</span><span class="z-5"> =</span><span> req</span><span class="z-5">.</span><span>headers[</span><span class="z-7">&#39;x-acme-signature&#39;</span><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">  try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> event</span><span class="z-5"> =</span><span> Acme</span><span class="z-5">.</span><span>webhooks</span><span class="z-5">.</span><span class="z-2 z-i">verify</span><span>(</span></span>
+<span class="giallo-l"><span>      req</span><span class="z-5">.</span><span>body</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      signature</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>      process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_WEBHOOK_SECRET</span></span>
+<span class="giallo-l"><span>    )</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    switch</span><span> (event</span><span class="z-5">.</span><span>type)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">      case</span><span class="z-7"> &#39;user.created&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        handleUserCreated</span><span>(event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">      case</span><span class="z-7"> &#39;user.deleted&#39;</span><span class="z-4">:</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        handleUserDeleted</span><span>(event</span><span class="z-5">.</span><span>data)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        break</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    res</span><span class="z-5">.</span><span class="z-2 z-i">status</span><span>(</span><span class="z-16">200</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">send</span><span>(</span><span class="z-7">&#39;OK&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> WebhookError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>      console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(</span><span class="z-7">&#39;Invalid webhook signature&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>      res</span><span class="z-5">.</span><span class="z-2 z-i">status</span><span>(</span><span class="z-16">400</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">send</span><span>(</span><span class="z-7">&#39;Invalid signature&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="caching"><a class="zola-anchor" href="#caching" aria-label="Anchor link for: caching">🔗</a>Caching</h2>
+<p>Implement response caching for improved performance:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> cache</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Map</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  cache</span><span class="z-5">:</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    get</span><span class="z-5">:</span><span class="z-4"> (</span><span class="z-10 z-i">key</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span> cache</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(key)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    set</span><span class="z-5">:</span><span class="z-4"> (</span><span class="z-10 z-i">key</span><span class="z-4">,</span><span class="z-10 z-i"> value</span><span class="z-4">,</span><span class="z-10 z-i"> ttl</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>      cache</span><span class="z-5">.</span><span class="z-2 z-i">set</span><span>(key</span><span class="z-4">,</span><span> value)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">      setTimeout</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span> cache</span><span class="z-5">.</span><span class="z-2 z-i">delete</span><span>(key)</span><span class="z-4">,</span><span> ttl)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    },</span></span>
+<span class="giallo-l"><span class="z-4">  },</span></span>
+<span class="giallo-l"><span>  cacheTTL</span><span class="z-5">:</span><span class="z-16"> 60000</span><span class="z-4">,</span><span class="z-4 z-i"> // 1 minute</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="migration-from-v1-1-x"><a class="zola-anchor" href="#migration-from-v1-1-x" aria-label="Anchor link for: migration-from-v1-1-x">🔗</a>Migration from v1.1.x</h2>
+<blockquote>
+<p><strong>Breaking Changes in v1.2.0</strong></p>
+</blockquote>
+<h3 id="async-await"><a class="zola-anchor" href="#async-await" aria-label="Anchor link for: async-await">🔗</a>Async/Await</h3>
+<p>All methods now return Promises instead of using callbacks:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// v1.1.x (deprecated)</span></span>
+<span class="giallo-l"><span>client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">err</span><span class="z-4">,</span><span class="z-10 z-i"> user</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  if</span><span> (err)</span><span class="z-9"> throw</span><span> err</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>  console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(user)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// v1.2.x</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;user_123&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="import-changes"><a class="zola-anchor" href="#import-changes" aria-label="Anchor link for: import-changes">🔗</a>Import Changes</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// v1.1.x</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> Acme</span><span class="z-5"> =</span><span class="z-2 z-i"> require</span><span>(</span><span class="z-7">&#39;@acme/sdk&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// v1.2.x</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// or</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-5"> =</span><span class="z-2 z-i"> require</span><span>(</span><span class="z-7">&#39;@acme/sdk&#39;</span><span>)</span><span class="z-4">;</span></span></code></pre>
+        </article>
+        
+        
+        
+        
+        
+        <article class="print-page__chapter" id="page-deployment">
+            <h1>Deployment</h1>
+            <h1 id="deployment"><a class="zola-anchor" href="#deployment" aria-label="Anchor link for: deployment">🔗</a>Deployment</h1>
+<p>Best practices for deploying applications that use the Acme SDK.</p>
+<h2 id="environment-setup"><a class="zola-anchor" href="#environment-setup" aria-label="Anchor link for: environment-setup">🔗</a>Environment Setup</h2>
+<h3 id="production-checklist"><a class="zola-anchor" href="#production-checklist" aria-label="Anchor link for: production-checklist">🔗</a>Production Checklist</h3>
+<p>Before deploying to production:</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Use production API keys (not sandbox)</li>
+<li><input disabled="" type="checkbox"/>
+Set appropriate timeouts and retry limits</li>
+<li><input disabled="" type="checkbox"/>
+Configure error monitoring</li>
+<li><input disabled="" type="checkbox"/>
+Enable request logging</li>
+<li><input disabled="" type="checkbox"/>
+Set up webhook endpoints</li>
+</ul>
+<h3 id="environment-variables"><a class="zola-anchor" href="#environment-variables" aria-label="Anchor link for: environment-variables">🔗</a>Environment Variables</h3>
+<p>Required environment variables:</p>
+<pre class="giallo z-code" data-lang="shellscript"><code data-lang="shellscript"><span class="giallo-l"><span class="z-4 z-i"># Required</span></span>
+<span class="giallo-l"><span>ACME_API_KEY</span><span class="z-5">=</span><span class="z-7">sk_live_xxxxx</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i"># Optional</span></span>
+<span class="giallo-l"><span>ACME_API_VERSION</span><span class="z-5">=</span><span class="z-7">v3</span></span>
+<span class="giallo-l"><span>ACME_TIMEOUT</span><span class="z-5">=</span><span class="z-7">30000</span></span>
+<span class="giallo-l"><span>ACME_RETRIES</span><span class="z-5">=</span><span class="z-7">3</span></span>
+<span class="giallo-l"><span>ACME_WEBHOOK_SECRET</span><span class="z-5">=</span><span class="z-7">whsec_xxxxx</span></span></code></pre><h2 id="platform-guides"><a class="zola-anchor" href="#platform-guides" aria-label="Anchor link for: platform-guides">🔗</a>Platform Guides</h2>
+<h3 id="node-js"><a class="zola-anchor" href="#node-js" aria-label="Anchor link for: node-js">🔗</a>Node.js</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// server.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> express</span><span class="z-9"> from</span><span class="z-7"> &#39;express&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  retries</span><span class="z-5">:</span><span class="z-16"> 5</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  timeout</span><span class="z-5">:</span><span class="z-16"> 60000</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> app</span><span class="z-5"> =</span><span class="z-2 z-i"> express</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>app</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;/api/users/:id&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> (</span><span class="z-10 z-i">req</span><span class="z-4">,</span><span class="z-10 z-i"> res</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(req</span><span class="z-5">.</span><span>params</span><span class="z-5">.</span><span>id)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    res</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>(user)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    res</span><span class="z-5">.</span><span class="z-2 z-i">status</span><span>(</span><span class="z-16">500</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>(</span><span class="z-4">{</span><span> error</span><span class="z-5">:</span><span> error</span><span class="z-5">.</span><span>message</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>app</span><span class="z-5">.</span><span class="z-2 z-i">listen</span><span>(</span><span class="z-16">3000</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="serverless-aws-lambda"><a class="zola-anchor" href="#serverless-aws-lambda" aria-label="Anchor link for: serverless-aws-lambda">🔗</a>Serverless (AWS Lambda)</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// handler.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Initialize outside handler for connection reuse</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export const</span><span class="z-2 z-i"> handler</span><span class="z-5"> =</span><span class="z-9"> async</span><span class="z-4"> (</span><span class="z-10 z-i">event</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(event</span><span class="z-5">.</span><span>userId)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">  return</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    statusCode</span><span class="z-5">:</span><span class="z-16"> 200</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>    body</span><span class="z-5">:</span><span class="z-16"> JSON</span><span class="z-5">.</span><span class="z-2 z-i">stringify</span><span>(user)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">  };</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h3 id="edge-functions-cloudflare-workers"><a class="zola-anchor" href="#edge-functions-cloudflare-workers" aria-label="Anchor link for: edge-functions-cloudflare-workers">🔗</a>Edge Functions (Cloudflare Workers)</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// worker.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk/edge&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export default</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  async</span><span class="z-2 z-i"> fetch</span><span class="z-4">(</span><span class="z-10 z-i">request</span><span class="z-4">,</span><span class="z-10 z-i"> env</span><span class="z-4">) {</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>      apiKey</span><span class="z-5">:</span><span> env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> url</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> URL</span><span>(request</span><span class="z-5">.</span><span>url)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> userId</span><span class="z-5"> =</span><span> url</span><span class="z-5">.</span><span>searchParams</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;id&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-10">userId</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Response</span><span>(</span><span class="z-16">JSON</span><span class="z-5">.</span><span class="z-2 z-i">stringify</span><span>(</span><span class="z-10">user</span><span>)</span><span class="z-4">, {</span></span>
+<span class="giallo-l"><span>      headers</span><span class="z-5">:</span><span class="z-4"> {</span><span class="z-7"> &#39;Content-Type&#39;</span><span class="z-5">:</span><span class="z-7"> &#39;application/json&#39;</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  },</span></span>
+<span class="giallo-l"><span class="z-4">};</span></span></code></pre><h2 id="monitoring"><a class="zola-anchor" href="#monitoring" aria-label="Anchor link for: monitoring">🔗</a>Monitoring</h2>
+<h3 id="health-checks"><a class="zola-anchor" href="#health-checks" aria-label="Anchor link for: health-checks">🔗</a>Health Checks</h3>
+<p>Implement health checks to monitor SDK connectivity:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span>app</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;/health&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> (</span><span class="z-10 z-i">req</span><span class="z-4">,</span><span class="z-10 z-i"> res</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    await</span><span> client</span><span class="z-5">.</span><span class="z-2 z-i">ping</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>    res</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>(</span><span class="z-4">{</span><span> status</span><span class="z-5">:</span><span class="z-7"> &#39;healthy&#39;</span><span class="z-4">,</span><span> sdk</span><span class="z-5">:</span><span class="z-7"> &#39;connected&#39;</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    res</span><span class="z-5">.</span><span class="z-2 z-i">status</span><span>(</span><span class="z-16">503</span><span>)</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>(</span><span class="z-4">{</span><span> status</span><span class="z-5">:</span><span class="z-7"> &#39;unhealthy&#39;</span><span class="z-4">,</span><span> error</span><span class="z-5">:</span><span> error</span><span class="z-5">.</span><span>message</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="error-tracking"><a class="zola-anchor" href="#error-tracking" aria-label="Anchor link for: error-tracking">🔗</a>Error Tracking</h3>
+<p>Integrate with error tracking services:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-12"> *</span><span class="z-9"> as</span><span> Sentry</span><span class="z-9"> from</span><span class="z-7"> &#39;@sentry/node&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4">,</span><span> AcmeError</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> client</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Acme</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>  apiKey</span><span class="z-5">:</span><span> process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_API_KEY</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-2 z-i">  onError</span><span class="z-5">:</span><span class="z-4"> (</span><span class="z-10 z-i">error</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> AcmeError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>      Sentry</span><span class="z-5">.</span><span class="z-2 z-i">captureException</span><span>(error</span><span class="z-4">, {</span></span>
+<span class="giallo-l"><span>        tags</span><span class="z-5">:</span><span class="z-4"> {</span><span> sdk</span><span class="z-5">:</span><span class="z-7"> &#39;acme&#39;</span><span class="z-4">,</span><span> version</span><span class="z-5">:</span><span class="z-7"> &#39;1.2.0&#39;</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span>        extra</span><span class="z-5">:</span><span class="z-4"> {</span><span> requestId</span><span class="z-5">:</span><span> error</span><span class="z-5">.</span><span>requestId</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span class="z-4">      }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">  },</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="rate-limiting"><a class="zola-anchor" href="#rate-limiting" aria-label="Anchor link for: rate-limiting">🔗</a>Rate Limiting</h2>
+<p>The Acme API has rate limits. Handle them gracefully:</p>
+<table><thead><tr><th>Plan</th><th>Requests/min</th><th>Burst</th></tr></thead><tbody>
+<tr><td>Free</td><td>60</td><td>10</td></tr>
+<tr><td>Pro</td><td>600</td><td>100</td></tr>
+<tr><td>Enterprise</td><td>6000</td><td>1000</td></tr>
+</tbody></table>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> Acme</span><span class="z-4">,</span><span> RateLimitError</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@acme/sdk&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  await</span><span> client</span><span class="z-5">.</span><span>users</span><span class="z-5">.</span><span class="z-2 z-i">list</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  if</span><span> (error</span><span class="z-9"> instanceof</span><span class="z-15 z-i"> RateLimitError</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(</span><span class="z-7">`Rate limited. Retry after </span><span class="z-4">${</span><span>error</span><span class="z-5">.</span><span>retryAfter</span><span class="z-4">}</span><span class="z-7">s`</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">    await</span><span class="z-2 z-i"> sleep</span><span>(error</span><span class="z-5">.</span><span>retryAfter</span><span class="z-5"> *</span><span class="z-16"> 1000</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">    // Retry request</span></span>
+<span class="giallo-l"><span class="z-4">  }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="security"><a class="zola-anchor" href="#security" aria-label="Anchor link for: security">🔗</a>Security</h2>
+<h3 id="api-key-rotation"><a class="zola-anchor" href="#api-key-rotation" aria-label="Anchor link for: api-key-rotation">🔗</a>API Key Rotation</h3>
+<p>Rotate API keys periodically:</p>
+<ol>
+<li>Generate a new key in the <a rel="external" href="https://dashboard.acme.dev">Dashboard</a></li>
+<li>Update your environment variables</li>
+<li>Deploy the update</li>
+<li>Revoke the old key</li>
+</ol>
+<h3 id="webhook-security"><a class="zola-anchor" href="#webhook-security" aria-label="Anchor link for: webhook-security">🔗</a>Webhook Security</h3>
+<p>Always verify webhook signatures:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> isValid</span><span class="z-5"> =</span><span> Acme</span><span class="z-5">.</span><span>webhooks</span><span class="z-5">.</span><span class="z-2 z-i">verify</span><span>(</span></span>
+<span class="giallo-l"><span>  payload</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  signature</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>  process</span><span class="z-5">.</span><span>env</span><span class="z-5">.</span><span class="z-16">ACME_WEBHOOK_SECRET</span></span>
+<span class="giallo-l"><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">if</span><span> (</span><span class="z-5">!</span><span>isValid)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">  throw</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Error</span><span>(</span><span class="z-7">&#39;Invalid webhook signature&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="support"><a class="zola-anchor" href="#support" aria-label="Anchor link for: support">🔗</a>Support</h2>
+<ul>
+<li><strong>Documentation</strong>: You're here!</li>
+<li><strong>API Status</strong>: <a rel="external" href="https://status.acme.dev">status.acme.dev</a></li>
+<li><strong>Support</strong>: support@acme.dev</li>
+<li><strong>Enterprise</strong>: enterprise@acme.dev</li>
+</ul>
+
+        </article>
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+
+        <footer class="print-page__footer">
+            <p>&copy; 2026 Acme SDK</p>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-print when page loads (if triggered from print button)
+        if (window.location.search.includes('auto=true')) {
+            window.onload = function() {
+                // Close the tab after print dialog is closed (print or cancel)
+                window.addEventListener('afterprint', function() {
+                    window.close();
+                });
+
+                // Trigger print dialog
+                window.print();
+
+                // Fallback for browsers that don't fire afterprint reliably
+                // Close after a short delay if still open
+                setTimeout(function() {
+                    window.close();
+                }, 1000);
+            };
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>The Art of Web Development | The Tanuki Guide</title>
+
+    
+    
+    <meta name="description" content="A comprehensive guide to building modern web applications.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/book/">
+    <link rel="alternate" hreflang="en" href="/tanuki/book/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/book/">
+    
+
+    
+    <meta property="og:type" content="website">
+    
+    <meta property="og:url" content="/tanuki/book/">
+    
+    
+    <meta property="og:title" content="The Art of Web Development">
+    
+    
+    <meta property="og:description" content="A comprehensive guide to building modern web applications.">
+    
+    
+    <meta property="og:site_name" content="The Tanuki Guide">
+    <meta property="og:locale" content="en">
+
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/book/">
+    
+    
+    <meta name="twitter:title" content="The Art of Web Development">
+    
+    
+    <meta name="twitter:description" content="A comprehensive guide to building modern web applications.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/book#website",
+                "url": "/tanuki/book",
+                "name": "The Tanuki Guide",
+                "description": "E-book example for the Tanuki theme",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/book?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "raskell.io",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/book/#webpage",
+                "url": "/tanuki/book/",
+                "name": "The Art of Web Development",
+                "isPartOf": {
+                    "@id": "/tanuki/book#website"
+                },
+                "description": "A comprehensive guide to building modern web applications.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/book/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/book/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/book/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/book/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--book" data-mode="book">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+
+        
+        
+
+        
+        
+        <button class="toc-toggle" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc-overlay" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 5H3"/>
+                <path d="M16 12H3"/>
+                <path d="M16 19H3"/>
+                <path d="M21 5h.01"/>
+                <path d="M21 12h.01"/>
+                <path d="M21 19h.01"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        <a href="/tanuki/book" class="header__logo" aria-label="The Tanuki Guide - Go to homepage">
+            
+            <span>The Tanuki Guide</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+            
+
+            
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<article class="section-page">
+    <header class="section-page__header">
+        <h1>The Art of Web Development</h1>
+        
+        <p class="section-page__description">A comprehensive guide to building modern web applications.</p>
+        
+    </header>
+
+    
+    <div class="section-page__content">
+        <h1 id="the-art-of-web-development">The Art of Web Development</h1>
+<p>A comprehensive guide to building modern, accessible, and performant web applications.</p>
+<p>This book takes you from the fundamentals of HTML, CSS, and JavaScript through to advanced topics like performance optimization, accessibility, and deployment strategies.</p>
+
+    </div>
+    
+
+    
+    <ul class="page-list">
+        
+        <li>
+            <a href="/tanuki/book/chapter-1/">Chapter 1: The Foundation</a>
+            
+            <p>Understanding the core technologies of the web.</p>
+            
+        </li>
+        
+        <li>
+            <a href="/tanuki/book/chapter-2/">Chapter 2: Modern CSS</a>
+            
+            <p>Exploring Flexbox, Grid, and modern CSS features.</p>
+            
+        </li>
+        
+        <li>
+            <a href="/tanuki/book/chapter-3/">Chapter 3: JavaScript Essentials</a>
+            
+            <p>Core JavaScript concepts every developer should know.</p>
+            
+        </li>
+        
+        <li>
+            <a href="/tanuki/book/chapter-4/">Chapter 4: Performance</a>
+            
+            <p>Optimizing web application performance.</p>
+            
+        </li>
+        
+        <li>
+            <a href="/tanuki/book/chapter-5/">Chapter 5: Accessibility</a>
+            
+            <p>Building inclusive web experiences for everyone.</p>
+            
+        </li>
+        
+        <li>
+            <a href="/tanuki/book/print/">Print Version</a>
+            
+        </li>
+        
+    </ul>
+    
+
+    
+    
+</article>
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+    
+
+
+<div id="toc-overlay" class="toc-overlay" aria-hidden="true" role="dialog" aria-label="Table of Contents">
+    <div class="toc-overlay__backdrop"></div>
+    <div class="toc-overlay__panel">
+        <div class="toc-overlay__header">
+            <h2 class="toc-overlay__title">The Tanuki Guide</h2>
+            <button class="toc-overlay__close" aria-label="Close table of contents">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="toc-overlay__nav" aria-label="Book chapters">
+            
+
+            
+            
+            
+            <ul class="toc-overlay__list">
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/" class="toc-overlay__link toc-overlay__link--section">
+                        The Art of Web Development
+                    </a>
+                </li>
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-1/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 1</span>
+                        <span class="toc-overlay__page-title">Chapter 1: The Foundation</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-2/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 2</span>
+                        <span class="toc-overlay__page-title">Chapter 2: Modern CSS</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-3/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 3</span>
+                        <span class="toc-overlay__page-title">Chapter 3: JavaScript Essentials</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-4/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 4</span>
+                        <span class="toc-overlay__page-title">Chapter 4: Performance</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/chapter-5/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 5</span>
+                        <span class="toc-overlay__page-title">Chapter 5: Accessibility</span>
+                    </a>
+                </li>
+                
+                
+                
+                <li class="toc-overlay__item">
+                    <a href="/tanuki/book/print/" class="toc-overlay__link">
+                        <span class="toc-overlay__chapter">Chapter 6</span>
+                        <span class="toc-overlay__page-title">Print Version</span>
+                    </a>
+                </li>
+                
+                
+            </ul>
+            
+            
+        </nav>
+
+        
+        <div class="toc-overlay__footer">
+            
+            
+
+            
+            
+            <div class="toc-overlay__action">
+                <span class="toc-overlay__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https://github.com/raskell-io/tanuki" class="toc-overlay__github" target="_blank" rel="noopener">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+
+            
+            
+            <a href="/tanuki/book/print?auto=true" class="toc-overlay__print" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect width="12" height="8" x="6" y="14"/>
+                </svg>
+                <span>Print all pages</span>
+            </a>
+            
+        </div>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    <script src="/tanuki/book/js/theme.js" defer></script>
+    <script src="/tanuki/book/js/navigation.js" defer></script>
+    
+    
+    <script src="/tanuki/book/js/code.js" defer></script>
+
+    
+    <script src="/tanuki/book/elasticlunr.min.js"></script>
+    <script src="/tanuki/book/search_index.en.js"></script>
+    <script src="/tanuki/book/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>

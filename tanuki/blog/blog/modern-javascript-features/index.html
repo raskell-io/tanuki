@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Modern JavaScript Features You Should Be Using | Alex Chen</title>
+
+    
+    
+    <meta name="description" content="ES2020+ brought powerful features that make JavaScript more expressive and less error-prone. Here are the ones worth adopting.">
+    
+
+    
+    
+    <meta name="keywords" content="javascript, es2020, frontend">
+    
+
+    
+    
+    <meta name="author" content="Alex Chen">
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/blog/blog/modern-javascript-features/">
+    <link rel="alternate" hreflang="en" href="/tanuki/blog/blog/modern-javascript-features/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/blog/blog/modern-javascript-features/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/blog/blog/modern-javascript-features/">
+    
+    
+    <meta property="og:title" content="Modern JavaScript Features You Should Be Using">
+    
+    
+    <meta property="og:description" content="ES2020+ brought powerful features that make JavaScript more expressive and less error-prone. Here are the ones worth adopting.">
+    
+    
+    <meta property="og:site_name" content="Alex Chen">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    <meta property="article:published_time" content="2024-12-20T00:00:00">
+    
+    
+    
+    
+    <meta property="article:tag" content="javascript">
+    
+    <meta property="article:tag" content="es2020">
+    
+    <meta property="article:tag" content="frontend">
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/blog/blog/modern-javascript-features/">
+    
+    
+    <meta name="twitter:title" content="Modern JavaScript Features You Should Be Using">
+    
+    
+    <meta name="twitter:description" content="ES2020+ brought powerful features that make JavaScript more expressive and less error-prone. Here are the ones worth adopting.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/blog#website",
+                "url": "/tanuki/blog",
+                "name": "Alex Chen",
+                "description": "Software developer writing about web technologies, design, and the craft of building things.",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Alex Chen",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/blog/blog/modern-javascript-features/#webpage",
+                "url": "/tanuki/blog/blog/modern-javascript-features/",
+                "name": "Modern JavaScript Features You Should Be Using",
+                "isPartOf": {
+                    "@id": "/tanuki/blog#website"
+                },
+                "description": "ES2020+ brought powerful features that make JavaScript more expressive and less error-prone. Here are the ones worth adopting.",
+                "inLanguage": "en"
+                ,
+                "datePublished": "2024-12-20"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/blog/blog/modern-javascript-features/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/blog/blog/modern-javascript-features/#webpage"
+                },
+                "headline": "Modern JavaScript Features You Should Be Using",
+                
+                "description": "ES2020+ brought powerful features that make JavaScript more expressive and less error-prone. Here are the ones worth adopting.",
+                
+                
+                "datePublished": "2024-12-20T00:00:00",
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                "keywords": "javascript, es2020, frontend",
+                
+                
+                "wordCount": 156,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alex Chen",
+                "item": "/tanuki/blog"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Home",
+                "item": "/tanuki/blog/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "/tanuki/blog/blog/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Modern JavaScript Features You Should Be Using",
+                "item": "/tanuki/blog/blog/modern-javascript-features/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/blog/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/blog/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/blog/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/blog/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+    <link rel="alternate" type="application/rss+xml" title="Alex Chen" href="/tanuki/blog/rss.xml">
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            var colorSchemeKey = 'ThemeColorScheme';
+            var colorSchemeItem = localStorage.getItem(colorSchemeKey) || 'auto';
+            var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+            // Set theme setting (light/dark/auto)
+            document.documentElement.dataset.themeSetting = colorSchemeItem;
+
+            // Set effective theme (light/dark)
+            if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+                document.documentElement.dataset.userColorScheme = 'dark';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.dataset.userColorScheme = 'light';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-modern-javascript-features">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--blog" data-mode="blog">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="navbar" role="banner">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <a class="brand" href="/tanuki/blog" aria-label="Alex Chen Home">
+                    
+                    <span class="brand-text">Alex Chen</span>
+                </a>
+            </div>
+            <nav class="flex nav-links" role="navigation" aria-label="Main navigation">
+                
+                    
+                    <a href="/tanuki/blog/blog/">Blog</a>
+                    
+                    <a href="/tanuki/blog/projects/">Projects</a>
+                    
+                    <a href="/tanuki/blog/about/">About</a>
+                    
+                
+                
+                <button class="search-toggle" type="button" aria-label="Search" title="Search (/)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </button>
+                
+                
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-live="polite" title="Toggle theme">
+                    <span class="theme-toggle__icons">
+                        <span class="theme-toggle__sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__auto" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a7 7 0 1 0 7 7"/>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+                
+            </nav>
+            <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <nav class="mobile-menu-content" role="navigation" aria-label="Mobile navigation">
+        
+            
+            <a href="/tanuki/blog/blog/">Blog</a>
+            
+            <a href="/tanuki/blog/projects/">Projects</a>
+            
+            <a href="/tanuki/blog/about/">About</a>
+            
+        
+        
+        <button class="search-toggle mobile-search-toggle" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="search-label">Search</span>
+        </button>
+        
+        
+        <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icons">
+                <span class="theme-toggle__sun" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__moon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__auto" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a7 7 0 1 0 7 7"/>
+                    </svg>
+                </span>
+            </span>
+            <span class="theme-label">Toggle theme</span>
+        </button>
+        
+    </nav>
+</div>
+
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search</h2>
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input type="search" class="search__input" placeholder="Search articles..." autocomplete="off" aria-label="Search query">
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search__results" role="listbox" aria-label="Search results"></div>
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span class="search__hint"><kbd>↵</kbd> Select</span>
+                <span class="search__hint"><kbd>esc</kbd> Close</span>
+            </nav>
+        </footer>
+    </div>
+</div>
+
+
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/blog/blog/api-design-best-practices/" class="nav-button nav-button--prev" aria-label="Previous: REST API Design Best Practices">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            REST API Design Best Practices
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/blog/blog/dark-mode-best-practices/" class="nav-button nav-button--next" aria-label="Next: Dark Mode Best Practices for Web Development">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Dark Mode Best Practices for W…
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<div class="container">
+    <article>
+        <header class="article-header">
+            <div class="thumb">
+                <div>
+                    <h1>Modern JavaScript Features You Should Be Using</h1>
+                    <div class="post-meta">
+                        <div class="meta-line">
+                            
+                            <span class="author">Alex Chen</span>
+                            
+                            
+                            <span class="separator">·</span>
+                            <time>December 20, 2024</time>
+                            
+                            
+                            <span class="separator">·</span>
+                            <span class="reading-time">1 min read</span>
+                            
+                        </div>
+                        
+                        <div class="article-taxonomies">
+                            
+                            <div class="tags">
+                                
+                                <a href="/tanuki/blog/tags/javascript/" class="tag">javascript</a>
+                                
+                                <a href="/tanuki/blog/tags/es2020/" class="tag">es2020</a>
+                                
+                                <a href="/tanuki/blog/tags/frontend/" class="tag">frontend</a>
+                                
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+    </article>
+
+    <div class="article-post">
+        <h1 id="modern-javascript-features-you-should-be-using">Modern JavaScript Features You Should Be Using</h1>
+<p>JavaScript evolves yearly. Here are features from recent versions that genuinely improve code quality.</p>
+<h2 id="optional-chaining">Optional Chaining (?.)</h2>
+<p>Stop writing defensive chains:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Before</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> city</span><span class="z-5"> =</span><span> user</span><span class="z-5"> &amp;&amp;</span><span> user</span><span class="z-5">.</span><span>address</span><span class="z-5"> &amp;&amp;</span><span> user</span><span class="z-5">.</span><span>address</span><span class="z-5">.</span><span>city</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// After</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> city</span><span class="z-5"> =</span><span> user</span><span class="z-5">?.</span><span>address</span><span class="z-5">?.</span><span>city</span><span class="z-4">;</span></span></code></pre>
+<p>Works with methods and arrays too:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> result</span><span class="z-5"> =</span><span> obj</span><span class="z-5">.</span><span class="z-2 z-i">method</span><span class="z-5">?.</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> first</span><span class="z-5"> =</span><span> arr</span><span class="z-5">?.</span><span>[</span><span class="z-16">0</span><span>]</span><span class="z-4">;</span></span></code></pre><h2 id="nullish-coalescing">Nullish Coalescing (??)</h2>
+<p>Default values that respect <code>0</code> and <code>''</code>:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Problem with ||</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> count</span><span class="z-5"> =</span><span> response</span><span class="z-5">.</span><span>count</span><span class="z-5"> ||</span><span class="z-16"> 10</span><span class="z-4">;</span><span class="z-4 z-i"> // 0 becomes 10!</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Solution with ??</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> count</span><span class="z-5"> =</span><span> response</span><span class="z-5">.</span><span>count</span><span class="z-5"> ??</span><span class="z-16"> 10</span><span class="z-4">;</span><span class="z-4 z-i"> // 0 stays 0</span></span></code></pre><h2 id="logical-assignment-operators">Logical Assignment Operators</h2>
+<p>Combine logical operators with assignment:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// ||= assigns if falsy</span></span>
+<span class="giallo-l"><span>options</span><span class="z-5">.</span><span>timeout</span><span class="z-5"> ||=</span><span class="z-16"> 3000</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// ??= assigns if nullish</span></span>
+<span class="giallo-l"><span>user</span><span class="z-5">.</span><span>name</span><span class="z-5"> ??=</span><span class="z-7"> &#39;Anonymous&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// &amp;&amp;= assigns if truthy</span></span>
+<span class="giallo-l"><span>config</span><span class="z-5">.</span><span>debug</span><span class="z-5"> &amp;&amp;=</span><span class="z-2 z-i"> validateDebugMode</span><span>()</span><span class="z-4">;</span></span></code></pre><h2 id="array-methods">Array Methods</h2>
+<h3 id="at-negative-indexing">at() - Negative Indexing</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> arr</span><span class="z-5"> =</span><span> [</span><span class="z-16">1</span><span class="z-4">,</span><span class="z-16"> 2</span><span class="z-4">,</span><span class="z-16"> 3</span><span class="z-4">,</span><span class="z-16"> 4</span><span class="z-4">,</span><span class="z-16"> 5</span><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Before</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> last</span><span class="z-5"> =</span><span> arr[arr</span><span class="z-5">.</span><span>length</span><span class="z-5"> -</span><span class="z-16"> 1</span><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// After</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> last</span><span class="z-5"> =</span><span> arr</span><span class="z-5">.</span><span class="z-2 z-i">at</span><span>(</span><span class="z-5">-</span><span class="z-16">1</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> secondLast</span><span class="z-5"> =</span><span> arr</span><span class="z-5">.</span><span class="z-2 z-i">at</span><span>(</span><span class="z-5">-</span><span class="z-16">2</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="findlast-and-findlastindex">findLast() and findLastIndex()</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> transactions</span><span class="z-5"> =</span><span> [</span></span>
+<span class="giallo-l"><span class="z-4">    {</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;credit&#39;</span><span class="z-4">,</span><span> amount</span><span class="z-5">:</span><span class="z-16"> 100</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span class="z-4">    {</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;debit&#39;</span><span class="z-4">,</span><span> amount</span><span class="z-5">:</span><span class="z-16"> 50</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span class="z-4">    {</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;credit&#39;</span><span class="z-4">,</span><span> amount</span><span class="z-5">:</span><span class="z-16"> 200</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> lastCredit</span><span class="z-5"> =</span><span> transactions</span><span class="z-5">.</span><span class="z-2 z-i">findLast</span><span>(</span><span class="z-10 z-i">t</span><span class="z-9"> =&gt;</span><span> t</span><span class="z-5">.</span><span>type</span><span class="z-5"> ===</span><span class="z-7"> &#39;credit&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// { type: &#39;credit&#39;, amount: 200 }</span></span></code></pre><h3 id="tosorted-toreversed-tospliced">toSorted(), toReversed(), toSpliced()</h3>
+<p>Non-mutating array operations:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> original</span><span class="z-5"> =</span><span> [</span><span class="z-16">3</span><span class="z-4">,</span><span class="z-16"> 1</span><span class="z-4">,</span><span class="z-16"> 2</span><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> sorted</span><span class="z-5"> =</span><span> original</span><span class="z-5">.</span><span class="z-2 z-i">toSorted</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// sorted: [1, 2, 3]</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// original: [3, 1, 2] - unchanged!</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> reversed</span><span class="z-5"> =</span><span> original</span><span class="z-5">.</span><span class="z-2 z-i">toReversed</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> removed</span><span class="z-5"> =</span><span> original</span><span class="z-5">.</span><span class="z-2 z-i">toSpliced</span><span>(</span><span class="z-16">1</span><span class="z-4">,</span><span class="z-16"> 1</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="object-groupby">Object.groupBy()</h2>
+<p>Native grouping without lodash:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> inventory</span><span class="z-5"> =</span><span> [</span></span>
+<span class="giallo-l"><span class="z-4">    {</span><span> name</span><span class="z-5">:</span><span class="z-7"> &#39;apples&#39;</span><span class="z-4">,</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;fruit&#39;</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span class="z-4">    {</span><span> name</span><span class="z-5">:</span><span class="z-7"> &#39;bananas&#39;</span><span class="z-4">,</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;fruit&#39;</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span class="z-4">    {</span><span> name</span><span class="z-5">:</span><span class="z-7"> &#39;carrots&#39;</span><span class="z-4">,</span><span> type</span><span class="z-5">:</span><span class="z-7"> &#39;vegetable&#39;</span><span class="z-4"> },</span></span>
+<span class="giallo-l"><span>]</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> grouped</span><span class="z-5"> =</span><span> Object</span><span class="z-5">.</span><span class="z-2 z-i">groupBy</span><span>(inventory</span><span class="z-4">,</span><span class="z-10 z-i"> item</span><span class="z-9"> =&gt;</span><span> item</span><span class="z-5">.</span><span>type)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// {</span></span>
+<span class="giallo-l"><span class="z-4 z-i">//   fruit: [{ name: &#39;apples&#39;, ... }, { name: &#39;bananas&#39;, ... }],</span></span>
+<span class="giallo-l"><span class="z-4 z-i">//   vegetable: [{ name: &#39;carrots&#39;, ... }]</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// }</span></span></code></pre><h2 id="promise-allsettled">Promise.allSettled()</h2>
+<p>Wait for all promises regardless of rejection:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">const</span><span> results</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-15 z-i"> Promise</span><span class="z-5">.</span><span class="z-2 z-i">allSettled</span><span>([</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    fetch</span><span>(</span><span class="z-7">&#39;/api/users&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    fetch</span><span>(</span><span class="z-7">&#39;/api/posts&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    fetch</span><span>(</span><span class="z-7">&#39;/api/comments&#39;</span><span>)</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>])</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>results</span><span class="z-5">.</span><span class="z-2 z-i">forEach</span><span>(</span><span class="z-10 z-i">result</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    if</span><span> (result</span><span class="z-5">.</span><span>status</span><span class="z-5"> ===</span><span class="z-7"> &#39;fulfilled&#39;</span><span>)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(result</span><span class="z-5">.</span><span>value)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span class="z-9"> else</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        console</span><span class="z-5">.</span><span class="z-2 z-i">error</span><span>(result</span><span class="z-5">.</span><span>reason)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="private-class-fields">Private Class Fields</h2>
+<p>True privacy with <code>#</code>:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">class</span><span class="z-15 z-i"> Counter</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>    #count</span><span class="z-5"> =</span><span class="z-16"> 0</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    increment</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span class="z-12">        this</span><span class="z-5">.</span><span>#count</span><span class="z-5">++</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    get</span><span class="z-2 z-i"> value</span><span class="z-4">() {</span></span>
+<span class="giallo-l"><span class="z-9">        return</span><span class="z-12"> this</span><span class="z-5">.</span><span>#count</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">const</span><span> counter</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Counter</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>counter</span><span class="z-5">.</span><span class="z-2 z-i">increment</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(counter</span><span class="z-5">.</span><span>value)</span><span class="z-4">;</span><span class="z-4 z-i"> // 1</span></span>
+<span class="giallo-l"><span>console</span><span class="z-5">.</span><span class="z-2 z-i">log</span><span>(counter</span><span class="z-5">.</span><span>#count)</span><span class="z-4">;</span><span class="z-4 z-i"> // SyntaxError!</span></span></code></pre><h2 id="static-blocks">Static Blocks</h2>
+<p>Complex static initialization:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">class</span><span class="z-15 z-i"> Config</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    static</span><span> values</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">    static</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-12">            this</span><span class="z-5">.</span><span>values</span><span class="z-5"> =</span><span class="z-16"> JSON</span><span class="z-5">.</span><span class="z-2 z-i">parse</span><span>(localStorage</span><span class="z-5">.</span><span class="z-2 z-i">getItem</span><span>(</span><span class="z-7">&#39;config&#39;</span><span>))</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span class="z-9"> catch</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-12">            this</span><span class="z-5">.</span><span>values</span><span class="z-5"> =</span><span class="z-4"> {</span><span> theme</span><span class="z-5">:</span><span class="z-7"> &#39;dark&#39;</span><span class="z-4"> };</span></span>
+<span class="giallo-l"><span class="z-4">        }</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="top-level-await">Top-Level Await</h2>
+<p>Use <code>await</code> outside async functions in modules:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// config.js</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> response</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-2 z-i"> fetch</span><span>(</span><span class="z-7">&#39;/api/config&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">export const</span><span> config</span><span class="z-5"> =</span><span class="z-9"> await</span><span> response</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// main.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> config</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;./config.js&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4 z-i">// config is already resolved</span></span></code></pre><h2 id="temporal-api-coming-soon">Temporal API (Coming Soon)</h2>
+<p>Finally, a sane date/time API:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// Current (painful)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> date</span><span class="z-5"> =</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Date</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span>date</span><span class="z-5">.</span><span class="z-2 z-i">setDate</span><span>(date</span><span class="z-5">.</span><span class="z-2 z-i">getDate</span><span>()</span><span class="z-5"> +</span><span class="z-16"> 7</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// Temporal (clear)</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> date</span><span class="z-5"> =</span><span> Temporal</span><span class="z-5">.</span><span>Now</span><span class="z-5">.</span><span class="z-2 z-i">plainDateISO</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> nextWeek</span><span class="z-5"> =</span><span> date</span><span class="z-5">.</span><span class="z-2 z-i">add</span><span>(</span><span class="z-4">{</span><span> days</span><span class="z-5">:</span><span class="z-16"> 7</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="error-cause">Error Cause</h2>
+<p>Chain errors with context:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-9">try</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    await</span><span class="z-2 z-i"> fetchUserData</span><span>(userId)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span class="z-9"> catch</span><span> (error)</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    throw</span><span class="z-9 z-b"> new</span><span class="z-2 z-i"> Error</span><span>(</span><span class="z-7">&#39;Failed to load user profile&#39;</span><span class="z-4">, {</span></span>
+<span class="giallo-l"><span>        cause</span><span class="z-5">:</span><span> error</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="quick-adoption-guide">Quick Adoption Guide</h2>
+<table><thead><tr><th>Feature</th><th>Use When</th></tr></thead><tbody>
+<tr><td><code>?.</code></td><td>Accessing nested properties</td></tr>
+<tr><td><code>??</code></td><td>Providing defaults (especially for 0/'')</td></tr>
+<tr><td><code>at(-1)</code></td><td>Accessing from array end</td></tr>
+<tr><td><code>toSorted()</code></td><td>Sorting without mutation</td></tr>
+<tr><td><code>Object.groupBy()</code></td><td>Categorizing arrays</td></tr>
+<tr><td><code>#private</code></td><td>Encapsulating class data</td></tr>
+</tbody></table>
+<p>Check <a rel="external" href="https://caniuse.com">caniuse.com</a> for browser support before using in production.</p>
+
+    </div>
+</div>
+
+<div class="container">
+    <nav class="flex container suggested">
+        
+        <a rel="prev" href="/tanuki/blog/blog/api-design-best-practices/" title="Previous post (older)">
+            <span>← Previous</span>
+            <strong>REST API Design Best Practices</strong>
+        </a>
+        
+
+        
+        <a rel="next" href="/tanuki/blog/blog/dark-mode-best-practices/" title="Next post (newer)">
+            <span>Next →</span>
+            <strong>Dark Mode Best Practices for Web Development</strong>
+        </a>
+        
+    </nav>
+</div>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+
+
+
+<footer class="footer flex" role="contentinfo">
+    <section class="container">
+        <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+            
+            <a href="/tanuki/blog/rss.xml">RSS</a>
+            
+        </nav>
+    </section>
+    <script src="/tanuki/blog/js/app.js"></script>
+</footer>
+
+
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/blog/js/anchors.js"></script>
+    <script src="/tanuki/blog/js/scroll-to-top.js"></script>
+
+    
+    <script src="/tanuki/blog/elasticlunr.min.js"></script>
+    <script src="/tanuki/blog/search_index.en.js"></script>
+    <script src="/tanuki/blog/js/search-raskell.js"></script>
+    
+    
+
+    
+</body>
+</html>

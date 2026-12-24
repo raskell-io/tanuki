@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <script>
+    (function(){var s='auto';try{s=localStorage.getItem('tanuki-theme')||'auto'}catch(e){}
+    var t=s==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):s;
+    document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.setAttribute('data-theme-setting',s)})();
+    </script>
+
+    
+    <title>Testing Strategies That Actually Work | Alex Chen</title>
+
+    
+    
+    <meta name="description" content="Testing isn&#39;t about coverage percentages. It&#39;s about confidence. Here&#39;s how to test effectively.">
+    
+
+    
+    
+    <meta name="keywords" content="testing, quality, development">
+    
+
+    
+    
+    <meta name="author" content="Alex Chen">
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="/tanuki/blog/blog/testing-strategies/">
+    <link rel="alternate" hreflang="en" href="/tanuki/blog/blog/testing-strategies/">
+    <link rel="alternate" hreflang="x-default" href="/tanuki/blog/blog/testing-strategies/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="/tanuki/blog/blog/testing-strategies/">
+    
+    
+    <meta property="og:title" content="Testing Strategies That Actually Work">
+    
+    
+    <meta property="og:description" content="Testing isn&#39;t about coverage percentages. It&#39;s about confidence. Here&#39;s how to test effectively.">
+    
+    
+    <meta property="og:site_name" content="Alex Chen">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    <meta property="article:published_time" content="2024-12-26T00:00:00">
+    
+    
+    
+    
+    <meta property="article:tag" content="testing">
+    
+    <meta property="article:tag" content="quality">
+    
+    <meta property="article:tag" content="development">
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="/tanuki/blog/blog/testing-strategies/">
+    
+    
+    <meta name="twitter:title" content="Testing Strategies That Actually Work">
+    
+    
+    <meta name="twitter:description" content="Testing isn&#39;t about coverage percentages. It&#39;s about confidence. Here&#39;s how to test effectively.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "/tanuki/blog#website",
+                "url": "/tanuki/blog",
+                "name": "Alex Chen",
+                "description": "Software developer writing about web technologies, design, and the craft of building things.",
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "inLanguage": "en",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": "/tanuki/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://zentinelproxy.io/#organization",
+                "name": "Alex Chen",
+                "url": "https://zentinelproxy.io",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://zentinelproxy.io/img/og-image.png",
+                    "width": 1200,
+                    "height": 630
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "/tanuki/blog/blog/testing-strategies/#webpage",
+                "url": "/tanuki/blog/blog/testing-strategies/",
+                "name": "Testing Strategies That Actually Work",
+                "isPartOf": {
+                    "@id": "/tanuki/blog#website"
+                },
+                "description": "Testing isn&#39;t about coverage percentages. It&#39;s about confidence. Here&#39;s how to test effectively.",
+                "inLanguage": "en"
+                ,
+                "datePublished": "2024-12-26"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "/tanuki/blog/blog/testing-strategies/#article",
+                "isPartOf": {
+                    "@id": "/tanuki/blog/blog/testing-strategies/#webpage"
+                },
+                "headline": "Testing Strategies That Actually Work",
+                
+                "description": "Testing isn&#39;t about coverage percentages. It&#39;s about confidence. Here&#39;s how to test effectively.",
+                
+                
+                "datePublished": "2024-12-26T00:00:00",
+                
+                
+                "author": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                "publisher": {
+                    "@id": "https://zentinelproxy.io/#organization"
+                },
+                
+                "keywords": "testing, quality, development",
+                
+                
+                "wordCount": 218,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alex Chen",
+                "item": "/tanuki/blog"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Home",
+                "item": "/tanuki/blog/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "/tanuki/blog/blog/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Testing Strategies That Actually Work",
+                "item": "/tanuki/blog/blog/testing-strategies/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="/tanuki/blog/style.css">
+
+    
+    
+    
+    
+    <link rel="stylesheet" href="/tanuki/blog/giallo.css">
+    
+    
+
+    
+    <link rel="preload" href="/tanuki/blog/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/tanuki/blog/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+    <link rel="alternate" type="application/rss+xml" title="Alex Chen" href="/tanuki/blog/rss.xml">
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            var colorSchemeKey = 'ThemeColorScheme';
+            var colorSchemeItem = localStorage.getItem(colorSchemeKey) || 'auto';
+            var supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+            // Set theme setting (light/dark/auto)
+            document.documentElement.dataset.themeSetting = colorSchemeItem;
+
+            // Set effective theme (light/dark)
+            if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+                document.documentElement.dataset.userColorScheme = 'dark';
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.dataset.userColorScheme = 'light';
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-testing-strategies">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--blog" data-mode="blog">
+        
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="navbar" role="banner">
+    <div class="container">
+        <div class="flex">
+            <div>
+                <a class="brand" href="/tanuki/blog" aria-label="Alex Chen Home">
+                    
+                    <span class="brand-text">Alex Chen</span>
+                </a>
+            </div>
+            <nav class="flex nav-links" role="navigation" aria-label="Main navigation">
+                
+                    
+                    <a href="/tanuki/blog/blog/">Blog</a>
+                    
+                    <a href="/tanuki/blog/projects/">Projects</a>
+                    
+                    <a href="/tanuki/blog/about/">About</a>
+                    
+                
+                
+                <button class="search-toggle" type="button" aria-label="Search" title="Search (/)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </button>
+                
+                
+                <button class="theme-toggle" type="button" aria-label="Toggle color theme" aria-live="polite" title="Toggle theme">
+                    <span class="theme-toggle__icons">
+                        <span class="theme-toggle__sun" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2"/>
+                                <path d="M12 20v2"/>
+                                <path d="m4.93 4.93 1.41 1.41"/>
+                                <path d="m17.66 17.66 1.41 1.41"/>
+                                <path d="M2 12h2"/>
+                                <path d="M20 12h2"/>
+                                <path d="m6.34 17.66-1.41 1.41"/>
+                                <path d="m19.07 4.93-1.41 1.41"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__moon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle__auto" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a7 7 0 1 0 7 7"/>
+                            </svg>
+                        </span>
+                    </span>
+                </button>
+                
+            </nav>
+            <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-overlay">
+                <svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div id="mobile-menu-overlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+    <nav class="mobile-menu-content" role="navigation" aria-label="Mobile navigation">
+        
+            
+            <a href="/tanuki/blog/blog/">Blog</a>
+            
+            <a href="/tanuki/blog/projects/">Projects</a>
+            
+            <a href="/tanuki/blog/about/">About</a>
+            
+        
+        
+        <button class="search-toggle mobile-search-toggle" type="button" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="search-label">Search</span>
+        </button>
+        
+        
+        <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle__icons">
+                <span class="theme-toggle__sun" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__moon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-toggle__auto" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a7 7 0 1 0 7 7"/>
+                    </svg>
+                </span>
+            </span>
+            <span class="theme-label">Toggle theme</span>
+        </button>
+        
+    </nav>
+</div>
+
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search</h2>
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input type="search" class="search__input" placeholder="Search articles..." autocomplete="off" aria-label="Search query">
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="search__results" role="listbox" aria-label="Search results"></div>
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span class="search__hint"><kbd>↵</kbd> Select</span>
+                <span class="search__hint"><kbd>esc</kbd> Close</span>
+            </nav>
+        </footer>
+    </div>
+</div>
+
+
+
+
+            
+
+            
+            
+
+            
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="/tanuki/blog/blog/welcome-to-tanuki/" class="nav-button nav-button--prev" aria-label="Previous: Welcome to Tanuki">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Welcome to Tanuki
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="/tanuki/blog/blog/getting-started-with-zola/" class="nav-button nav-button--next" aria-label="Next: Getting Started with Zola">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Getting Started with Zola
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+            <div class="layout__content-area">
+                <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                    
+
+
+
+<div class="container">
+    <article>
+        <header class="article-header">
+            <div class="thumb">
+                <div>
+                    <h1>Testing Strategies That Actually Work</h1>
+                    <div class="post-meta">
+                        <div class="meta-line">
+                            
+                            <span class="author">Alex Chen</span>
+                            
+                            
+                            <span class="separator">·</span>
+                            <time>December 26, 2024</time>
+                            
+                            
+                            <span class="separator">·</span>
+                            <span class="reading-time">1 min read</span>
+                            
+                        </div>
+                        
+                        <div class="article-taxonomies">
+                            
+                            <div class="tags">
+                                
+                                <a href="/tanuki/blog/tags/testing/" class="tag">testing</a>
+                                
+                                <a href="/tanuki/blog/tags/quality/" class="tag">quality</a>
+                                
+                                <a href="/tanuki/blog/tags/development/" class="tag">development</a>
+                                
+                            </div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </header>
+    </article>
+
+    <div class="article-post">
+        <h1 id="testing-strategies-that-actually-work">Testing Strategies That Actually Work</h1>
+<p>The goal of testing isn't 100% coverage. It's confidence to ship.</p>
+<h2 id="the-testing-trophy">The Testing Trophy</h2>
+<p>Forget the pyramid. Think trophy:</p>
+<pre class="giallo z-code" data-lang="plain"><code data-lang="plain"><span class="giallo-l"><span>        ╱╲</span></span>
+<span class="giallo-l"><span>       ╱  ╲      E2E (few)</span></span>
+<span class="giallo-l"><span>      ╱────╲</span></span>
+<span class="giallo-l"><span>     ╱      ╲    Integration (most)</span></span>
+<span class="giallo-l"><span>    ╱────────╲</span></span>
+<span class="giallo-l"><span>   ╱          ╲  Unit (some)</span></span>
+<span class="giallo-l"><span>  ╱────────────╲</span></span>
+<span class="giallo-l"><span> │  Static Types │</span></span>
+<span class="giallo-l"><span> └──────────────┘</span></span></code></pre>
+<p><strong>Static analysis</strong> catches the most bugs with the least effort.</p>
+<h2 id="unit-tests">Unit Tests</h2>
+<p>Test pure functions and isolated logic:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// utils.test.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> formatCurrency</span><span class="z-4">,</span><span> calculateDiscount</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;./utils&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">describe</span><span>(</span><span class="z-7">&#39;formatCurrency&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;formats positive amounts&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(</span><span class="z-2 z-i">formatCurrency</span><span>(</span><span class="z-16">1234.5</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-7">&#39;$1,234.50&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;handles zero&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(</span><span class="z-2 z-i">formatCurrency</span><span>(</span><span class="z-16">0</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-7">&#39;$0.00&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;formats negative amounts&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(</span><span class="z-2 z-i">formatCurrency</span><span>(</span><span class="z-5">-</span><span class="z-16">50</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-7">&#39;-$50.00&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">describe</span><span>(</span><span class="z-7">&#39;calculateDiscount&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;applies percentage discount&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(</span><span class="z-2 z-i">calculateDiscount</span><span>(</span><span class="z-16">100</span><span class="z-4">,</span><span class="z-16"> 0.2</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-16">80</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;never goes below zero&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(</span><span class="z-2 z-i">calculateDiscount</span><span>(</span><span class="z-16">10</span><span class="z-4">,</span><span class="z-16"> 2</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-16">0</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="when-to-unit-test">When to Unit Test</h3>
+<ul>
+<li>Pure functions</li>
+<li>Complex business logic</li>
+<li>Utility functions</li>
+<li>State reducers</li>
+<li>Data transformations</li>
+</ul>
+<h3 id="when-not-to-unit-test">When NOT to Unit Test</h3>
+<ul>
+<li>Simple getters/setters</li>
+<li>Framework code</li>
+<li>Implementation details</li>
+<li>One-liner functions</li>
+</ul>
+<h2 id="integration-tests">Integration Tests</h2>
+<p>Test how pieces work together:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// api.test.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> createServer</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;../server&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> db</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;../database&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">describe</span><span>(</span><span class="z-7">&#39;POST /users&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">    let</span><span> server</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    beforeAll</span><span>(</span><span class="z-9">async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        server</span><span class="z-5"> =</span><span class="z-9"> await</span><span class="z-2 z-i"> createServer</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> db</span><span class="z-5">.</span><span class="z-2 z-i">migrate</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    afterAll</span><span>(</span><span class="z-9">async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> db</span><span class="z-5">.</span><span class="z-2 z-i">close</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> server</span><span class="z-5">.</span><span class="z-2 z-i">close</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    beforeEach</span><span>(</span><span class="z-9">async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> db</span><span class="z-5">.</span><span class="z-2 z-i">truncate</span><span>(</span><span class="z-7">&#39;users&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;creates a user and returns 201&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> response</span><span class="z-5"> =</span><span class="z-9"> await</span><span> server</span><span class="z-5">.</span><span class="z-2 z-i">inject</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>            method</span><span class="z-5">:</span><span class="z-7"> &#39;POST&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>            url</span><span class="z-5">:</span><span class="z-7"> &#39;/users&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>            payload</span><span class="z-5">:</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>                email</span><span class="z-5">:</span><span class="z-7"> &#39;test@example.com&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>                name</span><span class="z-5">:</span><span class="z-7"> &#39;Test User&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">            },</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(response</span><span class="z-5">.</span><span>statusCode)</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-16">201</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(response</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>())</span><span class="z-5">.</span><span class="z-2 z-i">toMatchObject</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>            email</span><span class="z-5">:</span><span class="z-7"> &#39;test@example.com&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>            name</span><span class="z-5">:</span><span class="z-7"> &#39;Test User&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Verify database</span></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> user</span><span class="z-5"> =</span><span class="z-9"> await</span><span> db</span><span class="z-5">.</span><span class="z-2 z-i">query</span><span>(</span><span class="z-7">&#39;SELECT * FROM users WHERE email = $1&#39;</span><span class="z-4">,</span><span> [</span><span class="z-7">&#39;test@example.com&#39;</span><span>])</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(user)</span><span class="z-5">.</span><span class="z-2 z-i">toBeDefined</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;returns 400 for invalid email&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> response</span><span class="z-5"> =</span><span class="z-9"> await</span><span> server</span><span class="z-5">.</span><span class="z-2 z-i">inject</span><span>(</span><span class="z-4">{</span></span>
+<span class="giallo-l"><span>            method</span><span class="z-5">:</span><span class="z-7"> &#39;POST&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>            url</span><span class="z-5">:</span><span class="z-7"> &#39;/users&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>            payload</span><span class="z-5">:</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>                email</span><span class="z-5">:</span><span class="z-7"> &#39;not-an-email&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>                name</span><span class="z-5">:</span><span class="z-7"> &#39;Test&#39;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">            },</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(response</span><span class="z-5">.</span><span>statusCode)</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-16">400</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(response</span><span class="z-5">.</span><span class="z-2 z-i">json</span><span>()</span><span class="z-5">.</span><span>error</span><span class="z-5">.</span><span>code)</span><span class="z-5">.</span><span class="z-2 z-i">toBe</span><span>(</span><span class="z-7">&#39;VALIDATION_ERROR&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="component-tests-frontend">Component Tests (Frontend)</h2>
+<p>Test components with realistic interactions:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// UserProfile.test.jsx</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> render</span><span class="z-4">,</span><span> screen</span><span class="z-4">,</span><span> waitFor</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@testing-library/react&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span> userEvent</span><span class="z-9"> from</span><span class="z-7"> &#39;@testing-library/user-event&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> UserProfile</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;./UserProfile&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> server</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;../mocks/server&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> rest</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;msw&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">describe</span><span>(</span><span class="z-7">&#39;UserProfile&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;displays user information&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        render</span><span>(</span><span class="z-5">&lt;</span><span class="z-13">UserProfile</span><span class="z-15"> userId</span><span class="z-5">=</span><span class="z-7">&quot;123&quot;</span><span class="z-5"> /&gt;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">        await</span><span class="z-2 z-i"> waitFor</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            expect</span><span>(screen</span><span class="z-5">.</span><span class="z-2 z-i">getByRole</span><span>(</span><span class="z-7">&#39;heading&#39;</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toHaveTextContent</span><span>(</span><span class="z-7">&#39;Jane Doe&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">        expect</span><span>(screen</span><span class="z-5">.</span><span class="z-2 z-i">getByText</span><span>(</span><span class="z-7">&#39;jane@example.com&#39;</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBeInTheDocument</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;handles edit mode&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> user</span><span class="z-5"> =</span><span> userEvent</span><span class="z-5">.</span><span class="z-2 z-i">setup</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-2 z-i">        render</span><span>(</span><span class="z-5">&lt;</span><span class="z-13">UserProfile</span><span class="z-15"> userId</span><span class="z-5">=</span><span class="z-7">&quot;123&quot;</span><span class="z-5"> /&gt;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> user</span><span class="z-5">.</span><span class="z-2 z-i">click</span><span>(screen</span><span class="z-5">.</span><span class="z-2 z-i">getByRole</span><span>(</span><span class="z-7">&#39;button&#39;</span><span class="z-4">, {</span><span> name</span><span class="z-5">:</span><span class="z-13"> /</span><span class="z-7">edit</span><span class="z-13">/</span><span class="z-9">i</span><span class="z-4"> }</span><span>))</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">        const</span><span> input</span><span class="z-5"> =</span><span> screen</span><span class="z-5">.</span><span class="z-2 z-i">getByLabelText</span><span>(</span><span class="z-13">/</span><span class="z-7">name</span><span class="z-13">/</span><span class="z-9">i</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> user</span><span class="z-5">.</span><span class="z-2 z-i">clear</span><span>(input)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> user</span><span class="z-5">.</span><span class="z-2 z-i">type</span><span>(input</span><span class="z-4">,</span><span class="z-7"> &#39;Jane Smith&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> user</span><span class="z-5">.</span><span class="z-2 z-i">click</span><span>(screen</span><span class="z-5">.</span><span class="z-2 z-i">getByRole</span><span>(</span><span class="z-7">&#39;button&#39;</span><span class="z-4">, {</span><span> name</span><span class="z-5">:</span><span class="z-13"> /</span><span class="z-7">save</span><span class="z-13">/</span><span class="z-9">i</span><span class="z-4"> }</span><span>))</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">        await</span><span class="z-2 z-i"> waitFor</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            expect</span><span>(screen</span><span class="z-5">.</span><span class="z-2 z-i">getByRole</span><span>(</span><span class="z-7">&#39;heading&#39;</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toHaveTextContent</span><span>(</span><span class="z-7">&#39;Jane Smith&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">    it</span><span>(</span><span class="z-7">&#39;shows error state&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        server</span><span class="z-5">.</span><span class="z-2 z-i">use</span><span>(</span></span>
+<span class="giallo-l"><span>            rest</span><span class="z-5">.</span><span class="z-2 z-i">get</span><span>(</span><span class="z-7">&#39;/api/users/:id&#39;</span><span class="z-4">, (</span><span class="z-10 z-i">req</span><span class="z-4">,</span><span class="z-10 z-i"> res</span><span class="z-4">,</span><span class="z-10 z-i"> ctx</span><span class="z-4">)</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-9">                return</span><span class="z-2 z-i"> res</span><span>(ctx</span><span class="z-5">.</span><span class="z-2 z-i">status</span><span>(</span><span class="z-16">500</span><span>))</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">            }</span><span>)</span></span>
+<span class="giallo-l"><span>        )</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2 z-i">        render</span><span>(</span><span class="z-5">&lt;</span><span class="z-13">UserProfile</span><span class="z-15"> userId</span><span class="z-5">=</span><span class="z-7">&quot;123&quot;</span><span class="z-5"> /&gt;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">        await</span><span class="z-2 z-i"> waitFor</span><span>(</span><span class="z-4">()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">            expect</span><span>(screen</span><span class="z-5">.</span><span class="z-2 z-i">getByRole</span><span>(</span><span class="z-7">&#39;alert&#39;</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toHaveTextContent</span><span>(</span><span class="z-13">/</span><span class="z-7">failed to load</span><span class="z-13">/</span><span class="z-9">i</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">        }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h2 id="e2e-tests">E2E Tests</h2>
+<p>Test critical user journeys:</p>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// checkout.spec.js (Playwright)</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> test</span><span class="z-4">,</span><span> expect</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@playwright/test&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>test</span><span class="z-5">.</span><span class="z-2 z-i">describe</span><span>(</span><span class="z-7">&#39;Checkout Flow&#39;</span><span class="z-4">, ()</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-2 z-i">    test</span><span>(</span><span class="z-7">&#39;completes purchase successfully&#39;</span><span class="z-4">,</span><span class="z-9"> async</span><span class="z-4"> ({</span><span class="z-10 z-i"> page</span><span class="z-4"> })</span><span class="z-9"> =&gt;</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Add item to cart</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">goto</span><span>(</span><span class="z-7">&#39;/products/widget&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">click</span><span>(</span><span class="z-7">&#39;button:has-text(&quot;Add to Cart&quot;)&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Go to checkout</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">click</span><span>(</span><span class="z-7">&#39;a:has-text(&quot;Checkout&quot;)&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Fill shipping</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;email&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;test@example.com&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;address&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;123 Main St&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;city&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;Portland&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">selectOption</span><span>(</span><span class="z-7">&#39;[name=&quot;state&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;OR&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;zip&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;97201&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Fill payment (test card)</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;cardNumber&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;4242424242424242&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;expiry&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;12/25&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">fill</span><span>(</span><span class="z-7">&#39;[name=&quot;cvc&quot;]&#39;</span><span class="z-4">,</span><span class="z-7"> &#39;123&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Submit</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span> page</span><span class="z-5">.</span><span class="z-2 z-i">click</span><span>(</span><span class="z-7">&#39;button:has-text(&quot;Place Order&quot;)&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">        // Verify success</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span class="z-2 z-i"> expect</span><span>(page</span><span class="z-5">.</span><span class="z-2 z-i">locator</span><span>(</span><span class="z-7">&#39;h1&#39;</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toHaveText</span><span>(</span><span class="z-7">&#39;Order Confirmed&#39;</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-9">        await</span><span class="z-2 z-i"> expect</span><span>(page</span><span class="z-5">.</span><span class="z-2 z-i">locator</span><span>(</span><span class="z-7">&#39;.order-number&#39;</span><span>))</span><span class="z-5">.</span><span class="z-2 z-i">toBeVisible</span><span>()</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span><span>)</span><span class="z-4">;</span></span>
+<span class="giallo-l"><span class="z-4">}</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="e2e-best-practices">E2E Best Practices</h3>
+<ul>
+<li>Test happy paths thoroughly</li>
+<li>Use realistic test data</li>
+<li>Run in CI on every PR</li>
+<li>Keep tests independent</li>
+<li>Use test IDs for stability</li>
+</ul>
+<h2 id="what-not-to-test">What NOT to Test</h2>
+<ul>
+<li>Third-party libraries</li>
+<li>Framework internals</li>
+<li>Private implementation details</li>
+<li>Simple pass-through code</li>
+<li>Autogenerated code</li>
+</ul>
+<h2 id="test-data-strategies">Test Data Strategies</h2>
+<h3 id="factories">Factories</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// factories/user.js</span></span>
+<span class="giallo-l"><span class="z-9">import</span><span class="z-4"> {</span><span> faker</span><span class="z-4"> }</span><span class="z-9"> from</span><span class="z-7"> &#39;@faker-js/faker&#39;</span><span class="z-4">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-9">export function</span><span class="z-2 z-i"> createUser</span><span class="z-4">(</span><span class="z-10 z-i">overrides</span><span class="z-5"> =</span><span class="z-4"> {}) {</span></span>
+<span class="giallo-l"><span class="z-9">    return</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span>        id</span><span class="z-5">:</span><span> faker</span><span class="z-5">.</span><span>string</span><span class="z-5">.</span><span class="z-2 z-i">uuid</span><span>()</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>        email</span><span class="z-5">:</span><span> faker</span><span class="z-5">.</span><span>internet</span><span class="z-5">.</span><span class="z-2 z-i">email</span><span>()</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>        name</span><span class="z-5">:</span><span> faker</span><span class="z-5">.</span><span>person</span><span class="z-5">.</span><span class="z-2 z-i">fullName</span><span>()</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span>        createdAt</span><span class="z-5">:</span><span> faker</span><span class="z-5">.</span><span>date</span><span class="z-5">.</span><span class="z-2 z-i">past</span><span>()</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-5">        ...</span><span>overrides</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-4">    };</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-4 z-i">// In tests</span></span>
+<span class="giallo-l"><span class="z-9">const</span><span> user</span><span class="z-5"> =</span><span class="z-2 z-i"> createUser</span><span>(</span><span class="z-4">{</span><span> email</span><span class="z-5">:</span><span class="z-7"> &#39;specific@test.com&#39;</span><span class="z-4"> }</span><span>)</span><span class="z-4">;</span></span></code></pre><h3 id="fixtures">Fixtures</h3>
+<pre class="giallo z-code" data-lang="javascript"><code data-lang="javascript"><span class="giallo-l"><span class="z-4 z-i">// fixtures/users.json</span></span>
+<span class="giallo-l"><span class="z-4">{</span></span>
+<span class="giallo-l"><span class="z-7">    &quot;admin&quot;</span><span>:</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;id&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;admin-001&quot;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;email&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;admin@example.com&quot;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;role&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;admin&quot;</span></span>
+<span class="giallo-l"><span class="z-4">    },</span></span>
+<span class="giallo-l"><span class="z-7">    &quot;regular&quot;</span><span>:</span><span class="z-4"> {</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;id&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;user-001&quot;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;email&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;user@example.com&quot;</span><span class="z-4">,</span></span>
+<span class="giallo-l"><span class="z-7">        &quot;role&quot;</span><span class="z-5">:</span><span class="z-7"> &quot;user&quot;</span></span>
+<span class="giallo-l"><span class="z-4">    }</span></span>
+<span class="giallo-l"><span class="z-4">}</span></span></code></pre><h2 id="measuring-test-quality">Measuring Test Quality</h2>
+<p>Coverage is a <strong>floor</strong>, not a <strong>ceiling</strong>.</p>
+<p>Better metrics:</p>
+<ul>
+<li><strong>Mutation score</strong>: Do tests catch bugs?</li>
+<li><strong>Flakiness rate</strong>: Are tests reliable?</li>
+<li><strong>Time to run</strong>: Are tests fast enough?</li>
+<li><strong>Maintenance cost</strong>: Are tests easy to update?</li>
+</ul>
+<h2 id="quick-guidelines">Quick Guidelines</h2>
+<table><thead><tr><th>Test Type</th><th>Speed</th><th>Confidence</th><th>Quantity</th></tr></thead><tbody>
+<tr><td>Static</td><td>Instant</td><td>Medium</td><td>All code</td></tr>
+<tr><td>Unit</td><td>Fast</td><td>Low-Medium</td><td>Some</td></tr>
+<tr><td>Integration</td><td>Medium</td><td>High</td><td>Most</td></tr>
+<tr><td>E2E</td><td>Slow</td><td>Highest</td><td>Few</td></tr>
+</tbody></table>
+<p>Write tests that give you confidence to ship, not tests that give you coverage badges.</p>
+
+    </div>
+</div>
+
+<div class="container">
+    <nav class="flex container suggested">
+        
+        <a rel="prev" href="/tanuki/blog/blog/welcome-to-tanuki/" title="Previous post (older)">
+            <span>← Previous</span>
+            <strong>Welcome to Tanuki</strong>
+        </a>
+        
+
+        
+        <a rel="next" href="/tanuki/blog/blog/getting-started-with-zola/" title="Next post (newer)">
+            <span>Next →</span>
+            <strong>Getting Started with Zola</strong>
+        </a>
+        
+    </nav>
+</div>
+
+
+
+                </main>
+
+                
+                
+            </div>
+
+            
+            
+            
+
+
+
+<footer class="footer flex" role="contentinfo">
+    <section class="container">
+        <nav class="footer-links" role="navigation" aria-label="Footer navigation">
+            
+            <a href="/tanuki/blog/rss.xml">RSS</a>
+            
+        </nav>
+    </section>
+    <script src="/tanuki/blog/js/app.js"></script>
+</footer>
+
+
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="/tanuki/blog/js/anchors.js"></script>
+    <script src="/tanuki/blog/js/scroll-to-top.js"></script>
+
+    
+    <script src="/tanuki/blog/elasticlunr.min.js"></script>
+    <script src="/tanuki/blog/search_index.en.js"></script>
+    <script src="/tanuki/blog/js/search-raskell.js"></script>
+    
+    
+
+    
+</body>
+</html>
